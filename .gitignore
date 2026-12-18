@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+backend/.venv/
+
+# Node
+node_modules/
+web/node_modules/
+web/dist/
+
+# Local secrets / runtime state
+.env
+backend/.env
+device/config/config.yaml
+data/
+logs/
+*.log
+*.pcm
+!docs/evidence/*.log
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,36 @@
+{
+  "stop_existing": {
+    "code": 200,
+    "active": false
+  },
+  "start_mock": {
+    "code": 200,
+    "active": true,
+    "provider": "mock",
+    "state": "IDLE"
+  },
+  "get_session": {
+    "code": 200,
+    "active": true
+  },
+  "get_device": {
+    "code": 200,
+    "online": true,
+    "id": "microduck-0fb4"
+  },
+  "get_providers": {
+    "code": 200,
+    "names": [
+      "mock:ok",
+      "qwen:blocked"
+    ]
+  },
+  "stop": {
+    "code": 200,
+    "active": false
+  },
+  "start_qwen_blocked": {
+    "code": 503,
+    "detail": "DASHSCOPE_API_KEY is not set; QWEN_WORKSPACE_ID is not set; QWEN_MODEL is not set"
+  }
+}

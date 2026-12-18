@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-18T11:12:56+08:00",
+  "status": "BLOCKED",
+  "reason": "DASHSCOPE_API_KEY is not set; QWEN_WORKSPACE_ID is not set; QWEN_MODEL is not set",
+  "region": "cn-beijing",
+  "model": "",
+  "workspace_configured": false,
+  "api_key_configured": false,
+  "endpoint_template": "wss://<workspace>.cn-beijing.maas.aliyuncs.com/api-ws/v1/realtime",
+  "sdk_version": "2.1.6",
+  "network_attempted": false,
+  "note": "No Qwen network connection was attempted; the required local configuration is incomplete."
+}

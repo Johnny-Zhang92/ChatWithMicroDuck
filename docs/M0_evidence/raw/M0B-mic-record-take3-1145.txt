@@ -1,0 +1,3 @@
+START 11:46:40.639110701
+END 11:46:52.717383625
+-rw-r--r-- 1 radxa radxa 2304044 Dec 17 11:46 /tmp/microduck-m0/mic_test_take3.wav

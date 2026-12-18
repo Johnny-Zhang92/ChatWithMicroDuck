@@ -1,0 +1,7 @@
+/usr/bin/ping
+-rwxr-xr-x 1 root root 213448 Apr 22  2025 /usr/bin/ping
+bash: line 1: getcap: command not found
+uid=1000(radxa) gid=1000(radxa) groups=1000(radxa),5(tty),6(disk),20(dialout),27(sudo),29(audio),44(video),46(plugdev),60(games),100(users),102(netdev),103(bluetooth),104(docker),989(robot),991(render),995(input),999(systemd-journal)
+1	0
+SOCK_DGRAM ICMP FAIL PermissionError(13, 'Permission denied')
+/usr/bin/fping

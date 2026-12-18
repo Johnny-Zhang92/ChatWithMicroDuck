@@ -1,0 +1,66 @@
+===== BEFORE 2026-12-17T15:42:46+08:00 =====
+0.58 0.47 0.46 1/244 15695
+               total        used        free      shared  buff/cache   available
+Mem:            1967         554         992           6         451        1413
+Swap:            983           0         983
+--- services / restarts ---
+duck-echo          active=active   NRestarts=0
+mediad             active=active   NRestarts=0
+padd               active=active   NRestarts=0
+robotd             active=active   NRestarts=0
+microduck-studio   active=active   NRestarts=0
+tofd               active=active   NRestarts=0
+configd            active=active   NRestarts=0
+--- top processes ---
+    PID USER     %CPU %MEM   RSS COMMAND
+   1093 radxa     9.7 10.1 204252 python3
+   1156 radxa     0.3  7.3 148492 python3
+   1124 mediad    0.4  3.1 63728 mediad
+    937 root      9.0  2.3 47144 robotd
+    716 root      0.0  1.0 20708 python3
+    862 root      1.7  0.9 19564 NetworkManager
+   1088 root      0.2  0.7 15068 microduck-netch
+      1 root      1.0  0.7 14136 systemd
+    342 systemd+  0.0  0.6 13580 systemd-resolve
+    864 root      0.1  0.5 11912 wpa_supplicant
+  15325 radxa     9.7  0.5 11856 systemd
+--- thermal ---
+soc-thermal=62777 gpu-thermal=58888 
+--- duck-echo status ---
+{"ok": true, "status": {"listening": false, "music": false, "microphone_source": "onboard", "microphone_level_dbfs": null, "runtime_root": "/opt/microduck/software/releases/2026.11.30", "voice_ready": true, "rhythm": {"bpm": null, "confidence": 0.0, "feel": "unknown", "level": 0.0, "last_beat": null, "age": null}, "error": null, "last": null, "echo": false, "denoise": "high"}}
+--- snd fds ---
+===== SAMPLER (14s) =====
+Traceback (most recent call last):
+  File "<stdin>", line 17, in <module>
+ValueError: invalid literal for int() with base 10: '4112.23'
+t=0.8 arecord 4s 15:42:49.729250209
+arecord rc=0 15:42:53.814253712
+t~6 aplay 2s 15:42:54.832923180
+aplay rc=0 15:42:56.920202534
+===== SAMPLES =====
+t_s,cpu_pct,mem_available_mb,mem_used_mb,temp0_c,temp1_c,load1
+===== AFTER 2026-12-17T15:42:56+08:00 =====
+0.64 0.49 0.47 1/243 16203
+               total        used        free      shared  buff/cache   available
+Mem:            1967         554         992           7         452        1413
+Swap:            983           0         983
+--- services / restarts ---
+duck-echo          active=active   NRestarts=0
+mediad             active=active   NRestarts=0
+padd               active=active   NRestarts=0
+robotd             active=active   NRestarts=0
+microduck-studio   active=active   NRestarts=0
+tofd               active=active   NRestarts=0
+configd            active=active   NRestarts=0
+--- duck-echo status ---
+{"ok": true, "status": {"listening": false, "music": false, "microphone_source": "onboard", "microphone_level_dbfs": null, "runtime_root": "/opt/microduck/software/releases/2026.11.30", "voice_ready": true, "rhythm": {"bpm": null, "confidence": 0.0, "feel": "unknown", "level": 0.0, "last_beat": null, "age": null}, "error": null, "last": null, "echo": false, "denoise": "high"}}
+--- snd fds ---
+--- journal since test start (errors/warnings only) ---
+--- journal since test start (tail all) ---
+-- No entries --
+--- network ---
+       3829826   17012      0       0       0       0 
+    TX:  bytes packets errors dropped carrier collsns           
+      23961986   36206      0       0       0       0 
+    altname wlxccc8373d52aa
+===== DONE 2026-12-17T15:42:59+08:00 =====

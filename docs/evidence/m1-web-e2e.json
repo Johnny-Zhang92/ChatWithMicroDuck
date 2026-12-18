@@ -1,0 +1,23 @@
+{
+  "started_at": "2026-12-18T11:13:22",
+  "initial_pills": "WebSocket：已连接\nMicroduck：在线\n会话：未开始",
+  "initial_status": "设备在线 — 按住按钮（或空格键）开始说话",
+  "mouse_turn": {
+    "ready_ms": 831.4,
+    "hold_ms": 1635.7,
+    "assistant_entries_after": 1,
+    "status_after": "设备在线 — 按住按钮（或空格键）开始说话",
+    "last_assistant_text": "Microduck AI\n模拟\nmock\n11:13:30\n【模拟回答】已收到 1.16 秒音频（55680 字节，58 帧）。这是 MockProvider 的固定链路测试回答，未进行真实语音识别。"
+  },
+  "keyboard_turn": {
+    "ready_ms": 826.0,
+    "hold_ms": 1629.9,
+    "assistant_entries_before": 1,
+    "assistant_entries_after": 2,
+    "status_after": "设备在线 — 按住按钮（或空格键）开始说话",
+    "last_assistant_text": "Microduck AI\n模拟\nmock\n11:13:36\n【模拟回答】已收到 1.14 秒音频（54720 字节，57 帧）。这是 MockProvider 的固定链路测试回答，未进行真实语音识别。"
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "finished_at": "2026-12-18T11:13:38"
+}

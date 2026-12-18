@@ -1,0 +1,49 @@
+===== D2-1 capture exclusivity 11:54:25.726946776 =====
+/proc/asound/card1/pcm0c/sub0/status: state: RUNNING
+/proc/asound/card1/pcm0p/sub0/status: closed
+duck-echo listening=False music=False err=None
+arecord: main:850: audio open error: Device or resource busy
+second arecord rc=1 (expect nonzero, EBUSY)
+first arecord rc=0
+/proc/asound/card1/pcm0c/sub0/status: closed
+/proc/asound/card1/pcm0p/sub0/status: closed
+after-release arecord rc=0 (expect 0)
+===== D2-2 playback exclusivity 11:54:31.886963977 =====
+/proc/asound/card1/pcm0c/sub0/status: closed
+/proc/asound/card1/pcm0p/sub0/status: state: RUNNING
+duck-echo listening=False music=False err=None
+aplay: main:850: audio open error: Device or resource busy
+second aplay rc=1 (expect nonzero, EBUSY)
+first aplay rc=0
+/proc/asound/card1/pcm0c/sub0/status: closed
+/proc/asound/card1/pcm0p/sub0/status: closed
+after-release aplay rc=0 (expect 0)
+===== D2-3 alternating record/play 11:54:35.003549952 =====
+-- cycle 1 record 2s
+rec rc=0
+/proc/asound/card1/pcm0c/sub0/status: closed
+/proc/asound/card1/pcm0p/sub0/status: closed
+-- cycle 1 play 2s
+play rc=0
+/proc/asound/card1/pcm0c/sub0/status: closed
+/proc/asound/card1/pcm0p/sub0/status: closed
+-- cycle 2 record 2s
+rec rc=0
+/proc/asound/card1/pcm0c/sub0/status: closed
+/proc/asound/card1/pcm0p/sub0/status: closed
+-- cycle 2 play 2s
+play rc=0
+/proc/asound/card1/pcm0c/sub0/status: closed
+/proc/asound/card1/pcm0p/sub0/status: closed
+===== D2-4 simultaneous full-duplex probe 11:54:43.256983232 =====
+fd play rc=0
+fd rec rc=0
+/proc/asound/card1/pcm0c/sub0/status: closed
+/proc/asound/card1/pcm0p/sub0/status: closed
+===== DONE 11:54:46.305148707 =====
+duck-echo    active
+mediad       active
+padd         active
+robotd       active
+--- duck-echo journal last 2min ---
+-- No entries --

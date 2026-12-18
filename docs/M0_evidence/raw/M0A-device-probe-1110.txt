@@ -1,0 +1,1381 @@
+===== PROBE TIME =====
+2026-12-17T11:06:15+08:00
+===== UNAME =====
+Linux duck-0fb4 6.1.115-vendor-rk35xx #1 SMP Fri Jan 16 11:40:29 UTC 2026 aarch64 GNU/Linux
+===== OS-RELEASE =====
+PRETTY_NAME="Armbian 26.2.1 trixie"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.3
+ID=debian
+HOME_URL="https://www.armbian.com"
+SUPPORT_URL="https://forum.armbian.com"
+BUG_REPORT_URL="https://www.armbian.com/bugs"
+ARMBIAN_PRETTY_NAME="Armbian 26.2.1 trixie"
+===== MODEL =====
+Radxa ZERO 3
+===== LSCPU =====
+Architecture:                         aarch64
+CPU op-mode(s):                       32-bit, 64-bit
+Byte Order:                           Little Endian
+CPU(s):                               4
+On-line CPU(s) list:                  0-3
+Vendor ID:                            ARM
+Model name:                           Cortex-A55
+Model:                                0
+Thread(s) per core:                   1
+Core(s) per cluster:                  4
+Socket(s):                            -
+Cluster(s):                           1
+Stepping:                             r2p0
+CPU(s) scaling MHz:                   100%
+CPU max MHz:                          1800.0000
+CPU min MHz:                          408.0000
+BogoMIPS:                             48.00
+Flags:                                fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+Vulnerability Gather data sampling:   Not affected
+Vulnerability Itlb multihit:          Not affected
+Vulnerability L1tf:                   Not affected
+Vulnerability Mds:                    Not affected
+Vulnerability Meltdown:               Not affected
+Vulnerability Mmio stale data:        Not affected
+Vulnerability Reg file data sampling: Not affected
+Vulnerability Retbleed:               Not affected
+Vulnerability Spec rstack overflow:   Not affected
+Vulnerability Spec store bypass:      Not affected
+Vulnerability Spectre v1:             Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:             Not affected
+Vulnerability Srbds:                  Not affected
+Vulnerability Tsx async abort:        Not affected
+===== MEM =====
+               total        used        free      shared  buff/cache   available
+Mem:           1.9Gi       589Mi       940Mi       8.4Mi       470Mi       1.3Gi
+Swap:          983Mi          0B       983Mi
+===== DISK =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mmcblk1p1   29G  2.8G   26G  10% /
+tmpfs           984M  4.0K  984M   1% /tmp
+/dev/mmcblk1p1   29G  2.8G   26G  10% /
+tmpfs           197M  8.5M  189M   5% /run
+===== HOSTNAME/IPS =====
+duck-0fb4
+10.89.136.4 2408:8459:3261:9ab9:15d1:9351:558d:f359 
+===== IP ADDR =====
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+3: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    altname wlxccc8373d52aa
+    inet 10.89.136.4/24 brd 10.89.136.255 scope global dynamic noprefixroute wlan0
+       valid_lft 2013sec preferred_lft 2013sec
+===== IP ROUTE =====
+default via 10.89.136.171 dev wlan0 proto dhcp src 10.89.136.4 metric 600 
+10.89.136.0/24 dev wlan0 proto kernel scope link src 10.89.136.4 metric 600 
+===== ALSA CARDS =====
+ 0 [rockchiphdmi0  ]: simple-card - rockchip-hdmi0
+                      rockchip-hdmi0
+ 1 [aic3104        ]: simple-card - aic3104
+                      aic3104
+===== ALSA PCM =====
+00-00: fe400000.i2s-i2s-hifi i2s-hifi-0 : fe400000.i2s-i2s-hifi i2s-hifi-0 : playback 1
+01-00: fe430000.i2s-tlv320aic3x-hifi tlv320aic3x-hifi-0 : fe430000.i2s-tlv320aic3x-hifi tlv320aic3x-hifi-0 : playback 1 : capture 1
+===== ALSA DEVICES =====
+  1:        : sequencer
+  2: [ 0- 0]: digital audio playback
+  3: [ 0]   : control
+  4: [ 1- 0]: digital audio playback
+  5: [ 1- 0]: digital audio capture
+  6: [ 1]   : control
+ 33:        : timer
+===== ALSA MODULES =====
+aic8800_fdrv          389120  0
+snd_soc_tlv320aic3x_i2c    16384  1
+snd_soc_tlv320aic3x    69632  1 snd_soc_tlv320aic3x_i2c
+rk805_pwrkey           16384  0
+aic8800_btlpm          16384  0
+aic8800_bsp            77824  2 aic8800_btlpm,aic8800_fdrv
+===== ARECORD -l =====
+**** List of CAPTURE Hardware Devices ****
+card 1: aic3104 [aic3104], device 0: fe430000.i2s-tlv320aic3x-hifi tlv320aic3x-hifi-0 [fe430000.i2s-tlv320aic3x-hifi tlv320aic3x-hifi-0]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+===== APLAY -l =====
+**** List of PLAYBACK Hardware Devices ****
+card 0: rockchiphdmi0 [rockchip-hdmi0], device 0: fe400000.i2s-i2s-hifi i2s-hifi-0 [fe400000.i2s-i2s-hifi i2s-hifi-0]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 1: aic3104 [aic3104], device 0: fe430000.i2s-tlv320aic3x-hifi tlv320aic3x-hifi-0 [fe430000.i2s-tlv320aic3x-hifi tlv320aic3x-hifi-0]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+===== ARECORD -L =====
+null
+    Discard all samples (playback) or generate zero samples (capture)
+hw:CARD=aic3104,DEV=0
+    aic3104, fe430000.i2s-tlv320aic3x-hifi tlv320aic3x-hifi-0
+    Direct hardware device without any conversions
+plughw:CARD=aic3104,DEV=0
+    aic3104, fe430000.i2s-tlv320aic3x-hifi tlv320aic3x-hifi-0
+    Hardware device with all software conversions
+default:CARD=aic3104
+    aic3104, fe430000.i2s-tlv320aic3x-hifi tlv320aic3x-hifi-0
+    Default Audio Device
+sysdefault:CARD=aic3104
+    aic3104, fe430000.i2s-tlv320aic3x-hifi tlv320aic3x-hifi-0
+    Default Audio Device
+dsnoop:CARD=aic3104,DEV=0
+    aic3104, fe430000.i2s-tlv320aic3x-hifi tlv320aic3x-hifi-0
+    Direct sample snooping device
+===== APLAY -L =====
+null
+    Discard all samples (playback) or generate zero samples (capture)
+hw:CARD=rockchiphdmi0,DEV=0
+    rockchip-hdmi0, fe400000.i2s-i2s-hifi i2s-hifi-0
+    Direct hardware device without any conversions
+plughw:CARD=rockchiphdmi0,DEV=0
+    rockchip-hdmi0, fe400000.i2s-i2s-hifi i2s-hifi-0
+    Hardware device with all software conversions
+default:CARD=rockchiphdmi0
+    rockchip-hdmi0, fe400000.i2s-i2s-hifi i2s-hifi-0
+    Default Audio Device
+sysdefault:CARD=rockchiphdmi0
+    rockchip-hdmi0, fe400000.i2s-i2s-hifi i2s-hifi-0
+    Default Audio Device
+dmix:CARD=rockchiphdmi0,DEV=0
+    rockchip-hdmi0, fe400000.i2s-i2s-hifi i2s-hifi-0
+    Direct sample mixing device
+hw:CARD=aic3104,DEV=0
+    aic3104, fe430000.i2s-tlv320aic3x-hifi tlv320aic3x-hifi-0
+    Direct hardware device without any conversions
+plughw:CARD=aic3104,DEV=0
+    aic3104, fe430000.i2s-tlv320aic3x-hifi tlv320aic3x-hifi-0
+    Hardware device with all software conversions
+default:CARD=aic3104
+    aic3104, fe430000.i2s-tlv320aic3x-hifi tlv320aic3x-hifi-0
+    Default Audio Device
+sysdefault:CARD=aic3104
+    aic3104, fe430000.i2s-tlv320aic3x-hifi tlv320aic3x-hifi-0
+    Default Audio Device
+dmix:CARD=aic3104,DEV=0
+    aic3104, fe430000.i2s-tlv320aic3x-hifi tlv320aic3x-hifi-0
+    Direct sample mixing device
+===== MIXER S controls (aic3104) =====
+Simple mixer control 'PCM',0
+Simple mixer control 'Line',0
+Simple mixer control 'Line DAC',0
+Simple mixer control 'Line Line2 Bypass',0
+Simple mixer control 'Line PGA Bypass',0
+Simple mixer control 'I2S3 I2STDM Digital Loopback Mode',0
+Simple mixer control 'I2S3 Receive PATH0 Source Select',0
+Simple mixer control 'I2S3 Receive PATH1 Source Select',0
+Simple mixer control 'I2S3 Receive PATH2 Source Select',0
+Simple mixer control 'I2S3 Receive PATH3 Source Select',0
+Simple mixer control 'I2S3 Transmit SDO0 Source Select',0
+Simple mixer control 'I2S3 Transmit SDO1 Source Select',0
+Simple mixer control 'I2S3 Transmit SDO2 Source Select',0
+Simple mixer control 'I2S3 Transmit SDO3 Source Select',0
+Simple mixer control 'Mono',0
+Simple mixer control 'Mono DAC',0
+Simple mixer control 'Mono Line2 Bypass',0
+Simple mixer control 'Mono Mixer DACL1',0
+Simple mixer control 'Mono Mixer DACR1',0
+Simple mixer control 'Mono Mixer Line2L Bypass',0
+Simple mixer control 'Mono Mixer Line2R Bypass',0
+Simple mixer control 'Mono Mixer PGAL Bypass',0
+Simple mixer control 'Mono Mixer PGAR Bypass',0
+Simple mixer control 'Mono PGA Bypass',0
+Simple mixer control 'ADC HPF Cut-off',0
+Simple mixer control 'AGC',0
+Simple mixer control 'De-emphasis',0
+Simple mixer control 'HP',0
+Simple mixer control 'HP DAC',0
+Simple mixer control 'HP Line2 Bypass',0
+Simple mixer control 'HP PGA Bypass',0
+Simple mixer control 'HPCOM',0
+Simple mixer control 'HPCOM DAC',0
+Simple mixer control 'HPCOM Line2 Bypass',0
+Simple mixer control 'HPCOM PGA Bypass',0
+Simple mixer control 'Left AGC Attack time',0
+Simple mixer control 'Left AGC Decay time',0
+Simple mixer control 'Left AGC Target level',0
+Simple mixer control 'Left DAC Mux',0
+Simple mixer control 'Left HP Mixer DACL1',0
+Simple mixer control 'Left HP Mixer DACR1',0
+Simple mixer control 'Left HP Mixer Line2L Bypass',0
+Simple mixer control 'Left HP Mixer Line2R Bypass',0
+Simple mixer control 'Left HP Mixer PGAL Bypass',0
+Simple mixer control 'Left HP Mixer PGAR Bypass',0
+Simple mixer control 'Left HPCOM Mixer DACL1',0
+Simple mixer control 'Left HPCOM Mixer DACR1',0
+Simple mixer control 'Left HPCOM Mixer Line2L Bypass',0
+Simple mixer control 'Left HPCOM Mixer Line2R Bypass',0
+Simple mixer control 'Left HPCOM Mixer PGAL Bypass',0
+Simple mixer control 'Left HPCOM Mixer PGAR Bypass',0
+Simple mixer control 'Left HPCOM Mux',0
+Simple mixer control 'Left Line Mixer DACL1',0
+Simple mixer control 'Left Line Mixer DACR1',0
+Simple mixer control 'Left Line Mixer Line2L Bypass',0
+Simple mixer control 'Left Line Mixer Line2R Bypass',0
+Simple mixer control 'Left Line Mixer PGAL Bypass',0
+Simple mixer control 'Left Line Mixer PGAR Bypass',0
+Simple mixer control 'Left Line1L Mux',0
+Simple mixer control 'Left Line1R Mux',0
+Simple mixer control 'Left Line2L Mux',0
+Simple mixer control 'Left PGA Mixer Line1L',0
+Simple mixer control 'Left PGA Mixer Line1R',0
+Simple mixer control 'Left PGA Mixer Line2L',0
+Simple mixer control 'Left PGA Mixer Mic3L',0
+Simple mixer control 'Left PGA Mixer Mic3R',0
+Simple mixer control 'Output Driver Power-On time',0
+Simple mixer control 'Output Driver Ramp-up step',0
+Simple mixer control 'PGA',0
+Simple mixer control 'Right AGC Attack time',0
+Simple mixer control 'Right AGC Decay time',0
+Simple mixer control 'Right AGC Target level',0
+Simple mixer control 'Right DAC Mux',0
+Simple mixer control 'Right HP Mixer DACL1',0
+Simple mixer control 'Right HP Mixer DACR1',0
+Simple mixer control 'Right HP Mixer Line2L Bypass',0
+Simple mixer control 'Right HP Mixer Line2R Bypass',0
+Simple mixer control 'Right HP Mixer PGAL Bypass',0
+Simple mixer control 'Right HP Mixer PGAR Bypass',0
+Simple mixer control 'Right HPCOM Mixer DACL1',0
+Simple mixer control 'Right HPCOM Mixer DACR1',0
+Simple mixer control 'Right HPCOM Mixer Line2L Bypass',0
+Simple mixer control 'Right HPCOM Mixer Line2R Bypass',0
+Simple mixer control 'Right HPCOM Mixer PGAL Bypass',0
+Simple mixer control 'Right HPCOM Mixer PGAR Bypass',0
+Simple mixer control 'Right HPCOM Mux',0
+Simple mixer control 'Right Line Mixer DACL1',0
+Simple mixer control 'Right Line Mixer DACR1',0
+Simple mixer control 'Right Line Mixer Line2L Bypass',0
+Simple mixer control 'Right Line Mixer Line2R Bypass',0
+Simple mixer control 'Right Line Mixer PGAL Bypass',0
+Simple mixer control 'Right Line Mixer PGAR Bypass',0
+Simple mixer control 'Right Line1L Mux',0
+Simple mixer control 'Right Line1R Mux',0
+Simple mixer control 'Right Line2R Mux',0
+Simple mixer control 'Right PGA Mixer Line1L',0
+Simple mixer control 'Right PGA Mixer Line1R',0
+Simple mixer control 'Right PGA Mixer Line2R',0
+Simple mixer control 'Right PGA Mixer Mic3L',0
+Simple mixer control 'Right PGA Mixer Mic3R',0
+===== MIXER S controls (card 1) =====
+Simple mixer control 'PCM',0
+Simple mixer control 'Line',0
+Simple mixer control 'Line DAC',0
+Simple mixer control 'Line Line2 Bypass',0
+Simple mixer control 'Line PGA Bypass',0
+Simple mixer control 'I2S3 I2STDM Digital Loopback Mode',0
+Simple mixer control 'I2S3 Receive PATH0 Source Select',0
+Simple mixer control 'I2S3 Receive PATH1 Source Select',0
+Simple mixer control 'I2S3 Receive PATH2 Source Select',0
+Simple mixer control 'I2S3 Receive PATH3 Source Select',0
+Simple mixer control 'I2S3 Transmit SDO0 Source Select',0
+Simple mixer control 'I2S3 Transmit SDO1 Source Select',0
+Simple mixer control 'I2S3 Transmit SDO2 Source Select',0
+Simple mixer control 'I2S3 Transmit SDO3 Source Select',0
+Simple mixer control 'Mono',0
+Simple mixer control 'Mono DAC',0
+Simple mixer control 'Mono Line2 Bypass',0
+Simple mixer control 'Mono Mixer DACL1',0
+Simple mixer control 'Mono Mixer DACR1',0
+Simple mixer control 'Mono Mixer Line2L Bypass',0
+Simple mixer control 'Mono Mixer Line2R Bypass',0
+Simple mixer control 'Mono Mixer PGAL Bypass',0
+Simple mixer control 'Mono Mixer PGAR Bypass',0
+Simple mixer control 'Mono PGA Bypass',0
+Simple mixer control 'ADC HPF Cut-off',0
+Simple mixer control 'AGC',0
+Simple mixer control 'De-emphasis',0
+Simple mixer control 'HP',0
+Simple mixer control 'HP DAC',0
+Simple mixer control 'HP Line2 Bypass',0
+Simple mixer control 'HP PGA Bypass',0
+Simple mixer control 'HPCOM',0
+Simple mixer control 'HPCOM DAC',0
+Simple mixer control 'HPCOM Line2 Bypass',0
+Simple mixer control 'HPCOM PGA Bypass',0
+Simple mixer control 'Left AGC Attack time',0
+Simple mixer control 'Left AGC Decay time',0
+Simple mixer control 'Left AGC Target level',0
+Simple mixer control 'Left DAC Mux',0
+Simple mixer control 'Left HP Mixer DACL1',0
+Simple mixer control 'Left HP Mixer DACR1',0
+Simple mixer control 'Left HP Mixer Line2L Bypass',0
+Simple mixer control 'Left HP Mixer Line2R Bypass',0
+Simple mixer control 'Left HP Mixer PGAL Bypass',0
+Simple mixer control 'Left HP Mixer PGAR Bypass',0
+Simple mixer control 'Left HPCOM Mixer DACL1',0
+Simple mixer control 'Left HPCOM Mixer DACR1',0
+Simple mixer control 'Left HPCOM Mixer Line2L Bypass',0
+Simple mixer control 'Left HPCOM Mixer Line2R Bypass',0
+Simple mixer control 'Left HPCOM Mixer PGAL Bypass',0
+Simple mixer control 'Left HPCOM Mixer PGAR Bypass',0
+Simple mixer control 'Left HPCOM Mux',0
+Simple mixer control 'Left Line Mixer DACL1',0
+Simple mixer control 'Left Line Mixer DACR1',0
+Simple mixer control 'Left Line Mixer Line2L Bypass',0
+Simple mixer control 'Left Line Mixer Line2R Bypass',0
+Simple mixer control 'Left Line Mixer PGAL Bypass',0
+Simple mixer control 'Left Line Mixer PGAR Bypass',0
+Simple mixer control 'Left Line1L Mux',0
+Simple mixer control 'Left Line1R Mux',0
+Simple mixer control 'Left Line2L Mux',0
+Simple mixer control 'Left PGA Mixer Line1L',0
+Simple mixer control 'Left PGA Mixer Line1R',0
+Simple mixer control 'Left PGA Mixer Line2L',0
+Simple mixer control 'Left PGA Mixer Mic3L',0
+Simple mixer control 'Left PGA Mixer Mic3R',0
+Simple mixer control 'Output Driver Power-On time',0
+Simple mixer control 'Output Driver Ramp-up step',0
+Simple mixer control 'PGA',0
+Simple mixer control 'Right AGC Attack time',0
+Simple mixer control 'Right AGC Decay time',0
+Simple mixer control 'Right AGC Target level',0
+Simple mixer control 'Right DAC Mux',0
+Simple mixer control 'Right HP Mixer DACL1',0
+Simple mixer control 'Right HP Mixer DACR1',0
+Simple mixer control 'Right HP Mixer Line2L Bypass',0
+Simple mixer control 'Right HP Mixer Line2R Bypass',0
+Simple mixer control 'Right HP Mixer PGAL Bypass',0
+Simple mixer control 'Right HP Mixer PGAR Bypass',0
+Simple mixer control 'Right HPCOM Mixer DACL1',0
+Simple mixer control 'Right HPCOM Mixer DACR1',0
+Simple mixer control 'Right HPCOM Mixer Line2L Bypass',0
+Simple mixer control 'Right HPCOM Mixer Line2R Bypass',0
+Simple mixer control 'Right HPCOM Mixer PGAL Bypass',0
+Simple mixer control 'Right HPCOM Mixer PGAR Bypass',0
+Simple mixer control 'Right HPCOM Mux',0
+Simple mixer control 'Right Line Mixer DACL1',0
+Simple mixer control 'Right Line Mixer DACR1',0
+Simple mixer control 'Right Line Mixer Line2L Bypass',0
+Simple mixer control 'Right Line Mixer Line2R Bypass',0
+Simple mixer control 'Right Line Mixer PGAL Bypass',0
+Simple mixer control 'Right Line Mixer PGAR Bypass',0
+Simple mixer control 'Right Line1L Mux',0
+Simple mixer control 'Right Line1R Mux',0
+Simple mixer control 'Right Line2R Mux',0
+Simple mixer control 'Right PGA Mixer Line1L',0
+Simple mixer control 'Right PGA Mixer Line1R',0
+Simple mixer control 'Right PGA Mixer Line2R',0
+Simple mixer control 'Right PGA Mixer Mic3L',0
+Simple mixer control 'Right PGA Mixer Mic3R',0
+===== MIXER CONTENTS (aic3104) =====
+numid=26,iface=MIXER,name='PCM Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=127,step=0
+  : values=127,127
+  | dBscale-min=-63.50dB,step=0.50dB,mute=0
+numid=40,iface=MIXER,name='Line DAC Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=118,step=0
+  : values=118,118
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=18,iface=MIXER,name='Line Line2 Bypass Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=118,step=0
+  : values=71,71
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=39,iface=MIXER,name='Line PGA Bypass Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=118,step=0
+  : values=71,71
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=46,iface=MIXER,name='Line Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=2
+  : values=on,on
+numid=45,iface=MIXER,name='Line Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=9,step=0
+  : values=9,9
+  | dBscale-min=0.00dB,step=1.00dB,mute=0
+numid=23,iface=MIXER,name='Mono DAC Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=118,step=0
+  : values=71,71
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=21,iface=MIXER,name='Mono Line2 Bypass Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=118,step=0
+  : values=71,71
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=122,iface=MIXER,name='Mono Mixer DACL1 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=125,iface=MIXER,name='Mono Mixer DACR1 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=120,iface=MIXER,name='Mono Mixer Line2L Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=123,iface=MIXER,name='Mono Mixer Line2R Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=121,iface=MIXER,name='Mono Mixer PGAL Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=124,iface=MIXER,name='Mono Mixer PGAR Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=22,iface=MIXER,name='Mono PGA Bypass Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=118,step=0
+  : values=71,71
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=24,iface=MIXER,name='Mono Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=25,iface=MIXER,name='Mono Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=9,step=0
+  : values=0
+  | dBscale-min=0.00dB,step=1.00dB,mute=0
+numid=61,iface=MIXER,name='ADC HPF Cut-off'
+  ; type=ENUMERATED,access=rw------,values=2,items=4
+  ; Item #0 'Disabled'
+  ; Item #1 '0.0045xFs'
+  ; Item #2 '0.0125xFs'
+  ; Item #3 '0.025xFs'
+  : values=0,0
+numid=9,iface=MIXER,name='I2S3 I2STDM Digital Loopback Mode'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'Disabled'
+  ; Item #1 'Mode1'
+  ; Item #2 'Mode2'
+  ; Item #3 'Mode2 Swap'
+  : values=0
+numid=4,iface=MIXER,name='I2S3 Receive PATH0 Source Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From SDI0'
+  ; Item #1 'From SDI1'
+  ; Item #2 'From SDI2'
+  ; Item #3 'From SDI3'
+  : values=0
+numid=3,iface=MIXER,name='I2S3 Receive PATH1 Source Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From SDI0'
+  ; Item #1 'From SDI1'
+  ; Item #2 'From SDI2'
+  ; Item #3 'From SDI3'
+  : values=1
+numid=2,iface=MIXER,name='I2S3 Receive PATH2 Source Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From SDI0'
+  ; Item #1 'From SDI1'
+  ; Item #2 'From SDI2'
+  ; Item #3 'From SDI3'
+  : values=2
+numid=1,iface=MIXER,name='I2S3 Receive PATH3 Source Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From SDI0'
+  ; Item #1 'From SDI1'
+  ; Item #2 'From SDI2'
+  ; Item #3 'From SDI3'
+  : values=3
+numid=8,iface=MIXER,name='I2S3 Transmit SDO0 Source Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From PATH0'
+  ; Item #1 'From PATH1'
+  ; Item #2 'From PATH2'
+  ; Item #3 'From PATH3'
+  : values=0
+numid=7,iface=MIXER,name='I2S3 Transmit SDO1 Source Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From PATH0'
+  ; Item #1 'From PATH1'
+  ; Item #2 'From PATH2'
+  ; Item #3 'From PATH3'
+  : values=1
+numid=6,iface=MIXER,name='I2S3 Transmit SDO2 Source Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From PATH0'
+  ; Item #1 'From PATH1'
+  ; Item #2 'From PATH2'
+  ; Item #3 'From PATH3'
+  : values=2
+numid=5,iface=MIXER,name='I2S3 Transmit SDO3 Source Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From PATH0'
+  ; Item #1 'From PATH1'
+  ; Item #2 'From PATH2'
+  ; Item #3 'From PATH3'
+  : values=3
+numid=51,iface=MIXER,name='AGC Switch'
+  ; type=BOOLEAN,access=rw------,values=2
+  : values=off,off
+numid=58,iface=MIXER,name='De-emphasis Switch'
+  ; type=BOOLEAN,access=rw------,values=2
+  : values=off,off
+numid=42,iface=MIXER,name='HP DAC Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=118,step=0
+  : values=71,71
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=19,iface=MIXER,name='HP Line2 Bypass Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=118,step=0
+  : values=71,71
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=41,iface=MIXER,name='HP PGA Bypass Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=118,step=0
+  : values=71,71
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=48,iface=MIXER,name='HP Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=2
+  : values=on,on
+numid=47,iface=MIXER,name='HP Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=9,step=0
+  : values=0,0
+  | dBscale-min=0.00dB,step=1.00dB,mute=0
+numid=44,iface=MIXER,name='HPCOM DAC Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=118,step=0
+  : values=71,71
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=20,iface=MIXER,name='HPCOM Line2 Bypass Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=118,step=0
+  : values=71,71
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=43,iface=MIXER,name='HPCOM PGA Bypass Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=118,step=0
+  : values=71,71
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=50,iface=MIXER,name='HPCOM Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=2
+  : values=on,on
+numid=49,iface=MIXER,name='HPCOM Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=9,step=0
+  : values=0,0
+  | dBscale-min=0.00dB,step=1.00dB,mute=0
+numid=54,iface=MIXER,name='Left AGC Attack time'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 '8ms'
+  ; Item #1 '11ms'
+  ; Item #2 '16ms'
+  ; Item #3 '20ms'
+  : values=0
+numid=56,iface=MIXER,name='Left AGC Decay time'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 '100ms'
+  ; Item #1 '200ms'
+  ; Item #2 '400ms'
+  ; Item #3 '500ms'
+  : values=0
+numid=52,iface=MIXER,name='Left AGC Target level'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 '-5.5dB'
+  ; Item #1 '-8dB'
+  ; Item #2 '-10dB'
+  ; Item #3 '-12dB'
+  ; Item #4 '-14dB'
+  ; Item #5 '-17dB'
+  ; Item #6 '-20dB'
+  ; Item #7 '-24dB'
+  : values=0
+numid=64,iface=MIXER,name='Left DAC Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'DAC_L1'
+  ; Item #1 'DAC_L3'
+  ; Item #2 'DAC_L2'
+  : values=0
+numid=97,iface=MIXER,name='Left HP Mixer DACL1 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=32,iface=MIXER,name='Left HP Mixer DACR1 Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=118,step=0
+  : values=118
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=99,iface=MIXER,name='Left HP Mixer DACR1 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=100,iface=MIXER,name='Left HP Mixer Line2L Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=101,iface=MIXER,name='Left HP Mixer Line2R Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=14,iface=MIXER,name='Left HP Mixer Line2R Bypass Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=118,step=0
+  : values=118
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=96,iface=MIXER,name='Left HP Mixer PGAL Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=98,iface=MIXER,name='Left HP Mixer PGAR Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=31,iface=MIXER,name='Left HP Mixer PGAR Bypass Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=118,step=0
+  : values=118
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=109,iface=MIXER,name='Left HPCOM Mixer DACL1 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=36,iface=MIXER,name='Left HPCOM Mixer DACR1 Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=118,step=0
+  : values=118
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=111,iface=MIXER,name='Left HPCOM Mixer DACR1 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=112,iface=MIXER,name='Left HPCOM Mixer Line2L Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=113,iface=MIXER,name='Left HPCOM Mixer Line2R Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=16,iface=MIXER,name='Left HPCOM Mixer Line2R Bypass Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=118,step=0
+  : values=118
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=108,iface=MIXER,name='Left HPCOM Mixer PGAL Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=110,iface=MIXER,name='Left HPCOM Mixer PGAR Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=35,iface=MIXER,name='Left HPCOM Mixer PGAR Bypass Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=118,step=0
+  : values=118
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=65,iface=MIXER,name='Left HPCOM Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'differential of HPLOUT'
+  ; Item #1 'constant VCM'
+  ; Item #2 'single-ended'
+  : values=0
+numid=85,iface=MIXER,name='Left Line Mixer DACL1 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=28,iface=MIXER,name='Left Line Mixer DACR1 Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=118,step=0
+  : values=118
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=87,iface=MIXER,name='Left Line Mixer DACR1 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=88,iface=MIXER,name='Left Line Mixer Line2L Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=89,iface=MIXER,name='Left Line Mixer Line2R Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=12,iface=MIXER,name='Left Line Mixer Line2R Bypass Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=118,step=0
+  : values=118
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=84,iface=MIXER,name='Left Line Mixer PGAL Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=86,iface=MIXER,name='Left Line Mixer PGAR Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=27,iface=MIXER,name='Left Line Mixer PGAR Bypass Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=118,step=0
+  : values=118
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=68,iface=MIXER,name='Left Line1L Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'single-ended'
+  ; Item #1 'differential'
+  : values=0
+numid=69,iface=MIXER,name='Left Line1R Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'single-ended'
+  ; Item #1 'differential'
+  : values=0
+numid=77,iface=MIXER,name='Left Line2L Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'single-ended'
+  ; Item #1 'differential'
+  : values=0
+numid=72,iface=MIXER,name='Left PGA Mixer Line1L Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=73,iface=MIXER,name='Left PGA Mixer Line1R Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=74,iface=MIXER,name='Left PGA Mixer Line2L Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=75,iface=MIXER,name='Left PGA Mixer Mic3L Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=76,iface=MIXER,name='Left PGA Mixer Mic3R Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=62,iface=MIXER,name='Output Driver Power-On time'
+  ; type=ENUMERATED,access=rw------,values=1,items=12
+  ; Item #0 '0us'
+  ; Item #1 '10us'
+  ; Item #2 '100us'
+  ; Item #3 '1ms'
+  ; Item #4 '10ms'
+  ; Item #5 '50ms'
+  ; Item #6 '100ms'
+  ; Item #7 '200ms'
+  ; Item #8 '400ms'
+  ; Item #9 '800ms'
+  ; Item #10 '2s'
+  ; Item #11 '4s'
+  : values=0
+numid=63,iface=MIXER,name='Output Driver Ramp-up step'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 '0ms'
+  ; Item #1 '1ms'
+  ; Item #2 '2ms'
+  ; Item #3 '4ms'
+  : values=0
+numid=60,iface=MIXER,name='PGA Capture Switch'
+  ; type=BOOLEAN,access=rw------,values=2
+  : values=on,on
+numid=59,iface=MIXER,name='PGA Capture Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=119,step=0
+  : values=60,60
+  | dBscale-min=0.00dB,step=0.50dB,mute=0
+numid=55,iface=MIXER,name='Right AGC Attack time'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 '8ms'
+  ; Item #1 '11ms'
+  ; Item #2 '16ms'
+  ; Item #3 '20ms'
+  : values=0
+numid=57,iface=MIXER,name='Right AGC Decay time'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 '100ms'
+  ; Item #1 '200ms'
+  ; Item #2 '400ms'
+  ; Item #3 '500ms'
+  : values=0
+numid=53,iface=MIXER,name='Right AGC Target level'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 '-5.5dB'
+  ; Item #1 '-8dB'
+  ; Item #2 '-10dB'
+  ; Item #3 '-12dB'
+  ; Item #4 '-14dB'
+  ; Item #5 '-17dB'
+  ; Item #6 '-20dB'
+  ; Item #7 '-24dB'
+  : values=0
+numid=66,iface=MIXER,name='Right DAC Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'DAC_R1'
+  ; Item #1 'DAC_R3'
+  ; Item #2 'DAC_R2'
+  : values=0
+numid=34,iface=MIXER,name='Right HP Mixer DACL1 Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=118,step=0
+  : values=118
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=103,iface=MIXER,name='Right HP Mixer DACL1 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=105,iface=MIXER,name='Right HP Mixer DACR1 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=106,iface=MIXER,name='Right HP Mixer Line2L Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=15,iface=MIXER,name='Right HP Mixer Line2L Bypass Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=118,step=0
+  : values=118
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=107,iface=MIXER,name='Right HP Mixer Line2R Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=102,iface=MIXER,name='Right HP Mixer PGAL Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=33,iface=MIXER,name='Right HP Mixer PGAL Bypass Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=118,step=0
+  : values=118
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=104,iface=MIXER,name='Right HP Mixer PGAR Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=38,iface=MIXER,name='Right HPCOM Mixer DACL1 Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=118,step=0
+  : values=118
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=115,iface=MIXER,name='Right HPCOM Mixer DACL1 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=117,iface=MIXER,name='Right HPCOM Mixer DACR1 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=118,iface=MIXER,name='Right HPCOM Mixer Line2L Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=17,iface=MIXER,name='Right HPCOM Mixer Line2L Bypass Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=118,step=0
+  : values=118
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=119,iface=MIXER,name='Right HPCOM Mixer Line2R Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=114,iface=MIXER,name='Right HPCOM Mixer PGAL Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=37,iface=MIXER,name='Right HPCOM Mixer PGAL Bypass Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=118,step=0
+  : values=118
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=116,iface=MIXER,name='Right HPCOM Mixer PGAR Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=67,iface=MIXER,name='Right HPCOM Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=5
+  ; Item #0 'differential of HPROUT'
+  ; Item #1 'constant VCM'
+  ; Item #2 'single-ended'
+  ; Item #3 'differential of HPLCOM'
+  ; Item #4 'external feedback'
+  : values=0
+numid=30,iface=MIXER,name='Right Line Mixer DACL1 Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=118,step=0
+  : values=118
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=91,iface=MIXER,name='Right Line Mixer DACL1 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=93,iface=MIXER,name='Right Line Mixer DACR1 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=94,iface=MIXER,name='Right Line Mixer Line2L Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=13,iface=MIXER,name='Right Line Mixer Line2L Bypass Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=118,step=0
+  : values=118
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=95,iface=MIXER,name='Right Line Mixer Line2R Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=90,iface=MIXER,name='Right Line Mixer PGAL Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=29,iface=MIXER,name='Right Line Mixer PGAL Bypass Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=118,step=0
+  : values=118
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+numid=92,iface=MIXER,name='Right Line Mixer PGAR Bypass Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=70,iface=MIXER,name='Right Line1L Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'single-ended'
+  ; Item #1 'differential'
+  : values=0
+numid=71,iface=MIXER,name='Right Line1R Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'single-ended'
+  ; Item #1 'differential'
+  : values=0
+numid=83,iface=MIXER,name='Right Line2R Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'single-ended'
+  ; Item #1 'differential'
+  : values=0
+numid=79,iface=MIXER,name='Right PGA Mixer Line1L Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=78,iface=MIXER,name='Right PGA Mixer Line1R Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=80,iface=MIXER,name='Right PGA Mixer Line2R Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=81,iface=MIXER,name='Right PGA Mixer Mic3L Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=82,iface=MIXER,name='Right PGA Mixer Mic3R Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=10,iface=PCM,name='I2S3 PCM Read Wait Time MS'
+  ; type=INTEGER,access=rw------,values=1,min=0,max=10000,step=1
+  : values=0
+numid=11,iface=PCM,name='I2S3 PCM Write Wait Time MS'
+  ; type=INTEGER,access=rw------,values=1,min=0,max=10000,step=1
+  : values=0
+===== /etc/asound.conf =====
+ls: cannot access '/etc/asound.conf': No such file or directory
+ls: cannot access '/root/.asoundrc': Permission denied
+ls: cannot access '/home/radxa/.asoundrc': No such file or directory
+cat: /etc/asound.conf: No such file or directory
+===== SND OPEN FDS (proc) =====
+===== FUSER /dev/snd =====
+fuser missing
+===== LSOF /dev/snd =====
+lsof: WARNING: can't stat() tracefs file system /sys/kernel/debug/tracing
+      Output information may be incomplete.
+lsof missing
+===== AUDIO-RELATED PROCESSES =====
+    PID    PPID USER     %CPU %MEM   RSS     ELAPSED  NI COMMAND
+  66549   66017 radxa     400  0.1  3720       00:00   0 ps -eo pid,ppid,user,pcpu,pmem,rss,etime,nice,args --sort=-pcpu
+  65886   65884 root     29.6  2.2 45976       00:04  10 /usr/bin/python3 -IS /opt/microduck/software/current/studio/deploy/microduck-helper robotd-update
+  66017   66013 radxa    14.8  0.1  3192       00:02   0 bash -s
+      1       0 root     13.7  0.7 14456    01:37:00   0 /sbin/init
+   1082       1 radxa     8.7  9.3 189144   01:36:45  10 /usr/bin/python3 -I run.py --listen 0.0.0.0:8000 --state-dir /var/lib/microduck-studio --log-dir /var/log/microduck-studio
+    933       1 root      8.1  2.2 44504    01:36:46   0 /opt/robot/feetech-ft5-r5/robotd --socket /run/robotd.sock --params /etc/robot/feetech-ft5/robotd.toml --port /dev/ttyS2
+  65785       1 radxa     5.9  0.5 11852       00:07   0 /usr/lib/systemd/systemd --user
+  65699     650 root      4.8  1.1 22792       00:16   0 /usr/bin/python3 /usr/local/lib/microduck-updater/health.py
+    645       1 message+  2.0  0.2  4508    01:36:48   0 /usr/bin/dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   1071       1 root      1.6  0.3  6172    01:36:45   0 /opt/robot/daemon/current/bin/configd --allow-user btd,radxa
+    877       1 root      1.3  0.9 19768    01:36:47   0 /usr/sbin/NetworkManager --no-daemon
+  66013   65773 radxa     1.2  0.3  7480       00:02   0 sshd-session: radxa@notty
+  65773    1113 root      1.0  0.5 10520       00:07   0 sshd-session: radxa [priv]
+  65884    1082 root      1.0  0.3  6500       00:04  10 sudo -n /usr/local/sbin/microduck-helper robotd-update
+  65808   65785 radxa     0.9  0.0  1532       00:06   0 /usr/bin/mpris-proxy
+    661       1 tofd      0.8  0.1  3716    01:36:48   0 /opt/robot/daemon/current/bin/tofd
+  30091       2 root      0.8  0.0     0       54:45   0 [kworker/u8:2-devfreq_wq]
+  51505       2 root      0.8  0.0     0       22:13   0 [kworker/u8:0-events_unbound]
+  58379       2 root      0.7  0.0     0       11:21   0 [kworker/u8:1-events_power_efficient]
+  65818   65785 radxa     0.6  0.1  3236       00:06   0 /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+     14       2 root      0.4  0.0     0    01:37:00   0 [rcu_sched]
+    938       1 padd      0.4  0.2  4672    01:36:45   0 /opt/robot/feetech-ft5-r5/padd --socket /run/robotd.sock --config /etc/robot/feetech-ft5/robotd.toml --max-head 2.5 --input-settings /etc/robot/feetech-ft5/pad-settings.json
+  63516       2 root      0.4  0.0     0       03:21   0 [kworker/u8:3-events_unbound]
+   1141       1 radxa     0.3  7.3 148104   01:36:44  10 /usr/bin/python3 /opt/microduck/software/current/duck-echo/duck_echo.py daemon --capture-device plughw:CARD=aic3104,DEV=0 --playback-device plughw:CARD=aic3104,DEV=0 --channel 1 --pitch 1.25 --voice-mode actions --trigger-mode toggle --reply-mode duck --speech-deps /opt/microduck/resources/asr-deps --voice-model /opt/microduck/resources/models/vosk-model-small-cn-0.22 --control-socket /run/duck-echo/control.sock
+   1075       1 root      0.2  0.7 15072    01:36:45   0 /usr/bin/python3 /usr/local/sbin/microduck-netcheck
+    510       2 root      0.2  0.0     0    01:36:50   - [aicwf_busrx_thread]
+  59788       2 root      0.2  0.0     0       09:10   0 [kworker/0:1-events]
+    551       1 root      0.1  0.4  9900    01:36:49   0 /usr/lib/systemd/systemd-journald
+   1114       1 mediad    0.1  3.4 70392    01:36:44   0 /opt/robot/feetech-ft5-r5/mediad
+    748       1 root      0.1  1.2 24552    01:36:48   0 /usr/bin/python3 -I /usr/local/lib/microduck-updater/run_control.py
+    879       1 root      0.1  0.5 11580    01:36:47   0 /usr/sbin/wpa_supplicant -u -s -O DIR=/run/wpa_supplicant GROUP=netdev
+    509       2 root      0.0  0.0     0    01:36:50   - [aicwf_bustx_thread]
+    886       1 btd       0.0  0.2  4808    01:36:47   0 /opt/robot/daemon/current/bin/btd
+    334       1 root      0.0  0.4  9704    01:36:52   0 /usr/bin/rkaiq_3A_server
+    508       2 root      0.0  0.0     0    01:36:50   0 [aicwf_pwrctl]
+     13       2 root      0.0  0.0     0    01:37:00   0 [ksoftirqd/0]
+  54135       2 root      0.0  0.0     0       18:00   0 [kworker/2:1-events_freezable]
+     24       2 root      0.0  0.0     0    01:37:00   0 [ksoftirqd/2]
+     19       2 root      0.0  0.0     0    01:37:00   0 [ksoftirqd/1]
+===== AUDIO-RELATED PROCESSES (filter) =====
+    650       1 root      0.0  0.3  6704    01:36:48 /usr/local/lib/microduck-updater/updaterd --config /etc/microduck-updater/updater.toml --socket /run/microduck-updater/engine.sock --token /var/lib/microduck-updater/unused-account.json
+    748       1 root      0.1  1.2 24552    01:36:48 /usr/bin/python3 -I /usr/local/lib/microduck-updater/run_control.py
+    933       1 root      8.1  2.2 44504    01:36:46 /opt/robot/feetech-ft5-r5/robotd --socket /run/robotd.sock --params /etc/robot/feetech-ft5/robotd.toml --port /dev/ttyS2
+    938       1 padd      0.4  0.2  4672    01:36:45 /opt/robot/feetech-ft5-r5/padd --socket /run/robotd.sock --config /etc/robot/feetech-ft5/robotd.toml --max-head 2.5 --input-settings /etc/robot/feetech-ft5/pad-settings.json
+   1075       1 root      0.2  0.7 15072    01:36:45 /usr/bin/python3 /usr/local/sbin/microduck-netcheck
+   1082       1 radxa     8.7  9.3 189144   01:36:45 /usr/bin/python3 -I run.py --listen 0.0.0.0:8000 --state-dir /var/lib/microduck-studio --log-dir /var/log/microduck-studio
+   1114       1 mediad    0.1  3.4 70392    01:36:44 /opt/robot/feetech-ft5-r5/mediad
+   1141       1 radxa     0.3  7.3 148104   01:36:44 /usr/bin/python3 /opt/microduck/software/current/duck-echo/duck_echo.py daemon --capture-device plughw:CARD=aic3104,DEV=0 --playback-device plughw:CARD=aic3104,DEV=0 --channel 1 --pitch 1.25 --voice-mode actions --trigger-mode toggle --reply-mode duck --speech-deps /opt/microduck/resources/asr-deps --voice-model /opt/microduck/resources/models/vosk-model-small-cn-0.22 --control-socket /run/duck-echo/control.sock
+   1205     933 root      0.0  0.0     0    01:36:41 [aplay] <defunct>
+  65699     650 root      4.7  1.1 22792       00:16 /usr/bin/python3 /usr/local/lib/microduck-updater/health.py
+  65884    1082 root      1.0  0.3  6500       00:04 sudo -n /usr/local/sbin/microduck-helper robotd-update
+  65886   65884 root     30.4  1.7 34816       00:04 /usr/bin/python3 -IS /opt/microduck/software/current/studio/deploy/microduck-helper robotd-update
+===== PROCESS TREE (audio) =====
+    650       1 root     /usr/local/lib/microduck-updater/updaterd --config /etc/microduck-updater/updater.toml --socket /run/microduck-updater/engine.sock --token /var/lib/microduck-updater/unused-account.json
+  65699     650 root      \_ /usr/bin/python3 /usr/local/lib/microduck-updater/health.py
+    748       1 root     /usr/bin/python3 -I /usr/local/lib/microduck-updater/run_control.py
+    933       1 root     /opt/robot/feetech-ft5-r5/robotd --socket /run/robotd.sock --params /etc/robot/feetech-ft5/robotd.toml --port /dev/ttyS2
+   1205     933 root      \_ [aplay] <defunct>
+    938       1 padd     /opt/robot/feetech-ft5-r5/padd --socket /run/robotd.sock --config /etc/robot/feetech-ft5/robotd.toml --max-head 2.5 --input-settings /etc/robot/feetech-ft5/pad-settings.json
+   1075       1 root     /usr/bin/python3 /usr/local/sbin/microduck-netcheck
+   1082       1 radxa    /usr/bin/python3 -I run.py --listen 0.0.0.0:8000 --state-dir /var/lib/microduck-studio --log-dir /var/log/microduck-studio
+  65884    1082 root      \_ sudo -n /usr/local/sbin/microduck-helper robotd-update
+  65886   65884 root          \_ /usr/bin/python3 -IS /opt/microduck/software/current/studio/deploy/microduck-helper robotd-update
+   1114       1 mediad   /opt/robot/feetech-ft5-r5/mediad
+   1141       1 radxa    /usr/bin/python3 /opt/microduck/software/current/duck-echo/duck_echo.py daemon --capture-device plughw:CARD=aic3104,DEV=0 --playback-device plughw:CARD=aic3104,DEV=0 --channel 1 --pitch 1.25 --voice-mode actions --trigger-mode toggle --reply-mode duck --speech-deps /opt/microduck/resources/asr-deps --voice-model /opt/microduck/resources/models/vosk-model-small-cn-0.22 --control-socket /run/duck-echo/control.sock
+===== SYSTEMCTL IS-ACTIVE =====
+duck-echo            active
+mediad               active
+padd                 active
+robotd               active
+microduck-studio     active
+tofd                 active
+configd              active
+===== SYSTEMCTL STATUS duck-echo =====
+鈼?duck-echo.service - Microduck local R3 voice
+     Loaded: loaded (/etc/systemd/system/duck-echo.service; enabled; preset: enabled)
+    Drop-In: /etc/systemd/system/duck-echo.service.d
+             鈹斺攢zzzzzz-microduck-controller-bundle.conf
+     Active: active (running) since Sun 2026-11-29 23:00:06 CST; 2 weeks 3 days ago
+ Invocation: bc0c095f590043c2aeb88da15c672077
+    Process: 1107 ExecStartPre=/usr/bin/python3 -I /usr/local/lib/microduck-controller-update/voice-guard.py (code=exited, status=0/SUCCESS)
+   Main PID: 1141 (python3)
+      Tasks: 6 (limit: 2026)
+     Memory: 272.8M (max: 640M, available: 367.1M, peak: 273.3M)
+        CPU: 22.696s
+     CGroup: /system.slice/duck-echo.service
+             鈹斺攢1141 /usr/bin/python3 /opt/microduck/software/current/duck-echo/duck_echo.py daemon --capture-device plughw:CARD=aic3104,DEV=0 --playback-device plughw:CARD=aic3104,DEV=0 --channel 1 --pitch 1.25 --voice-mode actions --trigger-mode toggle --reply-mode duck --speech-deps /opt/microduck/resources/asr-deps --voice-model /opt/microduck/resources/models/vosk-model-small-cn-0.22 --control-socket /run/duck-echo/control.sock
+
+Nov 29 23:00:06 duck-0fb4 systemd[1]: Starting duck-echo.service - Microduck local R3 voice...
+Nov 29 23:00:06 duck-0fb4 systemd[1]: Started duck-echo.service - Microduck local R3 voice.
+Nov 29 23:00:17 duck-0fb4 python3[1141]: 2026-11-29 23:00:17,559 INFO microphone denoise level=high (webrtcdsp)
+Nov 29 23:00:17 duck-0fb4 python3[1141]: 2026-11-29 23:00:17,962 INFO waiting for a gamepad with R3; existing padd keeps control
+Nov 29 23:00:24 duck-0fb4 python3[1141]: 2026-11-29 23:00:24,734 INFO local Chinese speech recognition ready; mode=actions
+===== SYSTEMCTL STATUS mediad =====
+鈼?mediad.service - Robot media and WebRTC gateway
+     Loaded: loaded (/etc/systemd/system/mediad.service; enabled; preset: enabled)
+    Drop-In: /etc/systemd/system/mediad.service.d
+             鈹斺攢40-microduck-camera-demand.conf, zzzzzz-microduck-controller-bundle.conf
+     Active: active (running) since Sun 2026-11-29 23:00:06 CST; 2 weeks 3 days ago
+ Invocation: ed34f781fd384594812c29c8da69e0da
+       Docs: file:///opt/robot/daemon/current/docs/design/remote-webrtc.md
+   Main PID: 1114 (mediad)
+      Tasks: 16 (limit: 2026)
+     Memory: 95M (peak: 102.7M)
+        CPU: 13.120s
+     CGroup: /system.slice/mediad.service
+             鈹斺攢1114 /opt/robot/feetech-ft5-r5/mediad
+
+Dec 17 11:01:30 duck-0fb4 mediad[1114]: 2026-12-17T03:01:30.428996Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:02:00 duck-0fb4 mediad[1114]: 2026-12-17T03:02:00.430785Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:02:30 duck-0fb4 mediad[1114]: 2026-12-17T03:02:30.431575Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:03:00 duck-0fb4 mediad[1114]: 2026-12-17T03:03:00.434603Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:03:30 duck-0fb4 mediad[1114]: 2026-12-17T03:03:30.435188Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:04:00 duck-0fb4 mediad[1114]: 2026-12-17T03:04:00.436484Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:04:30 duck-0fb4 mediad[1114]: 2026-12-17T03:04:30.437691Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:05:00 duck-0fb4 mediad[1114]: 2026-12-17T03:05:00.440822Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:05:30 duck-0fb4 mediad[1114]: 2026-12-17T03:05:30.441806Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:06:00 duck-0fb4 mediad[1114]: 2026-12-17T03:06:00.443580Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+===== SYSTEMCTL CAT duck-echo =====
+# /etc/systemd/system/duck-echo.service
+[Unit]
+Description=Microduck local R3 voice
+Requires=microduck-voice-prepare.service
+After=sound.target microduck-voice-prepare.service microduck-update-control.service
+[Service]
+User=radxa
+SupplementaryGroups=audio input robot
+Environment=PYTHONUNBUFFERED=1
+Environment=ECHO_CAPTURE=plughw:CARD=aic3104,DEV=0
+Environment=ECHO_PLAYBACK=plughw:CARD=aic3104,DEV=0
+Environment=ECHO_CHANNEL=1
+Environment=ECHO_PITCH=1.25
+Environment=ECHO_VOICE_MODE=actions
+Environment=ECHO_TRIGGER_MODE=toggle
+Environment=ECHO_REPLY_MODE=duck
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=OMP_NUM_THREADS=1
+EnvironmentFile=-/etc/default/duck-echo
+RuntimeDirectory=duck-echo
+RuntimeDirectoryMode=0700
+ExecStart=/usr/bin/python3 /opt/microduck/software/current/duck-echo/duck_echo.py daemon --capture-device ${ECHO_CAPTURE} --playback-device ${ECHO_PLAYBACK} --channel ${ECHO_CHANNEL} --pitch ${ECHO_PITCH} --voice-mode ${ECHO_VOICE_MODE} --trigger-mode ${ECHO_TRIGGER_MODE} --reply-mode ${ECHO_REPLY_MODE} --speech-deps /opt/microduck/resources/asr-deps --voice-model /opt/microduck/resources/models/vosk-model-small-cn-0.22 --control-socket /run/duck-echo/control.sock
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=5
+KillMode=control-group
+Nice=10
+MemoryMax=640M
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+RestrictAddressFamilies=AF_UNIX
+[Install]
+WantedBy=multi-user.target
+
+# /etc/systemd/system/duck-echo.service.d/zzzzzz-microduck-controller-bundle.conf
+[Service]
+SupplementaryGroups=robot
+ExecStartPre=/usr/bin/python3 -I /usr/local/lib/microduck-controller-update/voice-guard.py
+===== SYSTEMCTL CAT mediad =====
+# /etc/systemd/system/mediad.service
+# mediad 鈥?camera, mic, WebRTC, and the remote gateway.
+#
+# Install to /etc/systemd/system/mediad.service.
+#
+# Two lines here are load-bearing in a way that is easy to miss, and both present identically at
+# runtime 鈥?the encoder simply does not exist, with nothing saying why. They are
+# `SupplementaryGroups=` and `Environment=GST_PLUGIN_PATH=`, and each has its own comment below.
+#
+# It is safe to have running with nobody connected: `webrtcsink` listens, produces no consumer, and
+# the pipeline sits at PLAYING. What it does *not* do is authenticate 鈥?anyone who reaches the
+# signalling port can drive the robot and see its camera. That is a decision, not an omission; see
+# docs/design/remote-webrtc.md 搂4, whose short version is that the pairing PIN is a shared 000000,
+# so a gate would add a step to every connection and prove nothing.
+
+[Unit]
+Description=Robot media and WebRTC gateway
+Documentation=file:///opt/robot/daemon/current/docs/design/remote-webrtc.md
+
+# `After`, not `Requires`, exactly as padd has it: the services mediad forwards to are where calls
+# go, so starting first is pointless 鈥?but any of them being down must not keep this unit from
+# starting. A peer that connects while robotd is restarting gets "robotd is not answering", which
+# is the honest answer and better than mediad refusing to run.
+#
+# No `Wants=robotd.service`, for padd's reason: it only made every start or restart of this unit
+# start robotd again, undoing a `systemctl stop robotd`.
+After=robotd.service configd.service updaterd.service local-fs.target
+
+[Service]
+Type=exec
+# **No video flags here, on purpose.** What this daemon streams 鈥?camera or test pattern, frame
+# size, rate, bitrate 鈥?is `[media]` in /etc/robot/robotd.toml, edited with `robotctl configure`
+# and applied by `systemctl restart mediad`.
+#
+# They were flags on this line. The release installer rewrites this file, so changing one meant a
+# systemd drop-in 鈥?`systemctl edit --full` puts the edit exactly where it will be overwritten 鈥?# and nobody reaches for a drop-in to answer "why is the video soft?". The config file is the one
+# place per-board settings survive an update *and* a rollback (architecture.md 搂3).
+#
+# **The consequence of the camera being on by default, stated because it is not obvious:** the
+# control datachannel is bundled with the video track, so a robot whose camera is absent 鈥?# unplugged, or the device-tree overlay not enabled 鈥?fails to start this service and loses its
+# WebRTC control surface along with its video. BLE and the local pad are unaffected. The fix on
+# such a board is `camera = false` in `[media]`, which streams a test pattern: the pipeline starts,
+# so the control channel exists.
+ExecStart=/opt/robot/daemon/current/bin/mediad
+
+# Unprivileged, with two supplementary groups and nothing else.
+#
+#   video  鈥?/dev/mpp_service (the VPU), /dev/rga (the 2D accelerator, used by the encoder for
+#            format and stride conversion) and /dev/videoN (the capture nodes). All three matter
+#            and each fails differently: without the VPU node the encoders are *silently not
+#            registered*, because an MPP plugin probes MPP before registering them; without
+#            /dev/rga the element exists and the pipeline fails inside RGA; the capture nodes
+#            arrive root:video already. Three debugging rounds, one cause 鈥?#            docs/project/media-bringup.md records them.
+#   robot  鈥?the 0660 sockets of robotd, configd and updaterd, the same way btd and the SDK reach
+#            them.
+#
+# padd's and tofd's sockets are handed to the `robot` group by those daemons themselves, so the
+# pad tap and the depth stream are reachable through the same membership.
+#
+# **`render` is the NPU.** The rknpu driver registers as a DRM device, `root:render` mode 660, so
+# the duck detector cannot open the NPU without this group 鈥?and the failure is an `rknn_init` that
+# returns a number rather than anything about permissions. Which `/dev/dri/renderD*` it takes is not
+# fixed and is not worth writing down: on a Radxa Zero 3 the display and Mali already hold 128 and
+# 129 before the NPU binds at all, so a number recorded here would name somebody else's device.
+# Membership costs nothing on a board whose NPU is disabled; it is the difference between working
+# and not on one where it is enabled.
+User=mediad
+Group=mediad
+SupplementaryGroups=video render robot
+
+# Restart=always for padd's reason: mediad exits when it cannot start a pipeline, and a missing
+# plugin or an unopenable device node is a state to retry rather than one to stay down in 鈥?a
+# provisioning run that installs the plugins should be enough to bring it up without a reboot.
+Restart=always
+RestartSec=5s
+
+# Hardening, as far as a process driving a hardware codec can go.
+#
+# NOT PrivateDevices=yes: it would hide /dev/mpp_service, /dev/rga and the capture nodes, which are
+# the point of the process. Which nodes it may open is still bounded by the `video` group.
+#
+# AF_INET and AF_INET6 are load-bearing: the signalling server listens on a TCP socket and WebRTC
+# is UDP. Without them the daemon starts and no peer can ever reach it, which is the same shape of
+# failure as padd's missing AF_NETLINK.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+
+# NOT MemoryDenyWriteExecute=yes, unlike padd. GStreamer dlopens its plugins, and a hardware codec
+# stack is exactly the kind of thing that maps executable pages at load time. Denying it would make
+# the daemon fail in the dynamic loader, some way from anything that mentions media.
+
+# GStreamer does not search /usr/local/lib/gstreamer-1.0 by default 鈥?its built-in path is the
+# distro's /usr/lib/aarch64-linux-gnu/gstreamer-1.0, which the plugins deliberately avoid so that
+# an apt operation cannot replace or remove them. So this is not optional: without it mpph264enc
+# and webrtcsink do not exist, and the daemon says so and exits.
+Environment=GST_PLUGIN_PATH=/usr/local/lib/gstreamer-1.0
+Environment=RUST_LOG=info
+StandardOutput=journal
+StandardError=journal
+
+# /run/mediad/, for identity.json 鈥?what this daemon is running, read by `robotctl health` and by
+# updaterd's startup check. `RuntimeDirectory=` rather than a granted path, for padd's reasons: it
+# is the only mechanism that creates a directory owned by this unit's User= *and* survives
+# ProtectSystem=strict, and systemd removes it on stop so a stopped daemon cannot leave behind an
+# identity claiming to be running.
+RuntimeDirectory=mediad
+
+# **This section is what makes `mediad` a daemon rather than something to remember.**
+#
+# `hooks/postinstall` enables and starts every unit that ships with an `[Install]` section, and
+# `units_shipped` in `updater/src/engine.rs` restarts every such unit on an apply 鈥?one rule, read
+# off the unit files rather than a list anybody maintains. So this section is the whole of what
+# makes a release install a working camera and pick up the next one, and its absence was the whole
+# of why every push ended with somebody typing `systemctl restart mediad`.
+#
+# It was absent while `mediad` had never started on a board. It has, so it is here.
+#
+# **Two ways this unit can now fail on a robot nobody was looking at, and what each costs.** Both
+# are visible in `robotctl health` as a unit that is not running, and neither touches the control
+# loop, BLE, the pad or an update:
+#
+#   * **A board with no GStreamer stack.** Provisioning installs it, and so does the pre-install
+#     hook of every update 鈥?`hooks/preinstall` runs the release's own `setup-gstreamer.sh` 鈥?so a
+#     board reaching this state has had both fail, most likely for want of network. The pipeline
+#     cannot start, `Restart=always` retries every five seconds, and re-running it by hand is
+#     `sudo /usr/local/sbin/robot-setup-gstreamer`.
+#   * **A board with no camera**, because `[media] camera` defaults to on. Same shape, and
+#     `sudo robotctl configure` 鈫?`media.camera` off is the fix.
+#
+# `WantedBy=multi-user.target` rather than a `.wants` symlink somebody adds: the release owns which
+# units exist and systemd owns whether they are enabled, and a robot whose enablement was done by
+# hand on one board is a robot nobody can reason about.
+
+[Install]
+WantedBy=multi-user.target
+
+# /etc/systemd/system/mediad.service.d/40-microduck-camera-demand.conf
+# Microduck camera demand: the installed arguments are preserved.
+[Service]
+ExecStart=
+ExecStart="/opt/robot/feetech-ft5-r5/mediad"
+
+# /etc/systemd/system/mediad.service.d/zzzzzz-microduck-controller-bundle.conf
+[Service]
+RestrictAddressFamilies=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+===== SYSTEMCTL SHOW duck-echo =====
+MainPID=1141
+NRestarts=0
+ExecMainStatus=0
+MemoryCurrent=286052352
+CPUUsageNSec=22696519000
+Environment=PYTHONUNBUFFERED=1 ECHO_CAPTURE=plughw:CARD=aic3104,DEV=0 ECHO_PLAYBACK=plughw:CARD=aic3104,DEV=0 ECHO_CHANNEL=1 ECHO_PITCH=1.25 ECHO_VOICE_MODE=actions ECHO_TRIGGER_MODE=toggle ECHO_REPLY_MODE=duck OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+ActiveState=active
+SubState=running
+===== DUCK-ECHO JOURNAL (last boot, 150) =====
+Nov 29 23:00:06 duck-0fb4 systemd[1]: Starting duck-echo.service - Microduck local R3 voice...
+Nov 29 23:00:06 duck-0fb4 systemd[1]: Started duck-echo.service - Microduck local R3 voice.
+Nov 29 23:00:17 duck-0fb4 python3[1141]: 2026-11-29 23:00:17,559 INFO microphone denoise level=high (webrtcdsp)
+Nov 29 23:00:17 duck-0fb4 python3[1141]: 2026-11-29 23:00:17,962 INFO waiting for a gamepad with R3; existing padd keeps control
+Nov 29 23:00:24 duck-0fb4 python3[1141]: 2026-11-29 23:00:24,734 INFO local Chinese speech recognition ready; mode=actions
+===== MEDIAD JOURNAL (last boot, 80) =====
+Dec 17 10:26:30 duck-0fb4 mediad[1114]: 2026-12-17T02:26:30.311759Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:27:00 duck-0fb4 mediad[1114]: 2026-12-17T02:27:00.313920Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:27:30 duck-0fb4 mediad[1114]: 2026-12-17T02:27:30.315624Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:28:00 duck-0fb4 mediad[1114]: 2026-12-17T02:28:00.318220Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:28:30 duck-0fb4 mediad[1114]: 2026-12-17T02:28:30.320931Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:29:00 duck-0fb4 mediad[1114]: 2026-12-17T02:29:00.321613Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:29:30 duck-0fb4 mediad[1114]: 2026-12-17T02:29:30.322294Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:30:00 duck-0fb4 mediad[1114]: 2026-12-17T02:30:00.323810Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:30:30 duck-0fb4 mediad[1114]: 2026-12-17T02:30:30.325481Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:31:00 duck-0fb4 mediad[1114]: 2026-12-17T02:31:00.326658Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:31:30 duck-0fb4 mediad[1114]: 2026-12-17T02:31:30.330071Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:32:00 duck-0fb4 mediad[1114]: 2026-12-17T02:32:00.331629Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:32:30 duck-0fb4 mediad[1114]: 2026-12-17T02:32:30.333818Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:33:00 duck-0fb4 mediad[1114]: 2026-12-17T02:33:00.335125Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:33:30 duck-0fb4 mediad[1114]: 2026-12-17T02:33:30.336670Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:34:00 duck-0fb4 mediad[1114]: 2026-12-17T02:34:00.340399Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:34:30 duck-0fb4 mediad[1114]: 2026-12-17T02:34:30.341653Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:35:00 duck-0fb4 mediad[1114]: 2026-12-17T02:35:00.343523Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:35:30 duck-0fb4 mediad[1114]: 2026-12-17T02:35:30.345702Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:36:00 duck-0fb4 mediad[1114]: 2026-12-17T02:36:00.347006Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:36:30 duck-0fb4 mediad[1114]: 2026-12-17T02:36:30.348263Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:37:00 duck-0fb4 mediad[1114]: 2026-12-17T02:37:00.349207Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:37:30 duck-0fb4 mediad[1114]: 2026-12-17T02:37:30.350443Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:38:00 duck-0fb4 mediad[1114]: 2026-12-17T02:38:00.352562Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:38:30 duck-0fb4 mediad[1114]: 2026-12-17T02:38:30.354942Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:39:00 duck-0fb4 mediad[1114]: 2026-12-17T02:39:00.356328Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:39:30 duck-0fb4 mediad[1114]: 2026-12-17T02:39:30.359228Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:40:00 duck-0fb4 mediad[1114]: 2026-12-17T02:40:00.360028Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:40:30 duck-0fb4 mediad[1114]: 2026-12-17T02:40:30.361801Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:41:00 duck-0fb4 mediad[1114]: 2026-12-17T02:41:00.362873Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:41:30 duck-0fb4 mediad[1114]: 2026-12-17T02:41:30.364109Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:42:00 duck-0fb4 mediad[1114]: 2026-12-17T02:42:00.364792Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:42:30 duck-0fb4 mediad[1114]: 2026-12-17T02:42:30.366340Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:43:00 duck-0fb4 mediad[1114]: 2026-12-17T02:43:00.367529Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:43:30 duck-0fb4 mediad[1114]: 2026-12-17T02:43:30.369633Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:44:00 duck-0fb4 mediad[1114]: 2026-12-17T02:44:00.371049Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:44:30 duck-0fb4 mediad[1114]: 2026-12-17T02:44:30.372357Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:45:00 duck-0fb4 mediad[1114]: 2026-12-17T02:45:00.373451Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:45:30 duck-0fb4 mediad[1114]: 2026-12-17T02:45:30.375687Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:46:00 duck-0fb4 mediad[1114]: 2026-12-17T02:46:00.376706Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:46:30 duck-0fb4 mediad[1114]: 2026-12-17T02:46:30.377803Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:47:00 duck-0fb4 mediad[1114]: 2026-12-17T02:47:00.380320Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:47:30 duck-0fb4 mediad[1114]: 2026-12-17T02:47:30.381732Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:48:00 duck-0fb4 mediad[1114]: 2026-12-17T02:48:00.383780Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:48:30 duck-0fb4 mediad[1114]: 2026-12-17T02:48:30.385202Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:49:00 duck-0fb4 mediad[1114]: 2026-12-17T02:49:00.387254Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:49:30 duck-0fb4 mediad[1114]: 2026-12-17T02:49:30.387977Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:50:00 duck-0fb4 mediad[1114]: 2026-12-17T02:50:00.389559Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:50:30 duck-0fb4 mediad[1114]: 2026-12-17T02:50:30.390957Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:51:00 duck-0fb4 mediad[1114]: 2026-12-17T02:51:00.392310Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:51:30 duck-0fb4 mediad[1114]: 2026-12-17T02:51:30.394240Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:52:00 duck-0fb4 mediad[1114]: 2026-12-17T02:52:00.395930Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:52:30 duck-0fb4 mediad[1114]: 2026-12-17T02:52:30.397776Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:53:00 duck-0fb4 mediad[1114]: 2026-12-17T02:53:00.399634Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:53:30 duck-0fb4 mediad[1114]: 2026-12-17T02:53:30.401769Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:54:00 duck-0fb4 mediad[1114]: 2026-12-17T02:54:00.402849Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:54:30 duck-0fb4 mediad[1114]: 2026-12-17T02:54:30.403519Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:55:00 duck-0fb4 mediad[1114]: 2026-12-17T02:55:00.405379Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:55:30 duck-0fb4 mediad[1114]: 2026-12-17T02:55:30.407589Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:56:00 duck-0fb4 mediad[1114]: 2026-12-17T02:56:00.411000Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:56:30 duck-0fb4 mediad[1114]: 2026-12-17T02:56:30.413635Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:57:00 duck-0fb4 mediad[1114]: 2026-12-17T02:57:00.414721Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:57:30 duck-0fb4 mediad[1114]: 2026-12-17T02:57:30.416459Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:58:00 duck-0fb4 mediad[1114]: 2026-12-17T02:58:00.418612Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:58:30 duck-0fb4 mediad[1114]: 2026-12-17T02:58:30.420435Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:59:00 duck-0fb4 mediad[1114]: 2026-12-17T02:59:00.422035Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 10:59:30 duck-0fb4 mediad[1114]: 2026-12-17T02:59:30.422942Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:00:00 duck-0fb4 mediad[1114]: 2026-12-17T03:00:00.424219Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:00:30 duck-0fb4 mediad[1114]: 2026-12-17T03:00:30.425238Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:01:00 duck-0fb4 mediad[1114]: 2026-12-17T03:01:00.428121Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:01:30 duck-0fb4 mediad[1114]: 2026-12-17T03:01:30.428996Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:02:00 duck-0fb4 mediad[1114]: 2026-12-17T03:02:00.430785Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:02:30 duck-0fb4 mediad[1114]: 2026-12-17T03:02:30.431575Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:03:00 duck-0fb4 mediad[1114]: 2026-12-17T03:03:00.434603Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:03:30 duck-0fb4 mediad[1114]: 2026-12-17T03:03:30.435188Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:04:00 duck-0fb4 mediad[1114]: 2026-12-17T03:04:00.436484Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:04:30 duck-0fb4 mediad[1114]: 2026-12-17T03:04:30.437691Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:05:00 duck-0fb4 mediad[1114]: 2026-12-17T03:05:00.440822Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:05:30 duck-0fb4 mediad[1114]: 2026-12-17T03:05:30.441806Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+Dec 17 11:06:00 duck-0fb4 mediad[1114]: 2026-12-17T03:06:00.443580Z  INFO ThreadId(01) gst_plugin_webrtc_signalling::server: Received message Ok(Pong(b""))
+===== /opt/duck-echo LIST =====
+ls: cannot access '/opt/duck-echo': No such file or directory
+ls: cannot access '/opt/duck-echo/*': No such file or directory
+===== /run/duck-echo =====
+total 0
+drwx------  2 radxa radxa  60 Nov 29 23:00 .
+drwxr-xr-x 33 root  root  880 Dec 17 11:06 ..
+srw-------  1 radxa radxa   0 Nov 29 23:00 control.sock
+-- /run/duck-echo/control.sock
+===== DUCK-ECHO CONTROL SOCKET CLIENT (help/state) =====
+resp: {"ok": false, "error": "allowed methods are status, microphone and set with boolean listening/music/echo or a denoise level"}
+
+===== SS LISTEN =====
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                            
+udp   UNCONN 0      0         127.0.0.54:53        0.0.0.0:*                                      
+udp   UNCONN 0      0      127.0.0.53%lo:53        0.0.0.0:*                                      
+udp   UNCONN 0      0            0.0.0.0:5353      0.0.0.0:*                                      
+udp   UNCONN 0      0            0.0.0.0:5355      0.0.0.0:*                                      
+udp   UNCONN 0      0               [::]:5353         [::]:*                                      
+udp   UNCONN 0      0               [::]:5355         [::]:*                                      
+tcp   LISTEN 0      128          0.0.0.0:22        0.0.0.0:*                                      
+tcp   LISTEN 0      4096   127.0.0.53%lo:53        0.0.0.0:*                                      
+tcp   LISTEN 0      128          0.0.0.0:8443      0.0.0.0:*                                      
+tcp   LISTEN 0      4096         0.0.0.0:5355      0.0.0.0:*                                      
+tcp   LISTEN 0      4096      127.0.0.54:53        0.0.0.0:*                                      
+tcp   LISTEN 0      2048         0.0.0.0:8000      0.0.0.0:*    users:(("python3",pid=1082,fd=10))
+tcp   LISTEN 0      128          0.0.0.0:8080      0.0.0.0:*                                      
+tcp   LISTEN 0      128             [::]:22           [::]:*                                      
+tcp   LISTEN 0      4096            [::]:5355         [::]:*                                      
+===== SS ESTABLISHED =====
+Recv-Q Send-Q Local Address:Port   Peer Address:Port Process                            
+0      0        10.89.136.4:8000  10.89.136.207:50374 users:(("python3",pid=1082,fd=15))
+0      0          127.0.0.1:8443      127.0.0.1:45832                                   
+0      0        10.89.136.4:8000  10.89.136.207:64069 users:(("python3",pid=1082,fd=12))
+0      0          127.0.0.1:45832     127.0.0.1:8443                                    
+0      1748     10.89.136.4:22    10.89.136.207:62928                                   
+===== NET CHECK =====
+3: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DORMANT group default qlen 1000
+    link/ether cc:c8:37:3d:52:aa brd ff:ff:ff:ff:ff:ff
+    RX:  bytes packets errors dropped  missed   mcast           
+       4041910   29851      0       0       0       0 
+    TX:  bytes packets errors dropped carrier collsns           
+      29219434   44848      0       0       0       0 
+    altname wlxccc8373d52aa
+bash: line 62: iw: command not found
+===== THERMAL =====
+soc-thermal: 71666
+gpu-thermal: 67500
+===== BOOT/SERVICE RESTART COUNT =====
+NRestarts=0
+Id=duck-echo.service
+ActiveEnterTimestamp=Sun 2026-11-29 23:00:06 CST
+
+NRestarts=0
+Id=mediad.service
+ActiveEnterTimestamp=Sun 2026-11-29 23:00:06 CST
+
+NRestarts=0
+Id=robotd.service
+ActiveEnterTimestamp=Sun 2026-11-29 23:00:05 CST
+
+NRestarts=0
+Id=padd.service
+ActiveEnterTimestamp=Sun 2026-11-29 23:00:05 CST
+===== END =====

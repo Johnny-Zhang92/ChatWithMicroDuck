@@ -1,0 +1,40 @@
+# Microduck Audio Bridge configuration (example).
+# Copy to device/config/config.yaml and replace the token. Never commit the real file.
+
+server:
+  url: ws://192.168.1.110:8000/ws/device
+
+auth:
+  token: REPLACE_WITH_A_LONG_RANDOM_TOKEN
+
+device:
+  id: microduck-0fb4
+  name: Microduck
+
+audio:
+  # M0-verified AIC3104 device; do not hard-code card numbers elsewhere.
+  capture_device: plughw:CARD=aic3104,DEV=0
+  playback_device: plughw:CARD=aic3104,DEV=0
+  capture_rate: 48000
+  capture_channels: 2
+  capture_channel_index: 1     # right channel carries the onboard microphone
+  target_rate: 24000
+  chunk_ms: 20
+  discard_ms: 300              # startup transient dropped before capture.ready
+  startup_retries: 3
+  retry_delays_ms: [200, 500, 1000]
+  lowpass_taps: 95
+
+duck_echo:
+  # The bridge only sends {"method":"status"} here; it never calls "set".
+  control_socket: /run/duck-echo/control.sock
+  timeout_s: 1.5
+
+network:
+  heartbeat_s: 5
+  reconnect_min_s: 1
+  reconnect_max_s: 30
+
+logging:
+  level: INFO
+  file: /home/radxa/microduck-ai-companion/logs/audio_bridge.log

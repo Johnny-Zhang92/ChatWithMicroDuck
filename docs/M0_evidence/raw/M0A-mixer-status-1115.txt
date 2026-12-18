@@ -1,0 +1,168 @@
+===== KEY MIXER VALUES =====
+--- PCM Playback Volume
+numid=26,iface=MIXER,name='PCM Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=127,step=0
+  : values=127,127
+  | dBscale-min=-63.50dB,step=0.50dB,mute=0
+--- PGA Capture Volume
+numid=59,iface=MIXER,name='PGA Capture Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=119,step=0
+  : values=60,60
+  | dBscale-min=0.00dB,step=0.50dB,mute=0
+--- PGA Capture Switch
+numid=60,iface=MIXER,name='PGA Capture Switch'
+  ; type=BOOLEAN,access=rw------,values=2
+  : values=on,on
+--- AGC Switch
+numid=51,iface=MIXER,name='AGC Switch'
+  ; type=BOOLEAN,access=rw------,values=2
+  : values=off,off
+--- HP DAC Playback Volume
+numid=42,iface=MIXER,name='HP DAC Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=118,step=0
+  : values=71,71
+  | dBscale-min=-59.00dB,step=0.50dB,mute=1
+--- HP Playback Volume
+numid=47,iface=MIXER,name='HP Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=9,step=0
+  : values=0,0
+  | dBscale-min=0.00dB,step=1.00dB,mute=0
+--- HP Playback Switch
+numid=48,iface=MIXER,name='HP Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=2
+  : values=on,on
+--- Output Driver Power-On time
+numid=62,iface=MIXER,name='Output Driver Power-On time'
+  ; type=ENUMERATED,access=rw------,values=1,items=12
+  ; Item #0 '0us'
+  ; Item #1 '10us'
+  ; Item #2 '100us'
+  ; Item #3 '1ms'
+  ; Item #4 '10ms'
+  ; Item #5 '50ms'
+  ; Item #6 '100ms'
+  ; Item #7 '200ms'
+  ; Item #8 '400ms'
+  ; Item #9 '800ms'
+  ; Item #10 '2s'
+  ; Item #11 '4s'
+  : values=0
+--- Output Driver Ramp-up step
+numid=63,iface=MIXER,name='Output Driver Ramp-up step'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 '0ms'
+  ; Item #1 '1ms'
+  ; Item #2 '2ms'
+  ; Item #3 '4ms'
+  : values=0
+--- Left DAC Mux
+numid=64,iface=MIXER,name='Left DAC Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'DAC_L1'
+  ; Item #1 'DAC_L3'
+  ; Item #2 'DAC_L2'
+  : values=0
+--- Right DAC Mux
+numid=66,iface=MIXER,name='Right DAC Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'DAC_R1'
+  ; Item #1 'DAC_R3'
+  ; Item #2 'DAC_R2'
+  : values=0
+--- Left PGA Mixer Mic3L Switch
+numid=75,iface=MIXER,name='Left PGA Mixer Mic3L Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+--- Left PGA Mixer Mic3R Switch
+numid=76,iface=MIXER,name='Left PGA Mixer Mic3R Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+--- Right PGA Mixer Mic3L Switch
+numid=81,iface=MIXER,name='Right PGA Mixer Mic3L Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+--- Right PGA Mixer Mic3R Switch
+numid=82,iface=MIXER,name='Right PGA Mixer Mic3R Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+--- Left PGA Mixer Line1L Switch
+numid=72,iface=MIXER,name='Left PGA Mixer Line1L Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+--- Right PGA Mixer Line1R Switch
+numid=78,iface=MIXER,name='Right PGA Mixer Line1R Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+--- Left Line1L Mux
+numid=68,iface=MIXER,name='Left Line1L Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'single-ended'
+  ; Item #1 'differential'
+  : values=0
+--- Right Line1R Mux
+numid=71,iface=MIXER,name='Right Line1R Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'single-ended'
+  ; Item #1 'differential'
+  : values=0
+--- Left HPCOM Mux
+numid=65,iface=MIXER,name='Left HPCOM Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'differential of HPLOUT'
+  ; Item #1 'constant VCM'
+  ; Item #2 'single-ended'
+  : values=0
+--- Right HPCOM Mux
+numid=67,iface=MIXER,name='Right HPCOM Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=5
+  ; Item #0 'differential of HPROUT'
+  ; Item #1 'constant VCM'
+  ; Item #2 'single-ended'
+  ; Item #3 'differential of HPLCOM'
+  ; Item #4 'external feedback'
+  : values=0
+--- Left HP Mixer DACL1 Switch
+numid=97,iface=MIXER,name='Left HP Mixer DACL1 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+--- Right HP Mixer DACR1 Switch
+numid=105,iface=MIXER,name='Right HP Mixer DACR1 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+--- Left HP Mixer DACR1 Switch
+numid=99,iface=MIXER,name='Left HP Mixer DACR1 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+--- Right HP Mixer DACL1 Switch
+numid=103,iface=MIXER,name='Right HP Mixer DACL1 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+--- Left HPCOM Mixer DACL1 Switch
+numid=109,iface=MIXER,name='Left HPCOM Mixer DACL1 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+--- Right HPCOM Mixer DACR1 Switch
+numid=117,iface=MIXER,name='Right HPCOM Mixer DACR1 Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+===== CONTROL STATUS =====
+{"method":"status"} => {"ok": true, "status": {"listening": false, "music": false, "microphone_source": "onboard", "microphone_level_dbfs": null, "runtime_root": "/opt/microduck/software/releases/2026.11.30", "voice_ready": true, "rhythm": {"bpm": null, "confidence": 0.0, "feel": "unknown", "level": 0.0, "last_beat": null, "age": null}, "error": null, "last": null, "echo": false, "denoise": "high"}}
+
+{"method":"microphone"} => {"ok": false, "error": "expected microphone source onboard, external or both"}
+
+===== TIMERS / SUSPEND =====
+NEXT                            LEFT LAST                              PASSED UNIT                         ACTIVATES
+Thu 2026-12-17 12:00:00 CST    52min Thu 2026-12-17 11:00:00 CST     7min ago fake-hwclock-save.timer      fake-hwclock-save.service
+Thu 2026-12-17 16:34:37 CST 5h 27min Sun 2026-11-29 22:43:34 CST            - man-db.timer                 man-db.service
+Fri 2026-12-18 00:00:00 CST      12h Thu 2026-12-17 09:40:01 CST 1h 27min ago dpkg-db-backup.timer         dpkg-db-backup.service
+Fri 2026-12-18 00:45:33 CST      13h Thu 2026-12-17 10:15:12 CST    52min ago logrotate.timer              logrotate.service
+Fri 2026-12-18 09:44:17 CST      22h Thu 2026-12-17 09:44:17 CST 1h 23min ago systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Sun 2026-12-20 03:10:56 CST   2 days Thu 2026-12-17 09:40:01 CST 1h 27min ago e2scrub_all.timer            e2scrub_all.service
+Mon 2026-12-21 00:07:50 CST   3 days Thu 2026-12-17 09:55:22 CST 1h 12min ago fstrim.timer                 fstrim.service
+
+7 timers listed.
+s2idle [deep]
+5899.57 17280.65
+===== AUDIO POLICY FILES =====
+/etc/systemd/system/aic3104-init.service
+/etc/systemd/system/multi-user.target.wants/aic3104-init.service

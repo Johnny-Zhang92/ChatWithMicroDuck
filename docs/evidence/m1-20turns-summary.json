@@ -1,0 +1,343 @@
+{
+  "source": "logs/m1-ui-20turns.log",
+  "test": "20 consecutive PTT turns through the real Microduck (capture) + MockProvider (3.603 s audio) + real Microduck speaker playback",
+  "turns_requested": 20,
+  "turns_completed": 20,
+  "errors": [],
+  "hold_s": 0.8,
+  "metrics": {
+    "capture_ready_ms": {
+      "mean": 410.67,
+      "min": 398.8,
+      "max": 448.2
+    },
+    "capture_seconds": {
+      "mean": 0.77,
+      "min": 0.66,
+      "max": 0.8
+    },
+    "playback_seconds": {
+      "mean": 3.6,
+      "min": 3.603,
+      "max": 3.603
+    },
+    "first_text_ms": {
+      "mean": 152.3,
+      "min": 134,
+      "max": 169
+    },
+    "first_audio_ms": {
+      "mean": 241.15,
+      "min": 211,
+      "max": 261
+    },
+    "turn_total_ms": {
+      "mean": 4131.25,
+      "min": 4098,
+      "max": 4201
+    }
+  },
+  "all_simulated": true,
+  "turns": [
+    {
+      "turn": 1,
+      "ready_ms": 448.2,
+      "turn_ms": 4191.0,
+      "capture_seconds": 0.7,
+      "playback_seconds": 3.603,
+      "timing": {
+        "capture_ready_ms": 448,
+        "capture_stopped_ms": 1288,
+        "first_text_ms": 166,
+        "first_audio_ms": 261,
+        "total_ms": 4153
+      },
+      "simulated": true
+    },
+    {
+      "turn": 2,
+      "ready_ms": 403.8,
+      "turn_ms": 4232.3,
+      "capture_seconds": 0.78,
+      "playback_seconds": 3.603,
+      "timing": {
+        "capture_ready_ms": 403,
+        "capture_stopped_ms": 1338,
+        "first_text_ms": 149,
+        "first_audio_ms": 211,
+        "total_ms": 4098
+      },
+      "simulated": true
+    },
+    {
+      "turn": 3,
+      "ready_ms": 406.1,
+      "turn_ms": 4213.5,
+      "capture_seconds": 0.8,
+      "playback_seconds": 3.603,
+      "timing": {
+        "capture_ready_ms": 405,
+        "capture_stopped_ms": 1260,
+        "first_text_ms": 143,
+        "first_audio_ms": 236,
+        "total_ms": 4159
+      },
+      "simulated": true
+    },
+    {
+      "turn": 4,
+      "ready_ms": 409.9,
+      "turn_ms": 4133.3,
+      "capture_seconds": 0.78,
+      "playback_seconds": 3.603,
+      "timing": {
+        "capture_ready_ms": 409,
+        "capture_stopped_ms": 1238,
+        "first_text_ms": 149,
+        "first_audio_ms": 243,
+        "total_ms": 4104
+      },
+      "simulated": true
+    },
+    {
+      "turn": 5,
+      "ready_ms": 405.2,
+      "turn_ms": 4222.3,
+      "capture_seconds": 0.74,
+      "playback_seconds": 3.603,
+      "timing": {
+        "capture_ready_ms": 404,
+        "capture_stopped_ms": 1285,
+        "first_text_ms": 138,
+        "first_audio_ms": 231,
+        "total_ms": 4142
+      },
+      "simulated": true
+    },
+    {
+      "turn": 6,
+      "ready_ms": 410.3,
+      "turn_ms": 4136.1,
+      "capture_seconds": 0.78,
+      "playback_seconds": 3.603,
+      "timing": {
+        "capture_ready_ms": 410,
+        "capture_stopped_ms": 1238,
+        "first_text_ms": 134,
+        "first_audio_ms": 228,
+        "total_ms": 4108
+      },
+      "simulated": true
+    },
+    {
+      "turn": 7,
+      "ready_ms": 398.8,
+      "turn_ms": 4175.1,
+      "capture_seconds": 0.66,
+      "playback_seconds": 3.603,
+      "timing": {
+        "capture_ready_ms": 398,
+        "capture_stopped_ms": 1236,
+        "first_text_ms": 152,
+        "first_audio_ms": 248,
+        "total_ms": 4139
+      },
+      "simulated": true
+    },
+    {
+      "turn": 8,
+      "ready_ms": 404.1,
+      "turn_ms": 4160.9,
+      "capture_seconds": 0.78,
+      "playback_seconds": 3.603,
+      "timing": {
+        "capture_ready_ms": 404,
+        "capture_stopped_ms": 1231,
+        "first_text_ms": 156,
+        "first_audio_ms": 250,
+        "total_ms": 4134
+      },
+      "simulated": true
+    },
+    {
+      "turn": 9,
+      "ready_ms": 408.1,
+      "turn_ms": 4202.9,
+      "capture_seconds": 0.78,
+      "playback_seconds": 3.603,
+      "timing": {
+        "capture_ready_ms": 407,
+        "capture_stopped_ms": 1295,
+        "first_text_ms": 138,
+        "first_audio_ms": 231,
+        "total_ms": 4114
+      },
+      "simulated": true
+    },
+    {
+      "turn": 10,
+      "ready_ms": 404.7,
+      "turn_ms": 4153.7,
+      "capture_seconds": 0.78,
+      "playback_seconds": 3.603,
+      "timing": {
+        "capture_ready_ms": 404,
+        "capture_stopped_ms": 1237,
+        "first_text_ms": 159,
+        "first_audio_ms": 251,
+        "total_ms": 4122
+      },
+      "simulated": true
+    },
+    {
+      "turn": 11,
+      "ready_ms": 407.9,
+      "turn_ms": 4171.5,
+      "capture_seconds": 0.78,
+      "playback_seconds": 3.603,
+      "timing": {
+        "capture_ready_ms": 406,
+        "capture_stopped_ms": 1235,
+        "first_text_ms": 157,
+        "first_audio_ms": 250,
+        "total_ms": 4143
+      },
+      "simulated": true
+    },
+    {
+      "turn": 12,
+      "ready_ms": 404.9,
+      "turn_ms": 4208.1,
+      "capture_seconds": 0.78,
+      "playback_seconds": 3.603,
+      "timing": {
+        "capture_ready_ms": 405,
+        "capture_stopped_ms": 1286,
+        "first_text_ms": 153,
+        "first_audio_ms": 216,
+        "total_ms": 4127
+      },
+      "simulated": true
+    },
+    {
+      "turn": 13,
+      "ready_ms": 406.7,
+      "turn_ms": 4282.9,
+      "capture_seconds": 0.78,
+      "playback_seconds": 3.603,
+      "timing": {
+        "capture_ready_ms": 405,
+        "capture_stopped_ms": 1288,
+        "first_text_ms": 152,
+        "first_audio_ms": 246,
+        "total_ms": 4201
+      },
+      "simulated": true
+    },
+    {
+      "turn": 14,
+      "ready_ms": 419.0,
+      "turn_ms": 4158.5,
+      "capture_seconds": 0.8,
+      "playback_seconds": 3.603,
+      "timing": {
+        "capture_ready_ms": 418,
+        "capture_stopped_ms": 1259,
+        "first_text_ms": 169,
+        "first_audio_ms": 230,
+        "total_ms": 4116
+      },
+      "simulated": true
+    },
+    {
+      "turn": 15,
+      "ready_ms": 406.8,
+      "turn_ms": 4212.2,
+      "capture_seconds": 0.78,
+      "playback_seconds": 3.603,
+      "timing": {
+        "capture_ready_ms": 405,
+        "capture_stopped_ms": 1286,
+        "first_text_ms": 151,
+        "first_audio_ms": 243,
+        "total_ms": 4131
+      },
+      "simulated": true
+    },
+    {
+      "turn": 16,
+      "ready_ms": 405.7,
+      "turn_ms": 4222.9,
+      "capture_seconds": 0.8,
+      "playback_seconds": 3.603,
+      "timing": {
+        "capture_ready_ms": 404,
+        "capture_stopped_ms": 1297,
+        "first_text_ms": 164,
+        "first_audio_ms": 258,
+        "total_ms": 4131
+      },
+      "simulated": true
+    },
+    {
+      "turn": 17,
+      "ready_ms": 417.0,
+      "turn_ms": 4207.7,
+      "capture_seconds": 0.78,
+      "playback_seconds": 3.603,
+      "timing": {
+        "capture_ready_ms": 416,
+        "capture_stopped_ms": 1293,
+        "first_text_ms": 152,
+        "first_audio_ms": 245,
+        "total_ms": 4130
+      },
+      "simulated": true
+    },
+    {
+      "turn": 18,
+      "ready_ms": 403.5,
+      "turn_ms": 4157.4,
+      "capture_seconds": 0.78,
+      "playback_seconds": 3.603,
+      "timing": {
+        "capture_ready_ms": 402,
+        "capture_stopped_ms": 1241,
+        "first_text_ms": 162,
+        "first_audio_ms": 257,
+        "total_ms": 4119
+      },
+      "simulated": true
+    },
+    {
+      "turn": 19,
+      "ready_ms": 437.9,
+      "turn_ms": 4197.4,
+      "capture_seconds": 0.8,
+      "playback_seconds": 3.603,
+      "timing": {
+        "capture_ready_ms": 436,
+        "capture_stopped_ms": 1286,
+        "first_text_ms": 159,
+        "first_audio_ms": 251,
+        "total_ms": 4147
+      },
+      "simulated": true
+    },
+    {
+      "turn": 20,
+      "ready_ms": 404.7,
+      "turn_ms": 4146.5,
+      "capture_seconds": 0.72,
+      "playback_seconds": 3.603,
+      "timing": {
+        "capture_ready_ms": 403,
+        "capture_stopped_ms": 1242,
+        "first_text_ms": 143,
+        "first_audio_ms": 237,
+        "total_ms": 4107
+      },
+      "simulated": true
+    }
+  ]
+}

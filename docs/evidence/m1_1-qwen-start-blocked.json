@@ -1,0 +1,20 @@
+{
+  "stop_current": {
+    "code": 200
+  },
+  "start_qwen": {
+    "code": 503,
+    "body": {
+      "detail": "DASHSCOPE_API_KEY is not set; QWEN_WORKSPACE_ID is not set; QWEN_MODEL is not set"
+    }
+  },
+  "qwen_provider": {
+    "available": false,
+    "reason": "DASHSCOPE_API_KEY is not set; QWEN_WORKSPACE_ID is not set; QWEN_MODEL is not set",
+    "sdk_version": "2.1.6",
+    "region": "cn-beijing",
+    "model": "",
+    "endpoint_template": "wss://<workspace>.cn-beijing.maas.aliyuncs.com/api-ws/v1/realtime",
+    "real_session_tested": false
+  }
+}

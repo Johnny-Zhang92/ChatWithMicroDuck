@@ -1,0 +1,21 @@
+2026-12-17T11:31:12+08:00
+ 11:31:12 up 1 min,  1 user,  load average: 1.57, 0.63, 0.23
+duck-echo          active
+mediad             active
+padd               active
+robotd             active
+microduck-studio   active
+--- duck-echo status ---
+{"ok": true, "status": {"listening": false, "music": false, "microphone_source": "onboard", "microphone_level_dbfs": null, "runtime_root": "/opt/microduck/software/releases/2026.11.30", "voice_ready": true, "rhythm": {"bpm": null, "confidence": 0.0, "feel": "unknown", "level": 0.0, "last_beat": null, "age": null}, "error": null, "last": null, "echo": false, "denoise": "high"}}
+
+--- snd fds ---
+   1234 [aplay] <defunct>
+--- duck-echo journal tail ---
+Dec 17 11:00:05 duck-0fb4 systemd[1]: Starting duck-echo.service - Microduck local R3 voice...
+Dec 17 11:00:06 duck-0fb4 systemd[1]: Started duck-echo.service - Microduck local R3 voice.
+Dec 17 11:00:16 duck-0fb4 python3[1170]: 2026-12-17 11:00:16,957 INFO microphone denoise level=high (webrtcdsp)
+Dec 17 11:00:17 duck-0fb4 python3[1170]: 2026-12-17 11:00:17,358 INFO waiting for a gamepad with R3; existing padd keeps control
+Dec 17 11:00:24 duck-0fb4 python3[1170]: 2026-12-17 11:00:24,257 INFO local Chinese speech recognition ready; mode=actions
+--- thermal ---
+soc-thermal: 61111
+gpu-thermal: 58333

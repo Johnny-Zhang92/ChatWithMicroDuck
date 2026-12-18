@@ -1,0 +1,258 @@
+2026-12-17 18:30:58,037 INFO audio_bridge: Audio Bridge starting; config summary: {"server_url": "ws://192.168.1.110:8000/ws/device", "device_id": "microduck-0fb4", "name": "Microduck", "control_socket": "/run/duck-echo/control.sock", "heartbeat_s": 5.0, "reconnect_min_s": 1.0, "reconnect_max_s": 30.0, "audio": {"capture_device": "plughw:CARD=aic3104,DEV=0", "playback_device": "plughw:CARD=aic3104,DEV=0", "capture_rate": 48000, "capture_channels": 2, "capture_channel_index": 1, "target_rate": 24000, "chunk_ms": 20, "discard_ms": 300, "lowpass_taps": 95}, "token_configured": true}
+2026-12-17 18:30:58,057 INFO audio_bridge: connected to ws://192.168.1.110:8000/ws/device
+2026-12-17 18:30:58,063 INFO audio_bridge: server welcome received (heartbeat=5.0s)
+2026-12-17 18:31:33,970 INFO audio_bridge: capture.start cap-1d39c950bd0743cd (discard=300 ms)
+2026-12-17 18:31:34,433 INFO audio_bridge: capture.ready cap-1d39c950bd0743cd (first 300 ms discarded)
+2026-12-17 18:31:35,254 INFO audio_bridge: capture.stop cap-1d39c950bd0743cd reason=user_stop
+2026-12-17 18:31:35,278 INFO audio_bridge: capture stopped: cap-1d39c950bd0743cd reason=stopped frames=40 seq=39
+2026-12-17 18:31:35,793 INFO audio_bridge: playback.start pb-2f51b6d66fe04ec1 (aplay opened)
+2026-12-17 18:31:35,828 INFO audio_bridge: playback.stop pb-2f51b6d66fe04ec1 reason=finished
+2026-12-17 18:31:39,460 INFO audio_bridge: playback finished: pb-2f51b6d66fe04ec1 reason=finished frames=181 seq=180
+2026-12-17 22:06:55,434 INFO audio_bridge: capture.start cap-ef0a77d37d7c4e6f (discard=300 ms)
+2026-12-17 22:06:55,875 INFO audio_bridge: capture.ready cap-ef0a77d37d7c4e6f (first 300 ms discarded)
+2026-12-17 22:06:56,688 INFO audio_bridge: capture.stop cap-ef0a77d37d7c4e6f reason=user_stop
+2026-12-17 22:06:56,712 INFO audio_bridge: capture stopped: cap-ef0a77d37d7c4e6f reason=stopped frames=35 seq=34
+2026-12-17 22:06:57,193 INFO audio_bridge: playback.start pb-822821074b1b4ca0 (aplay opened)
+2026-12-17 22:06:57,229 INFO audio_bridge: playback.stop pb-822821074b1b4ca0 reason=finished
+2026-12-17 22:07:00,867 INFO audio_bridge: playback finished: pb-822821074b1b4ca0 reason=finished frames=181 seq=180
+2026-12-17 22:07:01,082 INFO audio_bridge: capture.start cap-5b257cac5dc04f96 (discard=300 ms)
+2026-12-17 22:07:01,477 INFO audio_bridge: capture.ready cap-5b257cac5dc04f96 (first 300 ms discarded)
+2026-12-17 22:07:02,295 INFO audio_bridge: capture.stop cap-5b257cac5dc04f96 reason=user_stop
+2026-12-17 22:07:02,412 INFO audio_bridge: capture stopped: cap-5b257cac5dc04f96 reason=stopped frames=39 seq=38
+2026-12-17 22:07:02,839 INFO audio_bridge: playback.start pb-7c5b94b445a94c03 (aplay opened)
+2026-12-17 22:07:02,872 INFO audio_bridge: playback.stop pb-7c5b94b445a94c03 reason=finished
+2026-12-17 22:07:06,509 INFO audio_bridge: playback finished: pb-7c5b94b445a94c03 reason=finished frames=181 seq=180
+2026-12-17 22:07:06,720 INFO audio_bridge: capture.start cap-1332e2d156aa4341 (discard=300 ms)
+2026-12-17 22:07:07,116 INFO audio_bridge: capture.ready cap-1332e2d156aa4341 (first 300 ms discarded)
+2026-12-17 22:07:07,940 INFO audio_bridge: capture.stop cap-1332e2d156aa4341 reason=user_stop
+2026-12-17 22:07:07,968 INFO audio_bridge: capture stopped: cap-1332e2d156aa4341 reason=stopped frames=40 seq=39
+2026-12-17 22:07:08,427 INFO audio_bridge: playback.start pb-ad5773e6a59248f2 (aplay opened)
+2026-12-17 22:07:08,458 INFO audio_bridge: playback.stop pb-ad5773e6a59248f2 reason=finished
+2026-12-17 22:07:12,127 INFO audio_bridge: playback finished: pb-ad5773e6a59248f2 reason=finished frames=181 seq=180
+2026-12-17 22:07:12,340 INFO audio_bridge: capture.start cap-b94fa58fa00b49cd (discard=300 ms)
+2026-12-17 22:07:12,741 INFO audio_bridge: capture.ready cap-b94fa58fa00b49cd (first 300 ms discarded)
+2026-12-17 22:07:13,558 INFO audio_bridge: capture.stop cap-b94fa58fa00b49cd reason=user_stop
+2026-12-17 22:07:13,566 INFO audio_bridge: capture stopped: cap-b94fa58fa00b49cd reason=stopped frames=39 seq=38
+2026-12-17 22:07:14,028 INFO audio_bridge: playback.start pb-6e1aeb8c08704ce8 (aplay opened)
+2026-12-17 22:07:14,071 INFO audio_bridge: playback.stop pb-6e1aeb8c08704ce8 reason=finished
+2026-12-17 22:07:17,672 INFO audio_bridge: playback finished: pb-6e1aeb8c08704ce8 reason=finished frames=181 seq=180
+2026-12-17 22:07:17,885 INFO audio_bridge: capture.start cap-bc44c10440094fc1 (discard=300 ms)
+2026-12-17 22:07:18,279 INFO audio_bridge: capture.ready cap-bc44c10440094fc1 (first 300 ms discarded)
+2026-12-17 22:07:19,098 INFO audio_bridge: capture.stop cap-bc44c10440094fc1 reason=user_stop
+2026-12-17 22:07:19,112 INFO audio_bridge: capture stopped: cap-bc44c10440094fc1 reason=stopped frames=37 seq=36
+2026-12-17 22:07:19,606 INFO audio_bridge: playback.start pb-e5fb23d90a714570 (aplay opened)
+2026-12-17 22:07:19,639 INFO audio_bridge: playback.stop pb-e5fb23d90a714570 reason=finished
+2026-12-17 22:07:23,302 INFO audio_bridge: playback finished: pb-e5fb23d90a714570 reason=finished frames=181 seq=180
+2026-12-17 22:07:23,513 INFO audio_bridge: capture.start cap-9ce91dea92494018 (discard=300 ms)
+2026-12-17 22:07:23,914 INFO audio_bridge: capture.ready cap-9ce91dea92494018 (first 300 ms discarded)
+2026-12-17 22:07:24,726 INFO audio_bridge: capture.stop cap-9ce91dea92494018 reason=user_stop
+2026-12-17 22:07:24,739 INFO audio_bridge: capture stopped: cap-9ce91dea92494018 reason=stopped frames=39 seq=38
+2026-12-17 22:07:25,185 INFO audio_bridge: playback.start pb-d954094b8e054581 (aplay opened)
+2026-12-17 22:07:25,217 INFO audio_bridge: playback.stop pb-d954094b8e054581 reason=finished
+2026-12-17 22:07:28,851 INFO audio_bridge: playback finished: pb-d954094b8e054581 reason=finished frames=181 seq=180
+2026-12-17 22:07:29,059 INFO audio_bridge: capture.start cap-d222bd1d018a408c (discard=300 ms)
+2026-12-17 22:07:29,450 INFO audio_bridge: capture.ready cap-d222bd1d018a408c (first 300 ms discarded)
+2026-12-17 22:07:30,259 INFO audio_bridge: capture.stop cap-d222bd1d018a408c reason=user_stop
+2026-12-17 22:07:30,283 INFO audio_bridge: capture stopped: cap-d222bd1d018a408c reason=stopped frames=33 seq=32
+2026-12-17 22:07:30,755 INFO audio_bridge: playback.start pb-bf523b72d58848da (aplay opened)
+2026-12-17 22:07:30,786 INFO audio_bridge: playback.stop pb-bf523b72d58848da reason=finished
+2026-12-17 22:07:34,427 INFO audio_bridge: playback finished: pb-bf523b72d58848da reason=finished frames=181 seq=180
+2026-12-17 22:07:34,638 INFO audio_bridge: capture.start cap-50f1e6e2853a456e (discard=300 ms)
+2026-12-17 22:07:35,032 INFO audio_bridge: capture.ready cap-50f1e6e2853a456e (first 300 ms discarded)
+2026-12-17 22:07:35,850 INFO audio_bridge: capture.stop cap-50f1e6e2853a456e reason=user_stop
+2026-12-17 22:07:35,855 INFO audio_bridge: capture stopped: cap-50f1e6e2853a456e reason=stopped frames=39 seq=38
+2026-12-17 22:07:36,329 INFO audio_bridge: playback.start pb-4dd80d96edcc4c93 (aplay opened)
+2026-12-17 22:07:36,358 INFO audio_bridge: playback.stop pb-4dd80d96edcc4c93 reason=finished
+2026-12-17 22:07:39,993 INFO audio_bridge: playback finished: pb-4dd80d96edcc4c93 reason=finished frames=181 seq=180
+2026-12-17 22:07:40,203 INFO audio_bridge: capture.start cap-bc6d9d8304a94de8 (discard=300 ms)
+2026-12-17 22:07:40,599 INFO audio_bridge: capture.ready cap-bc6d9d8304a94de8 (first 300 ms discarded)
+2026-12-17 22:07:41,411 INFO audio_bridge: capture.stop cap-bc6d9d8304a94de8 reason=user_stop
+2026-12-17 22:07:41,438 INFO audio_bridge: capture stopped: cap-bc6d9d8304a94de8 reason=stopped frames=39 seq=38
+2026-12-17 22:07:41,936 INFO audio_bridge: playback.start pb-7b3c06a0021546ec (aplay opened)
+2026-12-17 22:07:41,975 INFO audio_bridge: playback.stop pb-7b3c06a0021546ec reason=finished
+2026-12-17 22:07:45,605 INFO audio_bridge: playback finished: pb-7b3c06a0021546ec reason=finished frames=181 seq=180
+2026-12-17 22:07:45,815 INFO audio_bridge: capture.start cap-c0d708069ea449cf (discard=300 ms)
+2026-12-17 22:07:46,210 INFO audio_bridge: capture.ready cap-c0d708069ea449cf (first 300 ms discarded)
+2026-12-17 22:07:47,027 INFO audio_bridge: capture.stop cap-c0d708069ea449cf reason=user_stop
+2026-12-17 22:07:47,040 INFO audio_bridge: capture stopped: cap-c0d708069ea449cf reason=stopped frames=39 seq=38
+2026-12-17 22:07:47,511 INFO audio_bridge: playback.start pb-1df54292bcde4cf8 (aplay opened)
+2026-12-17 22:07:47,543 INFO audio_bridge: playback.stop pb-1df54292bcde4cf8 reason=finished
+2026-12-17 22:07:51,164 INFO audio_bridge: playback finished: pb-1df54292bcde4cf8 reason=finished frames=181 seq=180
+2026-12-17 22:07:51,375 INFO audio_bridge: capture.start cap-3393df9a19884c35 (discard=300 ms)
+2026-12-17 22:07:51,773 INFO audio_bridge: capture.ready cap-3393df9a19884c35 (first 300 ms discarded)
+2026-12-17 22:07:52,591 INFO audio_bridge: capture.stop cap-3393df9a19884c35 reason=user_stop
+2026-12-17 22:07:52,599 INFO audio_bridge: capture stopped: cap-3393df9a19884c35 reason=stopped frames=39 seq=38
+2026-12-17 22:07:53,069 INFO audio_bridge: playback.start pb-488ec143da54465a (aplay opened)
+2026-12-17 22:07:53,106 INFO audio_bridge: playback.stop pb-488ec143da54465a reason=finished
+2026-12-17 22:07:56,744 INFO audio_bridge: playback finished: pb-488ec143da54465a reason=finished frames=181 seq=180
+2026-12-17 22:07:56,957 INFO audio_bridge: capture.start cap-84756de2edd64d79 (discard=300 ms)
+2026-12-17 22:07:57,352 INFO audio_bridge: capture.ready cap-84756de2edd64d79 (first 300 ms discarded)
+2026-12-17 22:07:58,161 INFO audio_bridge: capture.stop cap-84756de2edd64d79 reason=user_stop
+2026-12-17 22:07:58,190 INFO audio_bridge: capture stopped: cap-84756de2edd64d79 reason=stopped frames=39 seq=38
+2026-12-17 22:07:58,665 INFO audio_bridge: playback.start pb-efab2b6fb7ef4212 (aplay opened)
+2026-12-17 22:07:58,698 INFO audio_bridge: playback.stop pb-efab2b6fb7ef4212 reason=finished
+2026-12-17 22:08:02,360 INFO audio_bridge: playback finished: pb-efab2b6fb7ef4212 reason=finished frames=181 seq=180
+2026-12-17 22:08:02,571 INFO audio_bridge: capture.start cap-04ed0a9f0809454a (discard=300 ms)
+2026-12-17 22:08:02,966 INFO audio_bridge: capture.ready cap-04ed0a9f0809454a (first 300 ms discarded)
+2026-12-17 22:08:03,786 INFO audio_bridge: capture.stop cap-04ed0a9f0809454a reason=user_stop
+2026-12-17 22:08:03,803 INFO audio_bridge: capture stopped: cap-04ed0a9f0809454a reason=stopped frames=39 seq=38
+2026-12-17 22:08:04,313 INFO audio_bridge: playback.start pb-bbbfe30b5b494489 (aplay opened)
+2026-12-17 22:08:04,394 INFO audio_bridge: playback.stop pb-bbbfe30b5b494489 reason=finished
+2026-12-17 22:08:08,050 INFO audio_bridge: playback finished: pb-bbbfe30b5b494489 reason=finished frames=181 seq=180
+2026-12-17 22:08:08,262 INFO audio_bridge: capture.start cap-f187448223fd4cf8 (discard=300 ms)
+2026-12-17 22:08:08,668 INFO audio_bridge: capture.ready cap-f187448223fd4cf8 (first 300 ms discarded)
+2026-12-17 22:08:09,486 INFO audio_bridge: capture.stop cap-f187448223fd4cf8 reason=user_stop
+2026-12-17 22:08:09,509 INFO audio_bridge: capture stopped: cap-f187448223fd4cf8 reason=stopped frames=40 seq=39
+2026-12-17 22:08:09,956 INFO audio_bridge: playback.start pb-2b425741a6c04e05 (aplay opened)
+2026-12-17 22:08:09,989 INFO audio_bridge: playback.stop pb-2b425741a6c04e05 reason=finished
+2026-12-17 22:08:13,627 INFO audio_bridge: playback finished: pb-2b425741a6c04e05 reason=finished frames=181 seq=180
+2026-12-17 22:08:13,839 INFO audio_bridge: capture.start cap-7bef4098cca244c6 (discard=300 ms)
+2026-12-17 22:08:14,235 INFO audio_bridge: capture.ready cap-7bef4098cca244c6 (first 300 ms discarded)
+2026-12-17 22:08:15,044 INFO audio_bridge: capture.stop cap-7bef4098cca244c6 reason=user_stop
+2026-12-17 22:08:15,067 INFO audio_bridge: capture stopped: cap-7bef4098cca244c6 reason=stopped frames=39 seq=38
+2026-12-17 22:08:15,575 INFO audio_bridge: playback.start pb-9602f9a29f2b47a9 (aplay opened)
+2026-12-17 22:08:15,607 INFO audio_bridge: playback.stop pb-9602f9a29f2b47a9 reason=finished
+2026-12-17 22:08:19,246 INFO audio_bridge: playback finished: pb-9602f9a29f2b47a9 reason=finished frames=181 seq=180
+2026-12-17 22:08:19,459 INFO audio_bridge: capture.start cap-eb2697e6f38a4b97 (discard=300 ms)
+2026-12-17 22:08:19,854 INFO audio_bridge: capture.ready cap-eb2697e6f38a4b97 (first 300 ms discarded)
+2026-12-17 22:08:20,681 INFO audio_bridge: capture.stop cap-eb2697e6f38a4b97 reason=user_stop
+2026-12-17 22:08:20,705 INFO audio_bridge: capture stopped: cap-eb2697e6f38a4b97 reason=stopped frames=40 seq=39
+2026-12-17 22:08:21,222 INFO audio_bridge: playback.start pb-ca69fb85e52a4206 (aplay opened)
+2026-12-17 22:08:21,265 INFO audio_bridge: playback.stop pb-ca69fb85e52a4206 reason=finished
+2026-12-17 22:08:24,877 INFO audio_bridge: playback finished: pb-ca69fb85e52a4206 reason=finished frames=181 seq=180
+2026-12-17 22:08:25,090 INFO audio_bridge: capture.start cap-a382d787014144f4 (discard=300 ms)
+2026-12-17 22:08:25,496 INFO audio_bridge: capture.ready cap-a382d787014144f4 (first 300 ms discarded)
+2026-12-17 22:08:26,313 INFO audio_bridge: capture.stop cap-a382d787014144f4 reason=user_stop
+2026-12-17 22:08:26,322 INFO audio_bridge: capture stopped: cap-a382d787014144f4 reason=stopped frames=39 seq=38
+2026-12-17 22:08:26,833 INFO audio_bridge: playback.start pb-2cf6fd245741488f (aplay opened)
+2026-12-17 22:08:26,865 INFO audio_bridge: playback.stop pb-2cf6fd245741488f reason=finished
+2026-12-17 22:08:30,503 INFO audio_bridge: playback finished: pb-2cf6fd245741488f reason=finished frames=181 seq=180
+2026-12-17 22:08:30,716 INFO audio_bridge: capture.start cap-a4fa5384f9e34133 (discard=300 ms)
+2026-12-17 22:08:31,111 INFO audio_bridge: capture.ready cap-a4fa5384f9e34133 (first 300 ms discarded)
+2026-12-17 22:08:31,921 INFO audio_bridge: capture.stop cap-a4fa5384f9e34133 reason=user_stop
+2026-12-17 22:08:31,945 INFO audio_bridge: capture stopped: cap-a4fa5384f9e34133 reason=stopped frames=39 seq=38
+2026-12-17 22:08:32,423 INFO audio_bridge: playback.start pb-c1112f49c36c4c5b (aplay opened)
+2026-12-17 22:08:32,455 INFO audio_bridge: playback.stop pb-c1112f49c36c4c5b reason=finished
+2026-12-17 22:08:36,067 INFO audio_bridge: playback finished: pb-c1112f49c36c4c5b reason=finished frames=181 seq=180
+2026-12-17 22:08:36,286 INFO audio_bridge: capture.start cap-7ceb3b96fc4349c4 (discard=300 ms)
+2026-12-17 22:08:36,709 INFO audio_bridge: capture.ready cap-7ceb3b96fc4349c4 (first 300 ms discarded)
+2026-12-17 22:08:37,530 INFO audio_bridge: capture.stop cap-7ceb3b96fc4349c4 reason=user_stop
+2026-12-17 22:08:37,553 INFO audio_bridge: capture stopped: cap-7ceb3b96fc4349c4 reason=stopped frames=40 seq=39
+2026-12-17 22:08:38,029 INFO audio_bridge: playback.start pb-173d521b91544edb (aplay opened)
+2026-12-17 22:08:38,063 INFO audio_bridge: playback.stop pb-173d521b91544edb reason=finished
+2026-12-17 22:08:41,705 INFO audio_bridge: playback finished: pb-173d521b91544edb reason=finished frames=181 seq=180
+2026-12-17 22:08:41,919 INFO audio_bridge: capture.start cap-f1f05ff4931146a7 (discard=300 ms)
+2026-12-17 22:08:42,314 INFO audio_bridge: capture.ready cap-f1f05ff4931146a7 (first 300 ms discarded)
+2026-12-17 22:08:43,130 INFO audio_bridge: capture.stop cap-f1f05ff4931146a7 reason=user_stop
+2026-12-17 22:08:43,144 INFO audio_bridge: capture stopped: cap-f1f05ff4931146a7 reason=stopped frames=36 seq=35
+2026-12-17 22:08:43,606 INFO audio_bridge: playback.start pb-b690167938cd4f76 (aplay opened)
+2026-12-17 22:08:43,651 INFO audio_bridge: playback.stop pb-b690167938cd4f76 reason=finished
+2026-12-17 22:08:47,259 INFO audio_bridge: playback finished: pb-b690167938cd4f76 reason=finished frames=181 seq=180
+2026-12-17 22:11:16,421 INFO audio_bridge: capture.start cap-d348d756038f4a03 (discard=300 ms)
+2026-12-17 22:11:16,867 INFO audio_bridge: capture.ready cap-d348d756038f4a03 (first 300 ms discarded)
+2026-12-17 22:11:18,048 INFO audio_bridge: capture.stop cap-d348d756038f4a03 reason=user_stop
+2026-12-17 22:11:18,073 INFO audio_bridge: capture stopped: cap-d348d756038f4a03 reason=stopped frames=57 seq=56
+2026-12-17 22:11:18,567 INFO audio_bridge: playback.start pb-dab5d0130ceb4013 (aplay opened)
+2026-12-17 22:11:18,603 INFO audio_bridge: playback.stop pb-dab5d0130ceb4013 reason=finished
+2026-12-17 22:11:22,210 INFO audio_bridge: playback finished: pb-dab5d0130ceb4013 reason=finished frames=181 seq=180
+2026-12-17 22:11:22,734 INFO audio_bridge: capture.start cap-8d2ec0d4e9f54558 (discard=300 ms)
+2026-12-17 22:11:23,129 INFO audio_bridge: capture.ready cap-8d2ec0d4e9f54558 (first 300 ms discarded)
+2026-12-17 22:11:24,374 INFO audio_bridge: capture.stop cap-8d2ec0d4e9f54558 reason=user_stop
+2026-12-17 22:11:24,480 INFO audio_bridge: capture stopped: cap-8d2ec0d4e9f54558 reason=stopped frames=60 seq=59
+2026-12-17 22:11:24,950 INFO audio_bridge: playback.start pb-0c6298331d284f65 (aplay opened)
+2026-12-17 22:11:24,982 INFO audio_bridge: playback.stop pb-0c6298331d284f65 reason=finished
+2026-12-17 22:11:28,593 INFO audio_bridge: playback finished: pb-0c6298331d284f65 reason=finished frames=181 seq=180
+2026-12-17 22:12:24,519 INFO audio_bridge: disconnected; local audio resources released
+2026-12-17 22:12:24,520 INFO audio_bridge: reconnecting in 1.0 s
+2026-12-17 22:12:30,528 WARNING audio_bridge: connection error: TimeoutError: timed out
+2026-12-17 22:12:30,529 INFO audio_bridge: disconnected; local audio resources released
+2026-12-17 22:12:30,531 INFO audio_bridge: reconnecting in 2.0 s
+2026-12-17 22:12:37,538 WARNING audio_bridge: connection error: TimeoutError: timed out
+2026-12-17 22:12:37,538 INFO audio_bridge: disconnected; local audio resources released
+2026-12-17 22:12:37,539 INFO audio_bridge: reconnecting in 4.0 s
+2026-12-17 22:12:46,547 WARNING audio_bridge: connection error: TimeoutError: timed out
+2026-12-17 22:12:46,548 INFO audio_bridge: disconnected; local audio resources released
+2026-12-17 22:12:46,549 INFO audio_bridge: reconnecting in 8.0 s
+2026-12-17 22:12:54,566 INFO audio_bridge: connected to ws://192.168.1.110:8000/ws/device
+2026-12-17 22:12:54,575 INFO audio_bridge: server welcome received (heartbeat=5.0s)
+2026-12-17 22:13:27,623 INFO audio_bridge: capture.start cap-ac5ea0d50d104d0f (discard=300 ms)
+2026-12-17 22:13:28,085 INFO audio_bridge: capture.ready cap-ac5ea0d50d104d0f (first 300 ms discarded)
+2026-12-17 22:13:29,253 INFO audio_bridge: capture.stop cap-ac5ea0d50d104d0f reason=user_stop
+2026-12-17 22:13:29,265 INFO audio_bridge: capture stopped: cap-ac5ea0d50d104d0f reason=stopped frames=56 seq=55
+2026-12-17 22:13:29,740 INFO audio_bridge: playback.start pb-88a170737654412d (aplay opened)
+2026-12-17 22:13:29,783 INFO audio_bridge: playback.stop pb-88a170737654412d reason=finished
+2026-12-17 22:13:33,409 INFO audio_bridge: playback finished: pb-88a170737654412d reason=finished frames=181 seq=180
+2026-12-17 22:13:33,902 INFO audio_bridge: capture.start cap-ab5cb7b91f994a7b (discard=300 ms)
+2026-12-17 22:13:34,296 INFO audio_bridge: capture.ready cap-ab5cb7b91f994a7b (first 300 ms discarded)
+2026-12-17 22:13:35,522 INFO audio_bridge: capture.stop cap-ab5cb7b91f994a7b reason=user_stop
+2026-12-17 22:13:35,527 INFO audio_bridge: capture stopped: cap-ab5cb7b91f994a7b reason=stopped frames=59 seq=58
+2026-12-17 22:13:36,035 INFO audio_bridge: playback.start pb-57278d39708a4a7a (aplay opened)
+2026-12-17 22:13:36,066 INFO audio_bridge: playback.stop pb-57278d39708a4a7a reason=finished
+2026-12-17 22:13:39,730 INFO audio_bridge: playback finished: pb-57278d39708a4a7a reason=finished frames=181 seq=180
+2026-12-17 22:15:42,718 INFO audio_bridge: signal 15 received; shutting down
+2026-12-17 22:15:42,721 INFO audio_bridge: Audio Bridge stopped
+2026-12-17 22:16:13,573 INFO audio_bridge: Audio Bridge starting; config summary: {"server_url": "ws://192.168.1.110:8000/ws/device", "device_id": "microduck-0fb4", "name": "Microduck", "control_socket": "/run/duck-echo/control.sock", "heartbeat_s": 5.0, "reconnect_min_s": 1.0, "reconnect_max_s": 30.0, "audio": {"capture_device": "plughw:CARD=aic3104,DEV=0", "playback_device": "plughw:CARD=aic3104,DEV=0", "capture_rate": 48000, "capture_channels": 2, "capture_channel_index": 1, "target_rate": 24000, "chunk_ms": 20, "discard_ms": 300, "lowpass_taps": 95}, "token_configured": true}
+2026-12-17 22:16:13,592 INFO audio_bridge: connected to ws://192.168.1.110:8000/ws/device
+2026-12-17 22:16:13,598 INFO audio_bridge: server welcome received (heartbeat=5.0s)
+2026-12-17 22:16:15,716 INFO audio_bridge: capture.start cap-258e1795d7b64f3c (discard=300 ms)
+2026-12-17 22:16:16,163 INFO audio_bridge: capture.ready cap-258e1795d7b64f3c (first 300 ms discarded)
+2026-12-17 22:16:16,983 INFO audio_bridge: capture.stop cap-258e1795d7b64f3c reason=user_stop
+2026-12-17 22:16:16,998 INFO audio_bridge: capture stopped: cap-258e1795d7b64f3c reason=stopped frames=39 seq=38 quality={"rms_dbfs": -34.86, "peak_dbfs": -23.36, "clipped_samples": 0, "first_100ms_rms_dbfs": -35.6, "first_100ms_peak_dbfs": -25.51, "samples": 18720}
+2026-12-17 22:16:17,469 INFO audio_bridge: playback.start pb-a915831d25d24630 (aplay opened)
+2026-12-17 22:16:17,512 INFO audio_bridge: playback.stop pb-a915831d25d24630 reason=finished
+2026-12-17 22:16:21,141 INFO audio_bridge: playback finished: pb-a915831d25d24630 reason=finished frames=181 seq=180
+2026-12-17 22:16:35,092 INFO audio_bridge: capture.start cap-60425e1fd4684d19 (discard=300 ms)
+2026-12-17 22:16:35,543 INFO audio_bridge: capture.ready cap-60425e1fd4684d19 (first 300 ms discarded)
+2026-12-17 22:16:51,774 WARNING audio_bridge.audio_capture: capture on_frame callback failed: WebSocketClosed
+2026-12-17 22:16:51,781 INFO audio_bridge: capture stopped: cap-60425e1fd4684d19 reason=error frames=809 seq=808 quality={"rms_dbfs": -34.86, "peak_dbfs": -22.45, "clipped_samples": 0, "first_100ms_rms_dbfs": -34.63, "first_100ms_peak_dbfs": -24.48, "samples": 388320}
+2026-12-17 22:16:51,784 INFO audio_bridge: disconnected; local audio resources released
+2026-12-17 22:16:51,786 INFO audio_bridge: reconnecting in 1.0 s
+2026-12-17 22:16:57,794 WARNING audio_bridge: connection error: TimeoutError: timed out
+2026-12-17 22:16:57,796 INFO audio_bridge: disconnected; local audio resources released
+2026-12-17 22:16:57,797 INFO audio_bridge: reconnecting in 2.0 s
+2026-12-17 22:17:04,805 WARNING audio_bridge: connection error: TimeoutError: timed out
+2026-12-17 22:17:04,807 INFO audio_bridge: disconnected; local audio resources released
+2026-12-17 22:17:04,809 INFO audio_bridge: reconnecting in 4.0 s
+2026-12-17 22:17:13,818 WARNING audio_bridge: connection error: TimeoutError: timed out
+2026-12-17 22:17:13,821 INFO audio_bridge: disconnected; local audio resources released
+2026-12-17 22:17:13,823 INFO audio_bridge: reconnecting in 8.0 s
+2026-12-17 22:17:21,840 INFO audio_bridge: connected to ws://192.168.1.110:8000/ws/device
+2026-12-17 22:17:21,847 INFO audio_bridge: server welcome received (heartbeat=5.0s)
+2026-12-17 22:17:27,899 INFO audio_bridge: capture.start cap-6b3fd4ce1cec4f76 (discard=300 ms)
+2026-12-17 22:17:28,346 INFO audio_bridge: capture.ready cap-6b3fd4ce1cec4f76 (first 300 ms discarded)
+2026-12-17 22:17:29,530 INFO audio_bridge: capture.stop cap-6b3fd4ce1cec4f76 reason=user_stop
+2026-12-17 22:17:29,555 INFO audio_bridge: capture stopped: cap-6b3fd4ce1cec4f76 reason=stopped frames=57 seq=56 quality={"rms_dbfs": -34.8, "peak_dbfs": -23.31, "clipped_samples": 0, "first_100ms_rms_dbfs": -34.81, "first_100ms_peak_dbfs": -24.94, "samples": 27360}
+2026-12-17 22:17:30,028 INFO audio_bridge: playback.start pb-0b185cfa39724d33 (aplay opened)
+2026-12-17 22:17:30,064 INFO audio_bridge: playback.stop pb-0b185cfa39724d33 reason=finished
+2026-12-17 22:17:33,722 INFO audio_bridge: playback finished: pb-0b185cfa39724d33 reason=finished frames=181 seq=180
+2026-12-17 22:17:34,692 INFO audio_bridge: capture.start cap-8d366ee275394321 (discard=300 ms)
+2026-12-17 22:17:35,087 INFO audio_bridge: capture.ready cap-8d366ee275394321 (first 300 ms discarded)
+2026-12-17 22:17:36,319 INFO audio_bridge: capture.stop cap-8d366ee275394321 reason=user_stop
+2026-12-17 22:17:36,344 INFO audio_bridge: capture stopped: cap-8d366ee275394321 reason=stopped frames=57 seq=56 quality={"rms_dbfs": -35.03, "peak_dbfs": -23.61, "clipped_samples": 0, "first_100ms_rms_dbfs": -35.43, "first_100ms_peak_dbfs": -24.32, "samples": 27360}
+2026-12-17 22:17:36,866 INFO audio_bridge: playback.start pb-b6422e395d044ca6 (aplay opened)
+2026-12-17 22:17:36,945 INFO audio_bridge: playback.stop pb-b6422e395d044ca6 reason=finished
+2026-12-17 22:17:40,578 INFO audio_bridge: playback finished: pb-b6422e395d044ca6 reason=finished frames=181 seq=180
+2026-12-17 22:22:54,845 INFO audio_bridge: disconnected; local audio resources released
+2026-12-17 22:22:54,847 INFO audio_bridge: reconnecting in 1.0 s
+2026-12-17 22:23:00,858 WARNING audio_bridge: connection error: TimeoutError: timed out
+2026-12-17 22:23:00,859 INFO audio_bridge: disconnected; local audio resources released
+2026-12-17 22:23:00,860 INFO audio_bridge: reconnecting in 2.0 s
+2026-12-17 22:23:07,870 WARNING audio_bridge: connection error: TimeoutError: timed out
+2026-12-17 22:23:07,872 INFO audio_bridge: disconnected; local audio resources released
+2026-12-17 22:23:07,873 INFO audio_bridge: reconnecting in 4.0 s
+2026-12-17 22:23:11,885 INFO audio_bridge: connected to ws://192.168.1.110:8000/ws/device
+2026-12-17 22:23:11,894 INFO audio_bridge: server welcome received (heartbeat=5.0s)
+2026-12-17 22:23:14,728 INFO audio_bridge: capture.start cap-85f6d75b1ed846c4 (discard=300 ms)
+2026-12-17 22:23:15,183 INFO audio_bridge: capture.ready cap-85f6d75b1ed846c4 (first 300 ms discarded)
+2026-12-17 22:23:16,362 INFO audio_bridge: capture.stop cap-85f6d75b1ed846c4 reason=user_stop
+2026-12-17 22:23:16,386 INFO audio_bridge: capture stopped: cap-85f6d75b1ed846c4 reason=stopped frames=57 seq=56 quality={"rms_dbfs": -35.28, "peak_dbfs": -23.54, "clipped_samples": 0, "first_100ms_rms_dbfs": -35.3, "first_100ms_peak_dbfs": -24.16, "samples": 27360}
+2026-12-17 22:23:16,849 INFO audio_bridge: playback.start pb-45f7534ac1864855 (aplay opened)
+2026-12-17 22:23:16,886 INFO audio_bridge: playback.stop pb-45f7534ac1864855 reason=finished
+2026-12-17 22:23:20,549 INFO audio_bridge: playback finished: pb-45f7534ac1864855 reason=finished frames=181 seq=180
+2026-12-17 22:23:21,481 INFO audio_bridge: capture.start cap-5597760a79e04532 (discard=300 ms)
+2026-12-17 22:23:21,885 INFO audio_bridge: capture.ready cap-5597760a79e04532 (first 300 ms discarded)
+2026-12-17 22:23:23,117 INFO audio_bridge: capture.stop cap-5597760a79e04532 reason=user_stop
+2026-12-17 22:23:23,141 INFO audio_bridge: capture stopped: cap-5597760a79e04532 reason=stopped frames=60 seq=59 quality={"rms_dbfs": -34.83, "peak_dbfs": -23.15, "clipped_samples": 0, "first_100ms_rms_dbfs": -35.59, "first_100ms_peak_dbfs": -25.71, "samples": 28800}
+2026-12-17 22:23:23,614 INFO audio_bridge: playback.start pb-c513579d7e7b4df4 (aplay opened)
+2026-12-17 22:23:23,648 INFO audio_bridge: playback.stop pb-c513579d7e7b4df4 reason=finished
+2026-12-17 22:23:27,286 INFO audio_bridge: playback finished: pb-c513579d7e7b4df4 reason=finished frames=181 seq=180

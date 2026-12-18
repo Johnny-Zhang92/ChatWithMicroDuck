@@ -1,0 +1,18 @@
+{
+  "url": "http://127.0.0.1:8000/",
+  "viewport": {
+    "width": 1440,
+    "height": 1100
+  },
+  "title": "Microduck AI Companion",
+  "pills": [
+    "WebSocket：已连接",
+    "Microduck：在线",
+    "会话：未开始"
+  ],
+  "provider_picker": "qwen",
+  "console_errors": [],
+  "page_errors": [],
+  "screenshot": "docs\\evidence\\ui0-before.png",
+  "captured_at": "2026-12-18T13:18:37+0800"
+}

@@ -1,0 +1,6 @@
+===== AREOCRD START 11:40:02.595538505 =====
+  appl_ptr     : 0
+  hw_ptr       : 0
+Recording WAVE '/tmp/microduck-m0/mic_test_take2.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
+===== AREOCRD END 11:40:10.684274956 rc=0 =====
+-rw-r--r-- 1 radxa radxa 1536044 Dec 17 11:40 /tmp/microduck-m0/mic_test_take2.wav

@@ -1,0 +1,91 @@
+===== BEFORE 2026-12-17T15:43:17+08:00 =====
+0.46 0.46 0.46 2/245 16928
+               total        used        free      shared  buff/cache   available
+Mem:            1967         553         993           7         452        1414
+Swap:            983           0         983
+--- services / restarts ---
+duck-echo          active=active   NRestarts=0
+mediad             active=active   NRestarts=0
+padd               active=active   NRestarts=0
+robotd             active=active   NRestarts=0
+microduck-studio   active=active   NRestarts=0
+tofd               active=active   NRestarts=0
+configd            active=active   NRestarts=0
+--- top processes ---
+    PID USER     %CPU %MEM   RSS COMMAND
+   1093 radxa     9.7 10.1 204252 python3
+   1156 radxa     0.3  7.3 148492 python3
+   1124 mediad    0.4  3.1 63728 mediad
+    937 root      9.0  2.3 47144 robotd
+    716 root      0.0  1.0 20708 python3
+    862 root      1.7  0.9 19564 NetworkManager
+   1088 root      0.2  0.7 15068 microduck-netch
+      1 root      1.0  0.7 14136 systemd
+    342 systemd+  0.0  0.6 13580 systemd-resolve
+    864 root      0.0  0.5 11912 wpa_supplicant
+  16735 radxa    14.6  0.5 11780 systemd
+--- thermal ---
+soc-thermal=62777 gpu-thermal=59444 
+--- duck-echo status ---
+{"ok": true, "status": {"listening": false, "music": false, "microphone_source": "onboard", "microphone_level_dbfs": null, "runtime_root": "/opt/microduck/software/releases/2026.11.30", "voice_ready": true, "rhythm": {"bpm": null, "confidence": 0.0, "feel": "unknown", "level": 0.0, "last_beat": null, "age": null}, "error": null, "last": null, "echo": false, "denoise": "high"}}
+--- snd fds ---
+===== SAMPLER (14s) =====
+t=0.8 arecord 4s 15:43:20.783000934
+arecord rc=0 15:43:24.870748715
+t~6 aplay 2s 15:43:25.890461464
+aplay rc=0 15:43:27.984383195
+===== SAMPLES =====
+t_s,cpu_pct,mem_available_mb,mem_used_mb,temp0_c,temp1_c,load1
+0.5,4.6,1409,558,61,59,0.50
+1.0,8.6,1410,557,61,59,0.50
+1.5,7.7,1410,557,60,58,0.50
+2.0,5.1,1410,557,60,58,0.50
+2.5,11.3,1411,556,60,58,0.50
+3.0,4.6,1410,557,60,58,0.50
+3.5,12.8,1410,557,60,58,0.50
+4.0,9.5,1410,557,60,58,0.50
+4.5,7.7,1410,557,59,58,0.46
+5.0,10.6,1410,557,60,58,0.46
+5.6,14.7,1410,557,60,58,0.46
+6.1,8.8,1412,555,60,58,0.46
+6.6,4.1,1412,555,60,58,0.46
+7.1,5.6,1412,555,60,58,0.46
+7.6,8.2,1412,555,60,58,0.46
+8.1,7.8,1411,556,59,58,0.46
+8.6,24.2,1411,556,60,58,0.46
+9.1,4.0,1411,556,60,58,0.46
+9.6,2.5,1411,556,59,58,0.43
+10.1,6.2,1413,554,60,58,0.43
+10.6,8.7,1413,554,59,58,0.43
+11.1,4.6,1413,554,59,58,0.43
+11.6,7.5,1411,556,60,58,0.43
+12.1,9.0,1410,557,60,58,0.43
+12.6,4.6,1410,557,60,58,0.43
+13.1,8.6,1410,557,59,58,0.43
+13.6,12.7,1410,557,60,58,0.43
+14.1,4.5,1410,557,60,58,0.43
+===== AFTER 2026-12-17T15:43:34+08:00 =====
+0.43 0.45 0.45 2/244 17449
+               total        used        free      shared  buff/cache   available
+Mem:            1967         553         993           7         452        1413
+Swap:            983           0         983
+--- services / restarts ---
+duck-echo          active=active   NRestarts=0
+mediad             active=active   NRestarts=0
+padd               active=active   NRestarts=0
+robotd             active=active   NRestarts=0
+microduck-studio   active=active   NRestarts=0
+tofd               active=active   NRestarts=0
+configd            active=active   NRestarts=0
+--- duck-echo status ---
+{"ok": true, "status": {"listening": false, "music": false, "microphone_source": "onboard", "microphone_level_dbfs": null, "runtime_root": "/opt/microduck/software/releases/2026.11.30", "voice_ready": true, "rhythm": {"bpm": null, "confidence": 0.0, "feel": "unknown", "level": 0.0, "last_beat": null, "age": null}, "error": null, "last": null, "echo": false, "denoise": "high"}}
+--- snd fds ---
+--- journal since test start (errors/warnings only) ---
+--- journal since test start (tail all) ---
+-- No entries --
+--- network ---
+       3856306   17171      0       0       0       0 
+    TX:  bytes packets errors dropped carrier collsns           
+      23982185   36418      0       0       0       0 
+    altname wlxccc8373d52aa
+===== DONE 2026-12-17T15:43:36+08:00 =====

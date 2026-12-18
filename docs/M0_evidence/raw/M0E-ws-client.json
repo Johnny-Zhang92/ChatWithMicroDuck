@@ -1,0 +1,39 @@
+2026-12-17T15:37:39+08:00
+{
+  "host": "192.168.1.110",
+  "port": 18081,
+  "text_count": 300,
+  "bin_count": 300,
+  "bin_bytes": 4096,
+  "handshake_ms": 20.342,
+  "upgrade_headers": {
+    "upgrade": "websocket",
+    "connection": "Upgrade",
+    "server": "Python/3.12 websockets/17.4"
+  },
+  "text_ok": 300,
+  "text_loss": 0,
+  "text_rtt_ms": {
+    "n": 300,
+    "mean": 3.026,
+    "min": 1.969,
+    "max": 15.113,
+    "p50": 2.671,
+    "p95": 4.648,
+    "p99": 10.902,
+    "stdev": 1.5
+  },
+  "bin_ok": 300,
+  "bin_loss": 0,
+  "bin_rtt_ms": {
+    "n": 300,
+    "mean": 7.35,
+    "min": 5.724,
+    "max": 19.881,
+    "p50": 6.721,
+    "p95": 10.378,
+    "p99": 17.929,
+    "stdev": 2.035
+  },
+  "first_error": null
+}

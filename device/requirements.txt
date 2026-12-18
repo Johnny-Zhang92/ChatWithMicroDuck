@@ -1,0 +1,5 @@
+# The Audio Bridge uses the Python standard library plus PyYAML for config.
+# PyYAML is already present on the Microduck (verified in M0: yaml import works).
+# No pip install / no new system dependency is required on the device.
+#   python3 -c "import yaml"   # verification
+PyYAML>=6.0

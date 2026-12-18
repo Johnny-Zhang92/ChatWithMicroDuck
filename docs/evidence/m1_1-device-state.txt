@@ -1,0 +1,20 @@
+2026-12-18T11:13:48+08:00
+ 11:13:48 up 20:39,  2 users,  load average: 0.60, 0.38, 0.37
+pcm_capture
+closed
+pcm_playback
+closed
+processes
+   1204     937 root     [aplay] <defunct>
+ 158857  158856 radxa    python3 -u -m audio_bridge.main --config /home/radxa/microduck-ai-companion/device/config/config.yaml
+services
+duck-echo=active(N=0) mediad=active(N=0) padd=active(N=0) robotd=active(N=0) microduck-studio=active(N=0) tofd=active(N=0) configd=active(N=0) 
+duck_echo
+{"ok": true, "status": {"listening": false, "music": false, "microphone_source": "onboard", "microphone_level_dbfs": null, "runtime_root": "/opt/microduck/software/releases/2026.11.30", "voice_ready": true, "rhythm": {"bpm": null, "confidence": 0.0, "feel": "unknown", "level": 0.0, "last_beat": null, "age": null}, "error": null, "last": null, "echo": false, "denoise": "high"}}
+thermal
+soc-thermal=62222 gpu-thermal=58888 
+load
+0.60 0.38 0.37 1/251 165315
+mem
+               total        used        free      shared  buff/cache   available
+Mem:            1967         586         943          12         474        1381

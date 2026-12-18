@@ -1,0 +1,15 @@
+{
+  "health": "ok",
+  "device_online": true,
+  "default_provider": "mock",
+  "ai_provider_configured": "mock",
+  "qwen_available": false,
+  "qwen_reason": "DASHSCOPE_API_KEY is not set; QWEN_WORKSPACE_ID is not set; QWEN_MODEL is not set",
+  "workspace_configured": false,
+  "api_key_configured": false,
+  "region": "cn-beijing",
+  "model": "",
+  "sdk_version": "2.1.6",
+  "endpoint_template": "wss://<workspace>.cn-beijing.maas.aliyuncs.com/api-ws/v1/realtime",
+  "real_session_tested": false
+}

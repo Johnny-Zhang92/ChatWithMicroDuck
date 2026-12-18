@@ -1,0 +1,60 @@
+{
+  "checked_at": "2026-12-18T11:12:58+08:00",
+  "input": {
+    "rate": 24000,
+    "channels": 1,
+    "bit_depth": 16,
+    "format": "pcm16le"
+  },
+  "output": {
+    "rate": 16000,
+    "channels": 1,
+    "bit_depth": 16,
+    "format": "pcm16le"
+  },
+  "algorithm": "polyphase windowed-sinc FIR (Hamming), 3/2 decimation",
+  "taps": 191,
+  "cutoff_hz": 7200.0,
+  "frame_480_samples_out_bytes": 640,
+  "one_second_input_samples": 24000,
+  "one_second_output_samples": 16000,
+  "one_second_output_seconds": 1.0,
+  "processing_seconds_per_1s_audio": 0.063,
+  "gain_db_steady_state_boundaries_excluded": {
+    "1000": {
+      "gain_db_steady_state": -0.0,
+      "output_seconds": 0.5
+    },
+    "6000": {
+      "gain_db_steady_state": 0.01,
+      "output_seconds": 0.5
+    },
+    "7000": {
+      "gain_db_steady_state": -1.26,
+      "output_seconds": 0.5
+    },
+    "7500": {
+      "gain_db_steady_state": -27.54,
+      "output_seconds": 0.5
+    },
+    "8000": {
+      "gain_db_steady_state": -59.94,
+      "output_seconds": 0.5
+    },
+    "9000": {
+      "gain_db_steady_state": -60.22,
+      "output_seconds": 0.5
+    },
+    "11000": {
+      "gain_db_steady_state": -63.49,
+      "output_seconds": 0.5
+    }
+  },
+  "high_level_input_no_clipping": {
+    "input_amplitude": 30000,
+    "output_peak": 29794,
+    "output_min": -29744,
+    "clipped_samples_at_int16_bounds": 0
+  },
+  "note": "gain is 20*log10(output RMS / input RMS), steady-state middle of 0.5 s tones; boundaries excluded to remove filter startup transient"
+}

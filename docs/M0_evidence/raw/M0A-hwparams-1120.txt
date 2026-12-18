@@ -1,0 +1,167 @@
+===== CAPTURE HW PARAMS (opens device briefly) =====
+HW Params of device "plughw:CARD=aic3104,DEV=0":
+--------------------
+ACCESS:  MMAP_INTERLEAVED MMAP_NONINTERLEAVED MMAP_COMPLEX RW_INTERLEAVED RW_NONINTERLEAVED
+FORMAT:  S8 U8 S16_LE S16_BE U16_LE U16_BE S24_LE S24_BE U24_LE U24_BE S32_LE S32_BE U32_LE U32_BE FLOAT_LE FLOAT_BE FLOAT64_LE FLOAT64_BE MU_LAW A_LAW IMA_ADPCM S20_LE S20_BE U20_LE U20_BE S24_3LE S24_3BE U24_3LE U24_3BE S20_3LE S20_3BE U20_3LE U20_3BE S18_3LE S18_3BE U18_3LE U18_3BE
+SUBFORMAT:  STD MSBITS_MAX MSBITS_20 MSBITS_24
+SAMPLE_BITS: [4 64]
+FRAME_BITS: [4 640000]
+CHANNELS: [1 10000]
+RATE: [4000 4294967295)
+PERIOD_TIME: (333 8192000]
+PERIOD_SIZE: (1 4294967295)
+PERIOD_BYTES: (0 4294967295)
+PERIODS: (0 4294967294)
+BUFFER_TIME: [1 4294967295]
+BUFFER_SIZE: [2 4294967294]
+BUFFER_BYTES: [1 4294967295]
+TICK_TIME: ALL
+--------------------
+Recording WAVE '/dev/null' : Unsigned 8 bit, Rate 8000 Hz, Mono
+===== CAPTURE HW PARAMS raw hw =====
+HW Params of device "hw:CARD=aic3104,DEV=0":
+--------------------
+ACCESS:  MMAP_INTERLEAVED RW_INTERLEAVED
+FORMAT:  S16_LE S24_LE S32_LE
+SUBFORMAT:  STD
+SAMPLE_BITS: [16 32]
+FRAME_BITS: [32 64]
+CHANNELS: 2
+RATE: [8000 96000]
+PERIOD_TIME: (333 8192000]
+PERIOD_SIZE: [32 65536]
+PERIOD_BYTES: [256 524288]
+PERIODS: [2 4096]
+BUFFER_TIME: (666 16384000]
+BUFFER_SIZE: [64 131072]
+BUFFER_BYTES: [256 524288]
+TICK_TIME: ALL
+--------------------
+arecord: set_params:1387: Sample format non available
+Available formats:
+- S16_LE
+- S24_LE
+- S32_LE
+===== PLAYBACK HW PARAMS =====
+Playing raw data '/dev/zero' : Unsigned 8 bit, Rate 8000 Hz, Mono
+HW Params of device "plughw:CARD=aic3104,DEV=0":
+--------------------
+ACCESS:  MMAP_INTERLEAVED MMAP_NONINTERLEAVED MMAP_COMPLEX RW_INTERLEAVED RW_NONINTERLEAVED
+FORMAT:  S8 U8 S16_LE S16_BE U16_LE U16_BE S24_LE S24_BE U24_LE U24_BE S32_LE S32_BE U32_LE U32_BE FLOAT_LE FLOAT_BE FLOAT64_LE FLOAT64_BE MU_LAW A_LAW IMA_ADPCM S20_LE S20_BE U20_LE U20_BE S24_3LE S24_3BE U24_3LE U24_3BE S20_3LE S20_3BE U20_3LE U20_3BE S18_3LE S18_3BE U18_3LE U18_3BE
+SUBFORMAT:  STD MSBITS_MAX MSBITS_20 MSBITS_24
+SAMPLE_BITS: [4 64]
+FRAME_BITS: [4 640000]
+CHANNELS: [1 10000]
+RATE: [4000 4294967295)
+PERIOD_TIME: (333 8192000]
+PERIOD_SIZE: (1 4294967295)
+PERIOD_BYTES: (0 4294967295)
+PERIODS: (0 4294967294)
+BUFFER_TIME: [1 4294967295]
+BUFFER_SIZE: [2 4294967294]
+BUFFER_BYTES: [1 4294967295]
+TICK_TIME: ALL
+--------------------
+===== PLAYBACK HW PARAMS raw hw =====
+Playing raw data '/dev/zero' : Unsigned 8 bit, Rate 8000 Hz, Mono
+HW Params of device "hw:CARD=aic3104,DEV=0":
+--------------------
+ACCESS:  MMAP_INTERLEAVED RW_INTERLEAVED
+FORMAT:  S16_LE S24_LE S32_LE
+SUBFORMAT:  STD
+SAMPLE_BITS: [16 32]
+FRAME_BITS: [32 64]
+CHANNELS: 2
+RATE: [8000 96000]
+PERIOD_TIME: (333 8192000]
+PERIOD_SIZE: [32 65536]
+PERIOD_BYTES: [256 524288]
+PERIODS: [2 4096]
+BUFFER_TIME: (666 16384000]
+BUFFER_SIZE: [64 131072]
+BUFFER_BYTES: [256 524288]
+TICK_TIME: ALL
+--------------------
+aplay: set_params:1387: Sample format non available
+Available formats:
+- S16_LE
+- S24_LE
+- S32_LE
+===== AIC3104 INIT SERVICE =====
+[Unit]
+Description=TLV320AIC3104 mixer init
+After=systemd-modules-load.service
+# No ConditionPathExists: the sound card probe is deferred until the DKMS codec module
+# autoloads, so the card can appear seconds into boot — the script polls for it instead.
+Before=robotd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/aic3104-init.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+--- ExecStart script ---
+### /usr/local/bin/aic3104-init.sh
+#!/bin/bash
+# TLV320AIC3104 mixer setup. The kernel codec driver handles PLL / DAC / line
+# output configuration via the devicetree overlay; this script only applies the
+# default mixer levels and microphone routing on top.
+
+sleep 2
+
+# The ALSA card may not be registered immediately after boot — retry a few
+# times if amixer can't find it yet. The window is generous because on the
+# Radxa the card probe is deferred until the DKMS codec module autoloads.
+for i in $(seq 1 15); do
+    if amixer -c aic3104 info >/dev/null 2>&1; then
+        # Speaker path: the speaker amp hangs off the codec's line outputs
+        # (LEFT_LOP/RIGHT_LOP). 'Line Playback Switch' is the LOP output-stage
+        # MUTE (not a line-in bypass — this script used to set it off, which
+        # silences the robot; the Pi only worked because alsa-restore happened
+        # to re-apply an old saved state with it on). 'Line Playback Volume'
+        # is the LOP stage gain, 0..9 dB.
+        amixer -c aic3104 cset name='PCM Playback Volume'      127,127 >/dev/null
+        amixer -c aic3104 cset name='Line DAC Playback Volume' 118,118 >/dev/null
+        amixer -c aic3104 cset name='Line Playback Switch'     on,on   >/dev/null
+        amixer -c aic3104 cset name='Line Playback Volume'     9,9     >/dev/null
+
+        # Onboard microphone: route Mic3R → Right PGA only
+        amixer -c aic3104 sset 'Right PGA Mixer Mic3R'  on  >/dev/null
+        amixer -c aic3104 sset 'Left PGA Mixer Mic3R'   off >/dev/null
+        amixer -c aic3104 sset 'Left PGA Mixer Mic3L'   off >/dev/null
+        amixer -c aic3104 sset 'Right PGA Mixer Mic3L'  off >/dev/null
+        amixer -c aic3104 sset 'Right PGA Mixer Line1R' off >/dev/null
+        amixer -c aic3104 sset 'Right PGA Mixer Line1L' off >/dev/null
+        amixer -c aic3104 sset 'Left PGA Mixer Line1R'  off >/dev/null
+        amixer -c aic3104 sset 'Left PGA Mixer Line1L'  off >/dev/null
+        amixer -c aic3104 sset 'Right PGA Mixer Line2R' off >/dev/null
+        # Capture path: enable PGA capture switch and set gain (0-119)
+        amixer -c aic3104 cset name='PGA Capture Switch' on,on >/dev/null
+        amixer -c aic3104 cset name='PGA Capture Volume' 60,60 >/dev/null
+
+        echo "TLV320AIC3104 mixer levels set"
+        break
+    fi
+    sleep 1
+done
+===== VOICE PREPARE SERVICE =====
+# /etc/systemd/system/microduck-voice-prepare.service
+[Unit]
+Description=Prepare Microduck Mic3R capture route
+After=sound.target aic3104-init.service alsa-restore.service
+Before=duck-echo.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/microduck/software/current/duck-echo/install.py prepare-mic
+RemainAfterExit=yes
+[Install]
+WantedBy=multi-user.target
+===== SND STATUS =====
+closed
+closed
+===== UPTIME/BOOT =====
+5942.35 17398.49
+         system boot  2026-11-29 23:00
+bash: line 19: last: command not found

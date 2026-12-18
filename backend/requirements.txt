@@ -1,0 +1,14 @@
+# Install into an isolated venv (backend/.venv):
+#   python -m venv backend/.venv
+#   backend/.venv/Scripts/python.exe -m pip install -r backend/requirements.txt
+fastapi==0.166.0
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+python-dotenv==1.2.4
+PyYAML==6.0.4
+websockets==17.4
+# Official Qwen Realtime SDK. The M1.1 Qwen-Audio-Realtime path
+# (qwen-audio-3.1-realtime-flash/plus, input 16 kHz PCM, output 24 kHz PCM)
+# is verified with 2.1.6 and requires the qwen_audio protocol support present
+# in that version.  The provider still reports BLOCKED without credentials.
+dashscope>=2.1.6

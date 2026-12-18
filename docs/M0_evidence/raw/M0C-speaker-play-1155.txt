@@ -1,0 +1,26 @@
+===== BEFORE 11:53:11.548918438 =====
+{"ok": true, "status": {"listening": false, "music": false, "microphone_source": "onboard", "microphone_level_dbfs": null, "runtime_root": "/opt/microduck/software/releases/2026.11.30", "voice_ready": true, "rhythm": {"bpm": null, "confidence": 0.0, "feel": "unknown", "level": 0.0, "last_beat": null, "age": null}, "error": null, "last": null, "echo": false, "denoise": "high"}}
+
+duck-echo holds no snd fd
+===== APLAY 11:53:11.840558146 =====
+  tstamp_mode  : ENABLE
+  tstamp_type  : MONOTONIC
+  period_step  : 1
+  avail_min    : 6000
+  period_event : 0
+  start_threshold  : 24000
+  stop_threshold   : 24000
+  silence_threshold: 0
+  silence_size : 0
+  boundary     : 6755399441055744000
+  appl_ptr     : 0
+  hw_ptr       : 0
+===== APLAY DONE 11:53:12.918135362 rc=0 =====
+--- fds right after ---
+--- services ---
+duck-echo    active
+mediad       active
+padd         active
+robotd       active
+--- duck-echo journal tail ---
+-- No entries --

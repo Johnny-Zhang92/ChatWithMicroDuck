@@ -1,0 +1,10 @@
+===== AREOCRD START 11:39:16.355196445 =====
+  boundary     : 6755399441055744000
+  appl_ptr     : 0
+  hw_ptr       : 0
+Recording WAVE '/tmp/microduck-m0/mic_test_take2.wav' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
+/tmp/microduck-m0/mic_test_take2.wav: No such file or directory
+ls: cannot access '/tmp/microduck-m0/mic_test_take2.wav': No such file or directory
+===== AREOCRD END 11:39:16.435270569 rc=0 =====
+duck-echo: {"ok": true, "status": {"listening": false, "music": false, "microphone_source": "onboard", "microphone_level_dbfs": null, "runtime_root": "/opt/microduck/software/releases/2026.11.30", "voice_ready": true, "rhythm": {"bpm": null, "confidence": 0.0, "feel": "unknown", "level": 0.0, "last_beat": null, "age": null}, "error": null, "last": null, "echo": false, "denoise": "high"}}
+

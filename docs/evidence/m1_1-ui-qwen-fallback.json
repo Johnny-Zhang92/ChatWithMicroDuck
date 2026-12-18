@@ -1,0 +1,40 @@
+{
+  "started_at": "2026-12-18T11:13:10+08:00",
+  "url": "http://127.0.0.1:8010/",
+  "warning": "默认 Provider QwenRealtime 离线/不可用，已回退到 MockProvider（模拟模式，不进行真实语音识别）。",
+  "selected_provider": "mock",
+  "options": [
+    {
+      "value": "mock",
+      "label": "MockProvider（模拟模式）",
+      "disabled": false,
+      "selected": true
+    },
+    {
+      "value": "qwen",
+      "label": "QwenRealtime（离线）",
+      "disabled": true,
+      "selected": false
+    }
+  ],
+  "provider_rows": [
+    "MockProvider模拟可用",
+    "QwenRealtime默认离线 / BLOCKED\nDASHSCOPE_API_KEY is not set; QWEN_WORKSPACE_ID is not set; QWEN_MODEL is not set"
+  ],
+  "device_pills": [
+    "WebSocket：已连接",
+    "Microduck：离线",
+    "会话：未开始"
+  ],
+  "status_line": "设备离线 — 等待 Microduck Audio Bridge 连接",
+  "console_errors": [],
+  "finished_at": "2026-12-18T11:13:11+08:00",
+  "checks": {
+    "warning_mentions_fallback": true,
+    "selected_is_mock": true,
+    "qwen_option_disabled": true,
+    "mock_option_enabled": true,
+    "qwen_row_offline": true,
+    "no_console_errors": true
+  }
+}
