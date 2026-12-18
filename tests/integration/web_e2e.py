@@ -2,6 +2,11 @@
 capture through Microduck, MockProvider response, Microduck playback, plus one
 keyboard (Space) turn. Uses the locally installed Chrome via Playwright.
 
+The provider is explicitly selected (default: mock) so this deterministic
+regression is independent of the deployment's AI_PROVIDER default (which is
+QwenRealtime once credentials are configured). The selector and Mock/PTT flow
+are unchanged; only the test now makes its provider explicit.
+
 Requirements: Microduck backend on :8000, Audio Bridge connected, session stopped
 before the run (so the page starts clean).
 """
@@ -56,6 +61,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://127.0.0.1:8000/")
     ap.add_argument("--hold", type=float, default=0.8)
+    ap.add_argument("--provider", default="mock")
     ap.add_argument("--evidence-dir", default=str(Path(__file__).resolve().parents[2] / "docs" / "evidence"))
     args = ap.parse_args()
     out_dir = Path(args.evidence_dir)
@@ -79,6 +85,11 @@ def main() -> int:
         page.goto(args.url, wait_until="networkidle")
         page.locator(".ptt-button").wait_for(state="visible", timeout=10000)
         page.locator(".pill", has_text="Microduck：在线").wait_for(state="visible", timeout=15000)
+        provider_selector = page.locator('select[aria-label="选择会话 Provider"]')
+        if args.provider and provider_selector.input_value() != args.provider:
+            provider_selector.select_option(args.provider)
+            page.wait_for_timeout(200)
+        result["provider"] = provider_selector.input_value()
         page.wait_for_timeout(500)
         result["initial_pills"] = page.locator(".pills").inner_text()
         result["initial_status"] = page.locator(".status-line").inner_text()

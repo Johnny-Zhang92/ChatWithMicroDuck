@@ -1,0 +1,241 @@
+{
+  "tool": "tests/integration/web_ui_e2e.py",
+  "started_at": "2026-12-18T13:41:01",
+  "url": "http://127.0.0.1:8000/",
+  "browser": "Google Chrome (Playwright, headless)",
+  "checks": {
+    "page_loads_in_chrome": true,
+    "websocket_connected": true,
+    "microduck_online": true,
+    "welcome_text": true,
+    "nav_sections_exist": true,
+    "qwen_config_not_live": true,
+    "mock_marked_simulated": true,
+    "initial_selector_qwen": true,
+    "nav_anchor_works": true,
+    "qwen_start_connects": true,
+    "qwen_live_picker_locked": true,
+    "qwen_end_disconnects": true,
+    "select_mock_option": true,
+    "select_qwen_option": true,
+    "mouse_ptt_ready": true,
+    "recording_waveform_linked": true,
+    "playback_waveform_linked": true,
+    "mouse_turn_answer": true,
+    "mock_playback_happened": true,
+    "no_fake_user_transcript": true,
+    "analytics_populated": true,
+    "debug_details_open": true,
+    "keyboard_ptt_ready": true,
+    "keyboard_turn_answer": true,
+    "analytics_after_second_turn": true,
+    "end_session_state": true,
+    "ended_status_copy": true,
+    "offline_state_visible": true,
+    "reconnect_visible": true,
+    "mobile_no_horizontal_overflow": true,
+    "no_page_errors": true,
+    "no_console_errors_before_offline": true
+  },
+  "notes": [
+    "intentional offline produced 0 browser console network message(s); expected for offline emulation"
+  ],
+  "screenshots": [
+    "ui-01-overview.png",
+    "ui-02-qwen-connected.png",
+    "ui-03-conversation-full.png",
+    "ui-03-conversation-view.png",
+    "ui-04-debug-open.png",
+    "ui-05-conversation-two-turns.png",
+    "ui-06-session-ended.png",
+    "ui-07-disconnected.png",
+    "ui-08-reconnected.png",
+    "ui-09-mobile.png"
+  ],
+  "initial": {
+    "title": "Microduck AI Companion · CES Voice Console",
+    "pills": "WebSocket：已连接\nMicroduck：在线\n会话：未开始",
+    "status": "设备在线 — 按住按钮（或空格键）开始说话",
+    "welcome": "你好，欢迎使用\nMicroduck AI Companion",
+    "provider_rows": [
+      "MockProvider\n模拟\n可用\n本地模拟音频 · 不进行语音识别\n模拟模式",
+      "QwenRealtime\n默认\n配置完整\nqwen-audio-3.1-realtime-flash · cn-beijing\n未连接"
+    ],
+    "provider_picker": "qwen",
+    "provider_picker_disabled": false,
+    "nav_links": 6,
+    "nav_hrefs": [
+      "#overview",
+      "#conversations",
+      "#device",
+      "#provider",
+      "#analytics",
+      "#settings"
+    ],
+    "analytics": [
+      "—",
+      "—",
+      "—",
+      "—",
+      "—"
+    ],
+    "device_card": "HARDWARE\n设备状态\n在线\nMicroduck\nmicroduck-0fb4\n当前音频状态\n空闲\n当前会话状态\n无活动会话\n最近心跳\n0 ms 前",
+    "session_card": "LIVE SESSION\n会话状态\n未开始\n当前 Provider\n—\n已完成轮次\n0\n当前交互状态\n待命\n设备心跳\n0 ms 前"
+  },
+  "qwen_active": {
+    "pills": "WebSocket：已连接\nMicroduck：在线\n会话：空闲",
+    "provider_row": "QwenRealtime\n默认\n配置完整\nqwen-audio-3.1-realtime-flash · cn-beijing\n会话已连接",
+    "session_card": "LIVE SESSION\n会话状态\n进行中\n当前 Provider\nQwenRealtime\n已完成轮次\n0\n当前交互状态\n会话待命\n设备心跳\n0 ms 前",
+    "provider_selector_disabled": true,
+    "api_session": {
+      "active": true,
+      "session_id": "7a452bf96a1741ce8630ac5b85642823",
+      "state": "IDLE",
+      "provider": "qwen",
+      "simulated": false,
+      "stream_id": null,
+      "error": null,
+      "created_at": "2026-12-18T05:41:05.325990+00:00",
+      "conversation": [],
+      "last_turn": null,
+      "turns_completed": 0
+    }
+  },
+  "mouse_turn": {
+    "ready_ms": 842.4,
+    "hold_ms": 1650.6,
+    "recording_waveforms": 2,
+    "playback_waveforms": 2,
+    "assistant_entries_after": 1,
+    "status_after": "设备在线 — 按住按钮（或空格键）开始说话",
+    "last_assistant_text": "Microduck AI\n第 1 轮\n模拟\nMockProvider\n13:41:14\n【模拟回答】已收到 1.14 秒音频（54720 字节，57 帧）。这是 MockProvider 的固定链路测试回答，未进行真实语音识别。",
+    "analytics": [
+      "1\n轮",
+      "4.14 s",
+      "153 ms",
+      "251 ms",
+      "—"
+    ],
+    "voice_input_notes": 1,
+    "api_session": {
+      "active": true,
+      "turns_completed": 1,
+      "last_turn": {
+        "stream_id": "cap-dd81b903ad764385",
+        "provider": "mock",
+        "simulated": true,
+        "capture_frames": 57,
+        "capture_bytes": 54720,
+        "capture_seconds": 1.14,
+        "capture_quality": {
+          "rms_dbfs": -34.88,
+          "peak_dbfs": -23.2,
+          "clipped_samples": 0,
+          "first_100ms_rms_dbfs": -35.06,
+          "first_100ms_peak_dbfs": -25.08,
+          "samples": 27360
+        },
+        "playback_frames": 181,
+        "playback_bytes": 172958,
+        "playback_seconds": 3.603,
+        "timing": {
+          "capture_ready_ms": 489,
+          "capture_stopped_ms": 1695,
+          "first_text_ms": 153,
+          "first_audio_ms": 251,
+          "total_ms": 4140
+        },
+        "provider_metadata": {
+          "provider": "mock",
+          "simulated": true,
+          "speech_recognition": false,
+          "input_bytes": 54720,
+          "input_frames": 57,
+          "input_seconds": 1.14,
+          "mock_audio_source": "E:\\OneDrive\\欣旺达\\11.MICRODUCK\\microduck-ai-companion\\backend\\assets\\mock_response.wav",
+          "audio_seconds": 3.603,
+          "audio_chunks": 181
+        }
+      }
+    }
+  },
+  "debug_text": "ENGINEERING\n调试信息\nSession telemetry\nSession ID\ncf63529271584ab69c3c0926426237b7\n最近一轮采集\n1.14 s / 57 帧 / 54720 字节\n最近一轮播放\n3.603 s / 181 帧 / 172958 字节\n首文本 / 首音频\n153 ms / 251 ms\n已完成轮次\n1\n设备心跳\n0 ms 前\n最近错误\n无\n\n调试数据直接来自现有会话快照与轮次遥测。MockProvider 的文本与音频始终标记为模拟；QwenRealtime 的配置完整度与当前会话连接状态在 Provider 卡片中分别显示。",
+  "keyboard_turn": {
+    "ready_ms": 827.0,
+    "hold_ms": 1634.0,
+    "recording_waveforms": 2,
+    "assistant_entries_before": 1,
+    "assistant_entries_after": 2,
+    "status_after": "设备在线 — 按住按钮（或空格键）开始说话",
+    "last_assistant_text": "Microduck AI\n第 2 轮\n模拟\nMockProvider\n13:41:24\n【模拟回答】已收到 1.18 秒音频（56640 字节，59 帧）。这是 MockProvider 的固定链路测试回答，未进行真实语音识别。",
+    "analytics": [
+      "2\n轮",
+      "4.15 s",
+      "153 ms",
+      "250 ms",
+      "—"
+    ],
+    "api_session": {
+      "active": true,
+      "turns_completed": 2,
+      "last_turn": {
+        "stream_id": "cap-e75c4c8e91f743cc",
+        "provider": "mock",
+        "simulated": true,
+        "capture_frames": 59,
+        "capture_bytes": 56640,
+        "capture_seconds": 1.18,
+        "capture_quality": {
+          "rms_dbfs": -34.58,
+          "peak_dbfs": -21.37,
+          "clipped_samples": 0,
+          "first_100ms_rms_dbfs": -34.75,
+          "first_100ms_peak_dbfs": -25.51,
+          "samples": 28320
+        },
+        "playback_frames": 181,
+        "playback_bytes": 172958,
+        "playback_seconds": 3.603,
+        "timing": {
+          "capture_ready_ms": 418,
+          "capture_stopped_ms": 1698,
+          "first_text_ms": 152,
+          "first_audio_ms": 248,
+          "total_ms": 4162
+        },
+        "provider_metadata": {
+          "provider": "mock",
+          "simulated": true,
+          "speech_recognition": false,
+          "input_bytes": 56640,
+          "input_frames": 59,
+          "input_seconds": 1.18,
+          "mock_audio_source": "E:\\OneDrive\\欣旺达\\11.MICRODUCK\\microduck-ai-companion\\backend\\assets\\mock_response.wav",
+          "audio_seconds": 3.603,
+          "audio_chunks": 181
+        }
+      }
+    }
+  },
+  "offline": {
+    "pills": "WebSocket：已断开\nMicroduck：在线\n会话：已结束",
+    "status": "控制台连接已断开，正在重连…"
+  },
+  "reconnected": {
+    "pills": "WebSocket：已连接\nMicroduck：在线\n会话：未开始",
+    "status": "设备在线 — 按住按钮（或空格键）开始说话"
+  },
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "scroll_width": 390,
+    "inner_width": 390,
+    "page_height": 3059
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "failed": false,
+  "finished_at": "2026-12-18T13:41:32"
+}

@@ -14,6 +14,26 @@ export interface ProviderStatus {
   details?: Record<string, unknown>
 }
 
+/** Real turn metrics carried in assistant conversation entry metadata. */
+export interface TurnTiming {
+  capture_ready_ms?: number | null
+  capture_stopped_ms?: number | null
+  first_text_ms?: number | null
+  first_audio_ms?: number | null
+  total_ms?: number | null
+}
+
+export interface TurnMetrics {
+  stream_id?: string
+  capture_seconds?: number
+  capture_frames?: number
+  capture_bytes?: number
+  playback_seconds?: number
+  playback_frames?: number
+  playback_bytes?: number
+  timing?: TurnTiming
+}
+
 export interface DeviceSnapshot {
   online: boolean
   device_id?: string | null

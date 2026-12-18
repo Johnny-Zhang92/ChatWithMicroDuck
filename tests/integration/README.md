@@ -7,7 +7,8 @@ Bridge first (see `docs/deployment.md`).
 | Script | What it does |
 |---|---|
 | `m1_ui_client_test.py` | Connects to `/ws/ui` like the Web Console, sends `ptt.start`, waits for `audio.capture.ready`, holds, sends `ptt.stop`, then waits for the Mock/Qwen response and playback completion. `--turns 20 --hold 0.8` is the acceptance loop used for the 20-record/20-playback evidence. |
-| `web_e2e.py` | Real headless Chrome (Playwright + installed Chrome) opens the Web Console, holds the PTT button with the mouse, then does a second turn with the Space key, checks the conversation entries, writes screenshots + `docs/evidence/m1-web-e2e.json`. |
+| `web_e2e.py` | Real headless Chrome (Playwright + installed Chrome) opens the Web Console, selects the requested provider explicitly (default `mock`), holds the PTT button with the mouse, then does a second turn with the Space key, checks the conversation entries, writes screenshots + `docs/evidence/m1-web-e2e.json`. |
+| `web_ui_e2e.py` | Revised-console acceptance: checks page/WebSocket/device state, Qwen configuration vs live-session state (start/stop via the UI), provider option switching, mouse + Space PTT with Mock playback, stable conversation entries, real analytics, end-session states, intentional offline/reconnect and mobile overflow. Writes `docs/evidence/ui-upgrade-e2e.json` and `ui-*.png`. |
 | `hold_ptt.py` | Presses and holds PTT for N seconds; used with a backend restart to prove the device releases ALSA and stops `arecord`/`aplay` when the WebSocket drops. |
 | `web_provider_fallback.py` | Browser check for a backend whose default provider is unavailable Qwen: the UI must show Qwen offline/BLOCKED, auto-select MockProvider (simulated), show the fallback warning and disable the Qwen option. Evidence: `docs/evidence/m1_1-ui-qwen-fallback.json` / `.png`. |
 | `qwen_smoke_test.py` | Stage-1 Qwen-Audio-Realtime smoke test without Microduck (backend venv): checks config first; prints `BLOCKED` + exits 2 and opens no network if credentials/model are missing. With config, runs connect → `session.created` → `session.updated` → audio upload (24k→16k inside provider) → commit/response.create → text/audio/done, saving timings, bytes, events and errors. |
@@ -56,7 +57,8 @@ python3 -m audio_bridge.main --config /home/radxa/microduck-ai-companion/device/
 
 # laptop
 python tests\integration\m1_ui_client_test.py --turns 20 --hold 0.8
-python tests\integration\web_e2e.py --hold 0.8
+python tests\integration\web_e2e.py --provider mock --hold 0.8
+python tests\integration\web_ui_e2e.py
 
 # Qwen stage-1 smoke (backend venv; no Microduck; prints BLOCKED if not configured)
 backend\.venv\Scripts\python.exe tests\integration\qwen_smoke_test.py `
