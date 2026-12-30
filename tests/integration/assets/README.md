@@ -9,6 +9,12 @@ and are not previous user captures.
 |---|---|---|---|
 | `qwen_smoke_zh.wav` | 你好，请用一句话介绍你自己。 | Microsoft Huihui Desktop | 24 kHz, mono, 16-bit PCM |
 | `qwen_smoke_en.wav` | Hello, please introduce yourself in one short sentence. | Microsoft Zira Desktop | 24 kHz, mono, 16-bit PCM |
+| `qwen_skill_nod_zh.wav` | 请点点头。 | Microsoft Huihui Desktop | 24 kHz, mono, 16-bit PCM |
+| `qwen_skill_quack_zh.wav` | 请嘎一声。 | Microsoft Huihui Desktop | 24 kHz, mono, 16-bit PCM |
+
+The two `qwen_skill_*` files were generated on 2026-12-25 with the same local
+Windows SAPI Huihui voice for the Function Calling smoke test. They are
+synthetic and contain no user recordings.
 
 The smoke test expects 24 kHz mono 16-bit WAV input and uploads the provider's
 16 kHz resampled PCM to Qwen. Re-generate with Windows SAPI if needed; do not

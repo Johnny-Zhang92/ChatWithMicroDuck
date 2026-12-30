@@ -1,0 +1,70 @@
+{
+  "started_at": "2026-12-25T12:24:23+08:00",
+  "finished_at": "2026-12-25T12:24:36+08:00",
+  "url": "ws://127.0.0.1:8000/ws/ui",
+  "provider": "qwen",
+  "session_id": "05c0c7d08ddc4e379d7b85397c5672cf",
+  "mode": "tts_playback",
+  "turns_requested": 1,
+  "turns_completed": 1,
+  "turns": [
+    {
+      "turn": 1,
+      "id": "qwen_skill_quack_zh",
+      "lang": "custom",
+      "prompt_text": "",
+      "prompt_wav": "tests\\integration\\assets\\qwen_skill_quack_zh.wav",
+      "user_transcript": null,
+      "assistant_text": "嘎？",
+      "events": [
+        "device.status",
+        "device.status",
+        "device.status",
+        "device.status",
+        "response.text.delta",
+        "response.text.delta",
+        "device.status",
+        "device.status",
+        "response.completed",
+        "conversation.entry"
+      ],
+      "ready_ms": 453.8,
+      "prompt_seconds": 1.8,
+      "turn_ms_after_stop": 2444.8,
+      "capture_seconds": 2.56,
+      "playback_seconds": 0.64,
+      "timing": {
+        "capture_ready_ms": 453,
+        "capture_stopped_ms": 3123,
+        "first_text_ms": 721,
+        "first_audio_ms": 1383,
+        "total_ms": 2386
+      },
+      "simulated": false,
+      "provider_metadata": {
+        "provider": "qwen",
+        "model": "qwen-audio-3.1-realtime-flash",
+        "simulated": false,
+        "response_id": "resp_MWIIArw9LRnEbjulxClRM",
+        "status": "completed",
+        "input_audio_format": "pcm",
+        "input_sample_rate": 16000,
+        "input_channels": 1,
+        "input_bit_depth": 16,
+        "output_audio_format": "pcm",
+        "output_sample_rate": 24000,
+        "output_channels": 1,
+        "output_bit_depth": 16
+      },
+      "event_types": [
+        "conversation.entry",
+        "device.status",
+        "response.completed",
+        "response.text.delta"
+      ]
+    }
+  ],
+  "errors": [],
+  "note": "Prompt text is the known synthetic/manual test phrase; user_transcript is filled only if the real provider emitted transcript.final.",
+  "manual_quality_review_required": true
+}

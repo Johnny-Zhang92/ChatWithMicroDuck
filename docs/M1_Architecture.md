@@ -1,5 +1,12 @@
 # M1 工程架构
 
+> **安全技能扩展（2026-12-25，用户批准）**：在保持“笔记本后端 + 设备 Audio Bridge”
+> 模式下加入不产生位移的 `quack`、`nod`、`shake_head`、`look_forward`、
+> `look_at_person` Function Calling 技能。它们经受限的白名单 `robot.head`/`robot.sound`
+> 调 robotd，不改变 M1 音频/PTT 主链路，也不开放行走/站立等运动；`look_at_person`
+> 只用既有 mediad `/frame` 在内存中检测人脸。详见 [Safe_Skills.md](Safe_Skills.md)；
+> 下文“范围外”的视觉/机器人控制条目仍表示不新增自主运动或修改既有服务。
+
 > **M1.1 更新（2026-12-18）**：Qwen Provider 已改为官方 Qwen-Audio-Realtime 路径——`qwen-audio-3.1-realtime-flash/plus`、北京/新加坡 workspace Endpoint、PTT `turn_detection=null`、输入 16 kHz PCM16（笔记本内 24k→16k 抗混叠重采样）、输出 24 kHz PCM16。真实云端会话因缺少 API Key/Workspace/模型仍为 **BLOCKED**；详见 [M1.1 验证报告](M1_1_Qwen_Realtime_Validation_Report.md)。M1-Core 架构与设备侧 24 kHz 协议未变。
 
 ## 1. 目标与范围

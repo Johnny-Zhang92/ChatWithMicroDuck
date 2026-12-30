@@ -37,6 +37,7 @@ import threading
 from typing import Any
 
 from app.config import Settings
+from app.core.robot_skills import SAFE_ROBOT_TOOL_SCHEMAS
 from app.models.events import ProviderEvent, ProviderEventType
 from app.providers.audio_resampler import (
     DEFAULT_CUTOFF_HZ,
@@ -122,6 +123,11 @@ class QwenRealtimeProvider(BaseProvider):
         self._handshake_failed = threading.Event()
         self._handshake_done = False
         self._handshake_error = ""
+        # Function Calling state for the response currently being received.
+        # Keyed by the output item id so argument deltas can be merged even
+        # when the first event only carries call_id or name.
+        self._response_tool_calls: dict[str, dict[str, Any]] = {}
+        self._response_tool_order: list[str] = []
 
     # ---------- status ----------
     def blockers(self) -> list[str]:
@@ -164,6 +170,27 @@ class QwenRealtimeProvider(BaseProvider):
         if s.qwen_model:
             return f"{base}?model={s.qwen_model}"
         return base
+
+    def _describe_error(self, exc: BaseException) -> str:
+        """Return safe error details for logs/UI without API key or workspace."""
+        parts = [type(exc).__name__]
+        code = getattr(exc, "code", None)
+        status = getattr(exc, "status_code", None)
+        if code:
+            parts.append(f"code={code}")
+        if status:
+            parts.append(f"status={status}")
+        message = getattr(exc, "message", None)
+        if not isinstance(message, str) or not message:
+            message = str(exc) or ""
+        if message:
+            parts.append(" ".join(message.split()))
+        detail = " | ".join(parts)
+        s = self._settings
+        for secret in (s.qwen_api_key, s.qwen_workspace_id):
+            if secret:
+                detail = detail.replace(secret, "<redacted>")
+        return detail[:600]
 
     def status(self) -> dict:
         reasons = self.blockers()
@@ -235,6 +262,7 @@ class QwenRealtimeProvider(BaseProvider):
             "enable_input_audio_transcription": True,
             "input_audio_format": INPUT_AUDIO_FORMAT,
             "output_audio_format": OUTPUT_AUDIO_FORMAT,
+            "tools": SAFE_ROBOT_TOOL_SCHEMAS,
         }
         if s.qwen_voice:
             options["voice"] = s.qwen_voice
@@ -267,6 +295,7 @@ class QwenRealtimeProvider(BaseProvider):
         self._handshake_failed.clear()
         self._handshake_done = False
         self._handshake_error = ""
+        self._reset_tool_calls()
 
         kwargs: dict[str, Any] = {
             "model": s.qwen_model,
@@ -331,12 +360,43 @@ class QwenRealtimeProvider(BaseProvider):
         self._resampler.reset()
         self._input_dirty = False
 
+    async def send_tool_results(self, outputs: list[dict[str, str]]) -> None:
+        """Write function-call results back and start the follow-up response."""
+        if self._session is None:
+            raise ProviderError("Qwen Realtime session is not open")
+        if not outputs:
+            raise ProviderError("no function-call outputs to send")
+        clean: list[tuple[str, str]] = []
+        for output in outputs:
+            call_id = output.get("call_id") if isinstance(output, dict) else None
+            if not isinstance(call_id, str) or not call_id:
+                raise ProviderError("function-call output is missing call_id")
+            clean.append((call_id, str(output.get("output") or "")))
+
+        def send() -> None:
+            for call_id, text in clean:
+                # Qwen-Audio-Realtime client event reference: the second round
+                # of inference requires a function_call_output conversation
+                # item followed by response.create.
+                self._session.create_item(
+                    {"type": "function_call_output", "call_id": call_id, "output": text}
+                )
+            self._session.create_response()
+
+        try:
+            await asyncio.to_thread(send)
+        except Exception as exc:
+            raise ProviderError(
+                f"Qwen tool-result callback failed: {type(exc).__name__}"
+            ) from exc
+
     async def close(self) -> None:
         session, client = self._session, self._client
         self._session = None
         self._connected = False
         self._input_dirty = False
         self._output_pending.clear()
+        self._reset_tool_calls()
         self._resampler.reset()
         try:
             if session is not None:
@@ -379,8 +439,9 @@ class QwenRealtimeProvider(BaseProvider):
                     break
         except Exception as exc:
             if not self._closed:
-                log.warning("Qwen receiver ended: %s", type(exc).__name__)
-                message = f"Qwen Realtime connection error: {type(exc).__name__}"
+                detail = self._describe_error(exc)
+                log.warning("Qwen receiver ended: %s", detail)
+                message = f"Qwen Realtime connection error: {detail}"
                 if not self._handshake_done:
                     self._handshake_error = message
                     self._handshake_failed.set()
@@ -410,6 +471,109 @@ class QwenRealtimeProvider(BaseProvider):
         loop = self._loop
         if loop is not None and not loop.is_closed():
             loop.call_soon_threadsafe(self._events.put_nowait, None)
+
+    # ---------- Function Calling assembly ----------
+    def _reset_tool_calls(self) -> None:
+        self._response_tool_calls = {}
+        self._response_tool_order = []
+
+    def _tool_entry(self, item_id: str | None, call_id: str | None) -> dict[str, Any] | None:
+        """Find the entry for an event that may carry only one of the ids."""
+        if item_id and item_id in self._response_tool_calls:
+            return self._response_tool_calls[item_id]
+        if call_id:
+            for entry in self._response_tool_calls.values():
+                if entry.get("call_id") == call_id:
+                    return entry
+        return None
+
+    def _remember_tool_item(self, item: Any) -> None:
+        if not isinstance(item, dict) or item.get("type") != "function_call":
+            return
+        call_id = item.get("call_id") if isinstance(item.get("call_id"), str) else None
+        item_id = item.get("id") if isinstance(item.get("id"), str) else None
+        key = item_id or call_id
+        if not key:
+            return
+        entry = self._response_tool_calls.get(key)
+        if entry is None:
+            entry = {"call_id": call_id, "name": None, "arguments": "", "complete": False}
+            self._response_tool_calls[key] = entry
+            self._response_tool_order.append(key)
+        if call_id:
+            entry["call_id"] = call_id
+        name = item.get("name")
+        if isinstance(name, str) and name:
+            entry["name"] = name
+        arguments = item.get("arguments")
+        if isinstance(arguments, str) and arguments:
+            entry["arguments"] = arguments
+            entry["complete"] = True
+
+    def _record_tool_argument_delta(self, event: dict) -> None:
+        item_id = event.get("item_id") if isinstance(event.get("item_id"), str) else None
+        call_id = event.get("call_id") if isinstance(event.get("call_id"), str) else None
+        entry = self._tool_entry(item_id, call_id)
+        if entry is None:
+            key = item_id or call_id
+            if not key:
+                return
+            entry = {"call_id": call_id, "name": None, "arguments": "", "complete": False}
+            self._response_tool_calls[key] = entry
+            self._response_tool_order.append(key)
+        if call_id and not entry.get("call_id"):
+            entry["call_id"] = call_id
+        delta = event.get("delta")
+        if isinstance(delta, str) and delta:
+            entry["arguments"] = str(entry.get("arguments") or "") + delta
+
+    def _record_tool_arguments_done(self, event: dict) -> None:
+        item_id = event.get("item_id") if isinstance(event.get("item_id"), str) else None
+        call_id = event.get("call_id") if isinstance(event.get("call_id"), str) else None
+        entry = self._tool_entry(item_id, call_id)
+        if entry is None:
+            key = item_id or call_id
+            if not key:
+                return
+            entry = {"call_id": call_id, "name": None, "arguments": "", "complete": False}
+            self._response_tool_calls[key] = entry
+            self._response_tool_order.append(key)
+        if call_id:
+            entry["call_id"] = call_id
+        name = event.get("name")
+        if isinstance(name, str) and name:
+            entry["name"] = name
+        arguments = event.get("arguments")
+        if isinstance(arguments, str):
+            entry["arguments"] = arguments
+        entry["complete"] = True
+
+    def _merge_tool_calls_from_response(self, response: dict) -> None:
+        output = response.get("output")
+        if not isinstance(output, list):
+            return
+        for item in output:
+            self._remember_tool_item(item)
+
+    def _collected_tool_calls(self) -> list[dict[str, Any]]:
+        calls: list[dict[str, Any]] = []
+        for key in self._response_tool_order:
+            entry = self._response_tool_calls.get(key)
+            if not isinstance(entry, dict):
+                continue
+            call_id = entry.get("call_id")
+            if not isinstance(call_id, str) or not call_id:
+                continue
+            name = entry.get("name")
+            arguments = entry.get("arguments")
+            calls.append(
+                {
+                    "call_id": call_id,
+                    "name": name if isinstance(name, str) else "",
+                    "arguments": arguments if isinstance(arguments, str) else "",
+                }
+            )
+        return calls
 
     def _text_delta(self, source: str, text: str, event: dict) -> ProviderEvent | None:
         if not text:
@@ -456,6 +620,13 @@ class QwenRealtimeProvider(BaseProvider):
             self._text_source = None
             self._text_seen = False
             self._output_pending.clear()
+            self._reset_tool_calls()
+        elif kind in ("response.output_item.added", "response.output_item.done"):
+            self._remember_tool_item(event.get("item"))
+        elif kind == "response.function_call_arguments.delta":
+            self._record_tool_argument_delta(event)
+        elif kind == "response.function_call_arguments.done":
+            self._record_tool_arguments_done(event)
         elif kind == "response.audio_transcript.delta":
             ev = self._text_delta("audio_transcript", event.get("delta") or "", event)
             if ev:
@@ -500,6 +671,7 @@ class QwenRealtimeProvider(BaseProvider):
             self._text_source = None
             self._text_seen = False
             response = event.get("response") if isinstance(event.get("response"), dict) else {}
+            self._merge_tool_calls_from_response(response)
             status = response.get("status") or "completed"
             if status != "completed":
                 self._output_pending.clear()
@@ -512,6 +684,18 @@ class QwenRealtimeProvider(BaseProvider):
                                          metadata={**meta, "response_id": response.get("id") or event.get("response_id"),
                                                    "status": status, "code": err.get("code")}))
             else:
+                tool_calls = self._collected_tool_calls()
+                expected_calls = len(self._response_tool_order)
+                if expected_calls and len(tool_calls) != expected_calls:
+                    self._output_pending.clear()
+                    out.append(ProviderEvent(
+                        type=ProviderEventType.PROVIDER_ERROR,
+                        session_id=self._session_id,
+                        text="Qwen Realtime function call was missing a call_id",
+                        simulated=False,
+                        metadata={**meta, "response_id": response.get("id") or event.get("response_id")},
+                    ))
+                    return out
                 if self._output_pending:
                     tail = bytes(self._output_pending)
                     self._output_pending.clear()
@@ -522,19 +706,29 @@ class QwenRealtimeProvider(BaseProvider):
                                                        "format": "pcm16",
                                                        "channels": OUTPUT_CHANNELS,
                                                        "response_id": response.get("id") or event.get("response_id")}))
-                out.append(ProviderEvent(type=ProviderEventType.RESPONSE_COMPLETED, session_id=self._session_id,
-                                         simulated=False,
-                                         metadata={**meta,
-                                                   "response_id": response.get("id") or event.get("response_id"),
-                                                   "status": status, "usage": response.get("usage"),
-                                                   "input_audio_format": INPUT_AUDIO_FORMAT,
-                                                   "input_sample_rate": INPUT_RATE,
-                                                   "input_channels": INPUT_CHANNELS,
-                                                   "input_bit_depth": SAMPLE_WIDTH_BITS,
-                                                   "output_audio_format": OUTPUT_AUDIO_FORMAT,
-                                                   "output_sample_rate": OUTPUT_RATE,
-                                                   "output_channels": OUTPUT_CHANNELS,
-                                                   "output_bit_depth": SAMPLE_WIDTH_BITS}))
+                if tool_calls:
+                    out.append(ProviderEvent(
+                        type=ProviderEventType.TOOL_CALLS,
+                        session_id=self._session_id,
+                        simulated=False,
+                        metadata={**meta,
+                                  "response_id": response.get("id") or event.get("response_id"),
+                                  "tool_calls": tool_calls},
+                    ))
+                else:
+                    out.append(ProviderEvent(type=ProviderEventType.RESPONSE_COMPLETED, session_id=self._session_id,
+                                             simulated=False,
+                                             metadata={**meta,
+                                                       "response_id": response.get("id") or event.get("response_id"),
+                                                       "status": status, "usage": response.get("usage"),
+                                                       "input_audio_format": INPUT_AUDIO_FORMAT,
+                                                       "input_sample_rate": INPUT_RATE,
+                                                       "input_channels": INPUT_CHANNELS,
+                                                       "input_bit_depth": SAMPLE_WIDTH_BITS,
+                                                       "output_audio_format": OUTPUT_AUDIO_FORMAT,
+                                                       "output_sample_rate": OUTPUT_RATE,
+                                                       "output_channels": OUTPUT_CHANNELS,
+                                                       "output_bit_depth": SAMPLE_WIDTH_BITS}))
         elif kind == "error":
             err = event.get("error") if isinstance(event.get("error"), dict) else {}
             message = err.get("message") or event.get("message") or "Qwen Realtime error"

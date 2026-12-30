@@ -5,7 +5,9 @@ startup transient, right-channel extraction, 48k -> 24k anti-aliased resample,
 24 kHz mono S16_LE WebSocket transport, read-only duck-echo status gating,
 state/heartbeat reporting and automatic reconnect.
 
-It never touches robotd/padd/mediad/duck-echo configuration and never calls any
+It also executes a small allow-listed set of non-locomotion robotd skills
+(quack, nod, shake head, look forward, clamped head target); see robot_skills.py.
+It never starts a walking policy or asks for a gait, and it never calls any
 duck-echo `set` method. Run as the `radxa` user in the foreground:
     python3 -m audio_bridge.main --config /home/radxa/microduck-ai-companion/device/config/config.yaml
 """
@@ -28,6 +30,7 @@ from .audio_capture import CaptureResult, CaptureSession
 from .audio_playback import PlaybackFrameError, PlaybackResult, PlaybackSession, PlaybackStartError
 from .config import DeviceConfig, load_config
 from .device_state import DeviceState, DeviceStateStore
+from .robot_skills import SafeRobotSkillService
 from .ws_client import WebSocketClient, WebSocketClosed, WebSocketError
 
 PROTOCOL_VERSION = 1
@@ -101,6 +104,7 @@ class DeviceBridge:
         self._capture_discard_ms = cfg.audio.discard_ms
         self._last_duck_echo: dict[str, Any] | None = None
         self._started_at = time.time()
+        self._skills: SafeRobotSkillService | None = None
 
     # ---------------- lifecycle ----------------
     def request_shutdown(self) -> None:
@@ -127,6 +131,12 @@ class DeviceBridge:
                 log.info("connected to %s", self.cfg.server_url)
                 self._send_hello()
                 self._start_heartbeat()
+                self._skills = SafeRobotSkillService(
+                    send_result=self._send_skill_result,
+                    duck_echo_guard=self._skill_duck_echo_guard,
+                    audio_idle=self._skill_audio_idle,
+                )
+                self._skills.start()
                 while not self._shutdown_event.is_set():
                     msg = ws.recv(timeout=1.0)
                     if msg is None:
@@ -158,6 +168,12 @@ class DeviceBridge:
 
     def _cleanup_connection(self) -> None:
         self._conn_stop.set()
+        skills, self._skills = self._skills, None
+        if skills is not None:
+            try:
+                skills.close()
+            except Exception:
+                log.exception("error closing safe robot skills during cleanup")
         ws, self._ws = self._ws, None
         with self._resource_lock:
             cap, self._capture = self._capture, None
@@ -219,6 +235,29 @@ class DeviceBridge:
     def _send_status(self) -> None:
         self._try_send_json("device.status", self._status_payload())
 
+    def _send_skill_result(self, payload: dict[str, Any]) -> None:
+        self._try_send_json("skill.result", payload)
+
+    def _skill_duck_echo_guard(self) -> tuple[bool, str]:
+        """Read-only duck-echo check used before a safe skill touches audio/head."""
+        info = query_duck_echo(self.cfg.control_socket, self.cfg.control_timeout_s)
+        self._last_duck_echo = info
+        if not info.get("ok"):
+            return False, f"duck-echo status unreadable ({info.get('error')})"
+        if info.get("listening") or info.get("music"):
+            return False, (
+                f"duck-echo listening={info.get('listening')} music={info.get('music')}"
+            )
+        return True, ""
+
+    def _skill_audio_idle(self) -> bool:
+        with self._resource_lock:
+            return (
+                self._capture is None
+                and self._playback is None
+                and self.state.state is DeviceState.IDLE
+            )
+
     def _send_hello(self) -> None:
         payload = {
             "device_id": self.cfg.device_id,
@@ -247,6 +286,11 @@ class DeviceBridge:
                     "binary_header": "big-endian uint32 sequence_number",
                 },
                 "duck_echo_control": "read_only_status",
+                "safe_skills": {
+                    "skills": ["quack", "nod", "shake_head", "look_forward", "move_head"],
+                    "locomotion": False,
+                    "robotd_socket": "/run/robotd.sock",
+                },
             },
         }
         self._send_json("device.hello", payload)
@@ -306,6 +350,8 @@ class DeviceBridge:
                 self._handle_playback_start(payload)
             elif mtype == "playback.stop":
                 self._handle_playback_stop(payload)
+            elif mtype == "skill.execute":
+                self._handle_skill_execute(payload)
             elif mtype == "server.error":
                 log.warning("server error: %s %s", payload.get("code"), str(payload.get("message"))[:200])
             else:
@@ -315,6 +361,41 @@ class DeviceBridge:
         except Exception:
             log.exception("error handling server message %s", mtype)
             self._try_send_json("device.error", {"code": "COMMAND_FAILED", "message": "internal error"})
+
+    def _handle_skill_execute(self, payload: dict[str, Any]) -> None:
+        request_id = payload.get("request_id")
+        skill = payload.get("skill")
+        arguments = payload.get("arguments", {})
+        if not isinstance(request_id, str) or not request_id or len(request_id) > 128:
+            log.warning("skill.execute missing/invalid request_id")
+            self._try_send_json("device.error", {
+                "code": "BAD_REQUEST", "message": "skill.execute requires request_id",
+            })
+            return
+
+        def reject(code: str, message: str) -> None:
+            self._send_skill_result({
+                "request_id": request_id,
+                "skill": skill if isinstance(skill, str) else "",
+                "ok": False,
+                "code": code,
+                "message": message,
+            })
+
+        if not isinstance(skill, str) or not skill or len(skill) > 64:
+            reject("BAD_REQUEST", "skill.execute requires a skill name")
+            return
+        if arguments is None:
+            arguments = {}
+        if not isinstance(arguments, dict):
+            reject("invalid_arguments", "arguments must be an object")
+            return
+        if len(json.dumps(arguments, ensure_ascii=False)) > 4096:
+            reject("invalid_arguments", "arguments are too large")
+            return
+        skills = self._skills
+        if skills is None or not skills.submit(request_id, skill, arguments):
+            reject("busy", "safe skill worker is unavailable or busy")
 
     @staticmethod
     def _valid_format(payload: dict[str, Any]) -> bool:

@@ -194,7 +194,9 @@ python tests\integration\web_e2e.py --hold 0.8
    # QWEN_INSTRUCTIONS=你是一只友好的机器鸭，回答保持简短...
    # QWEN_WS_URL=              # 正常留空，使用 region + workspace 官方 Endpoint
    ```
-4. 依赖：`dashscope >= 2.1.6`（当前 `backend/.venv` 为 2.1.6）。不要全局安装。
+4. 依赖：`dashscope >= 2.1.6`（当前 `backend/.venv` 为 2.1.6），以及安全技能
+   `look_at_person` 使用的 `numpy`、`opencv-python-headless`（均见
+   `backend/requirements.txt`，只装进 `backend/.venv`）。设备端仍只使用标准库。
 5. 重启后端；`GET /api/providers` 的 `qwen.available` 应为 `true`，`details.real_session_tested` 仍为 `false`（真实测试后由测试记录/报告体现，而不是自动置真）。
 6. 先执行第一阶段 smoke（**不连接 Microduck**；测试语音必须用新生成/新录制的无敏感内容短句，不要使用 M0 原始录音）。仓库提供刚生成的 24 kHz 合成短句：
    ```powershell
@@ -237,3 +239,29 @@ python tests\integration\web_e2e.py --hold 0.8
 - 只有显式设置 `DEBUG_RECORD_AUDIO=true` 才会把设备上传的 24 kHz PCM 写至 `data/debug_audio/capture_*.pcm`，启动时按 `DEBUG_AUDIO_RETENTION_HOURS` 自动清理旧文件；调试后请手动删除。
 - Token、API Key 仅存在本地忽略文件/环境变量；不要在聊天、日志、工单或截图中粘贴。
 - 设备日志只记录状态、字节数、序号和音频质量指针（RMS/峰值），不记录音频内容。
+
+## 10. 安全机器人技能（2026-12-25 用户批准范围）
+
+设计与安全边界见 [Safe_Skills.md](Safe_Skills.md)。部署/排错要点：
+
+- 设备端新增和修改的文件只有
+  `device/audio_bridge/main.py`、`device/audio_bridge/robot_skills.py`（标准库）；
+  更新并将 Audio Bridge 重启后，hello 中会声明 `safe_skills` 能力。不要修改
+  robotd/padd/mediad/duck-echo 的服务配置或单元。
+- 模型可调用的工具只有 `quack`、`nod`、`shake_head`、`look_forward`、
+  `look_at_person`；`walk`/`stand`/`sit` 等不在工具列表中，后端和设备端各有白名单。
+- 头部技能只有在机器人已由现有手柄/Studio 站稳、回中、扭矩确认且行走策略**已经**
+  运行时才执行；`robot_not_ready` 是设计内的安全拒绝，不是故障。音频占用或
+  duck-echo 忙时，`quack` 会返回 `duck_echo_busy` / `audio_busy`。
+- `look_at_person` 默认访问 `http://<设备 WebSocket 对端 IP>:8080/frame`（mediad
+  既有接口）；需要覆盖时在 `backend/.env` 设置 `MICRODUCK_CAMERA_URL`。画面只在
+  内存处理，不保存、不写日志；没有新增设备端口或防火墙规则。
+- 安全技能冒烟（不需要 Microduck 动作）：
+  ```powershell
+  backend\.venv\Scripts\python.exe tests\integration\qwen_skill_smoke.py `
+    --wav tests\integration\assets\qwen_skill_nod_zh.wav `
+    --out docs\evidence\qwen-tools-smoke-nod-v3.json
+  ```
+- 真机语音验证必须由用户按 PTT 说出“点点头/摇摇头/看前面/嘎一声/看看我”；合成
+  音频经笔记本扬声器并不保证设备麦克风能听清。验收结果和未完成项见
+  [Safe_Skills.md](Safe_Skills.md) §6。

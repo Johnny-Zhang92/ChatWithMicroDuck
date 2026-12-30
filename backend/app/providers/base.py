@@ -85,6 +85,15 @@ class BaseProvider(ABC):
     @abstractmethod
     async def finish_input(self) -> None: ...
 
+    async def send_tool_results(self, outputs: list[dict[str, str]]) -> None:
+        """Feed function-call outputs back to a provider and continue the response.
+
+        Only providers with Function Calling support implement this.  Tools are
+        deliberately not part of the generic surface: MockProvider must never
+        pretend to execute a real robot action.
+        """
+        raise ProviderError(f"{self.name} does not support Function Calling")
+
     @abstractmethod
     async def close(self) -> None: ...
 

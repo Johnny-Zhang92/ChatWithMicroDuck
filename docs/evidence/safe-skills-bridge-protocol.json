@@ -1,0 +1,82 @@
+{
+  "checked_at": "2026-12-25T13:30:26+08:00",
+  "kind": "fake-backend -> real device bridge protocol test",
+  "backend_down_during_test": true,
+  "auth": "temporary test server; token validation disabled",
+  "device_path_checked": "/ws/device",
+  "welcome_sent": true,
+  "hello": {
+    "version": 1,
+    "type": "device.hello",
+    "message_id": "3202a01b983b4c19b408899fecf506c2",
+    "timestamp": 1798176630837,
+    "payload": {
+      "device_id": "microduck-0fb4",
+      "name": "Microduck",
+      "version": "0.1.0",
+      "hostname": "duck-0fb4",
+      "capabilities": {
+        "capture": {
+          "device": "plughw:CARD=aic3104,DEV=0",
+          "native_rate": 48000,
+          "native_channels": 2,
+          "active_channel": 1,
+          "discard_ms": 300
+        },
+        "playback": {
+          "device": "plughw:CARD=aic3104,DEV=0",
+          "rate": 24000,
+          "channels": 1,
+          "sample_format": "s16le"
+        },
+        "transport": {
+          "sample_rate": 24000,
+          "channels": 1,
+          "sample_format": "s16le",
+          "chunk_ms": 20,
+          "binary_header": "big-endian uint32 sequence_number"
+        },
+        "duck_echo_control": "read_only_status",
+        "safe_skills": {
+          "skills": [
+            "quack",
+            "nod",
+            "shake_head",
+            "look_forward",
+            "move_head"
+          ],
+          "locomotion": false,
+          "robotd_socket": "/run/robotd.sock"
+        }
+      }
+    }
+  },
+  "results": {
+    "quack": {
+      "ok": true,
+      "skill": "quack",
+      "message": "the robot quacked",
+      "duration_ms": 904,
+      "request_id": "proto-quack-2"
+    },
+    "nod": {
+      "ok": false,
+      "skill": "nod",
+      "code": "robot_not_ready",
+      "message": "robot is not upright and homed",
+      "request_id": "proto-nod-2"
+    },
+    "walk": {
+      "ok": false,
+      "skill": "walk",
+      "code": "unknown_skill",
+      "message": "skill is not allow-listed",
+      "request_id": "proto-walk-2"
+    }
+  },
+  "received_message_types": [
+    "device.status",
+    "skill.result"
+  ],
+  "error": null
+}

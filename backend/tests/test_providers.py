@@ -203,6 +203,31 @@ def test_qwen_failed_and_cancelled_response_become_provider_error():
         assert status in events[0].text
 
 
+def test_qwen_receiver_exception_keeps_safe_error_detail():
+    secret_key = "sk-test-secret"
+    secret_workspace = "ws-test-secret"
+    s = Settings(qwen_api_key=secret_key, qwen_workspace_id=secret_workspace,
+                 qwen_model="qwen-audio-3.1-realtime-flash", qwen_region="cn-beijing")
+    p = QwenRealtimeProvider(s)
+    p._session_id = "s"
+
+    class FakeDashScopeError(Exception):
+        code = "Throttling.RateQuota"
+        status_code = 429
+        message = f"quota exceeded for {secret_key} in {secret_workspace}"
+
+    class FailingEvents:
+        def events(self):
+            raise FakeDashScopeError()
+
+    p._receiver_loop(FailingEvents())
+    assert "code=Throttling.RateQuota" in p._handshake_error
+    assert "status=429" in p._handshake_error
+    assert secret_key not in p._handshake_error
+    assert secret_workspace not in p._handshake_error
+    assert "<redacted>" in p._handshake_error
+
+
 def test_qwen_audio_is_rechunked_to_960_bytes_and_tail_flushed_before_completion():
     s = Settings(qwen_api_key="fake", qwen_workspace_id="ws",
                  qwen_model="qwen-audio-3.1-realtime-flash", qwen_region="cn-beijing")
@@ -379,3 +404,128 @@ def test_qwen_sdk_qwen_audio_wire_contract():
     assert wire["output_audio_format"] == "pcm"
     assert wire["turn_detection"] is None
     assert wire["input_audio_transcription"] == {}
+
+
+def test_qwen_exposes_only_safe_robot_tools():
+    settings = Settings(
+        qwen_api_key="fake", qwen_workspace_id="ws",
+        qwen_model="qwen-audio-3.1-realtime-flash", qwen_region="cn-beijing",
+    )
+    options = QwenRealtimeProvider(settings)._session_update_options()
+    names = {tool["function"]["name"] for tool in options["tools"]}
+    assert names == {"quack", "nod", "shake_head", "look_forward", "look_at_person"}
+    for forbidden in ("walk", "stand", "sit", "roulade", "kick_left", "robot.do"):
+        assert forbidden not in names
+    assert all(tool["type"] == "function" for tool in options["tools"])
+
+
+def test_qwen_function_call_events_emit_tool_calls_after_done():
+    settings = Settings(
+        qwen_api_key="fake", qwen_workspace_id="ws",
+        qwen_model="qwen-audio-3.1-realtime-flash", qwen_region="cn-beijing",
+    )
+    p = QwenRealtimeProvider(settings)
+    p._session_id = "s"
+    events = []
+    events += p._map_event({"type": "response.created"})
+    events += p._map_event({
+        "type": "response.output_item.added",
+        "item": {"id": "item_1", "type": "function_call", "call_id": "call_1",
+                 "name": "nod", "arguments": ""},
+    })
+    events += p._map_event({
+        "type": "response.function_call_arguments.delta",
+        "item_id": "item_1", "call_id": "call_1", "delta": "{}",
+    })
+    events += p._map_event({
+        "type": "response.function_call_arguments.done",
+        "item_id": "item_1", "call_id": "call_1", "name": "nod", "arguments": "{}",
+    })
+    events += p._map_event({
+        "type": "response.output_item.done",
+        "item": {"id": "item_1", "type": "function_call", "call_id": "call_1",
+                 "name": "nod", "arguments": "{}"},
+    })
+    events += p._map_event({
+        "type": "response.done",
+        "response": {"id": "r1", "status": "completed", "output": [
+            {"id": "item_1", "type": "function_call", "call_id": "call_1",
+             "name": "nod", "arguments": "{}"}
+        ]},
+    })
+    types = [e.type for e in events]
+    assert types == [ProviderEventType.TOOL_CALLS]
+    assert events[0].metadata["response_id"] == "r1"
+    assert events[0].metadata["tool_calls"] == [
+        {"call_id": "call_1", "name": "nod", "arguments": "{}"}
+    ]
+
+
+def test_qwen_tool_call_with_preamble_audio_keeps_tail_before_tool_event():
+    settings = Settings(
+        qwen_api_key="fake", qwen_workspace_id="ws",
+        qwen_model="qwen-audio-3.1-realtime-flash", qwen_region="cn-beijing",
+    )
+    p = QwenRealtimeProvider(settings)
+    p._session_id = "s"
+    events = []
+    events += p._map_event({"type": "response.created"})
+    events += p._map_event({
+        "type": "response.audio.delta",
+        "delta": base64.b64encode(b"\x00" * 1440).decode(),
+        "response_id": "r1",
+    })
+    events += p._map_event({
+        "type": "response.function_call_arguments.done",
+        "item_id": "item_1", "call_id": "call_1", "name": "quack", "arguments": "{}",
+    })
+    events += p._map_event({
+        "type": "response.done",
+        "response": {"id": "r1", "status": "completed", "output": [
+            {"id": "item_1", "type": "function_call", "call_id": "call_1",
+             "name": "quack", "arguments": "{}"}
+        ]},
+    })
+    assert [e.type for e in events] == [
+        ProviderEventType.RESPONSE_AUDIO_CHUNK,
+        ProviderEventType.RESPONSE_AUDIO_CHUNK,
+        ProviderEventType.TOOL_CALLS,
+    ]
+    assert sum(len(e.audio) for e in events if e.audio is not None) == 1440
+    assert ProviderEventType.RESPONSE_COMPLETED not in [e.type for e in events]
+
+
+class FakeToolSession:
+    def __init__(self):
+        self.items = []
+        self.responses = 0
+
+    def create_item(self, item):
+        self.items.append(item)
+
+    def create_response(self):
+        self.responses += 1
+
+
+def test_qwen_sends_function_call_outputs_then_continue_response():
+    async def run():
+        settings = Settings(
+            qwen_api_key="fake", qwen_workspace_id="ws",
+            qwen_model="qwen-audio-3.1-realtime-flash", qwen_region="cn-beijing",
+        )
+        p = QwenRealtimeProvider(settings)
+        fake = FakeToolSession()
+        p._session = fake
+        await p.send_tool_results([
+            {"call_id": "call_1", "output": '{"ok": true, "skill": "nod"}'},
+            {"call_id": "call_2", "output": '{"ok": false}'},
+        ])
+        assert fake.items == [
+            {"type": "function_call_output", "call_id": "call_1",
+             "output": '{"ok": true, "skill": "nod"}'},
+            {"type": "function_call_output", "call_id": "call_2",
+             "output": '{"ok": false}'},
+        ]
+        assert fake.responses == 1
+
+    asyncio.run(run())

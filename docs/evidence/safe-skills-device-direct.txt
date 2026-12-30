@@ -1,0 +1,49 @@
+﻿{
+  "checked_at": "2026-12-25T13:16:36+08:00",
+  "transport": "direct SSH invocation of device robot_skills module (not via backend/bridge WebSocket)",
+  "preconditions": {
+    "backend_session_checked_idle": true
+  },
+  "duck_echo": {
+    "ok": true,
+    "listening": false,
+    "music": false,
+    "error": null
+  },
+  "robot_state": {
+    "sitting": false,
+    "homed": false,
+    "phase": "control",
+    "mode": "motion",
+    "policy_enabled": false,
+    "torque_state_confirmed": false
+  },
+  "results": {
+    "look_forward": {
+      "ok": false,
+      "code": "robot_not_ready",
+      "message": "robot is not upright and homed"
+    },
+    "nod": {
+      "ok": false,
+      "code": "robot_not_ready",
+      "message": "robot is not upright and homed"
+    },
+    "shake_head": {
+      "ok": false,
+      "code": "robot_not_ready",
+      "message": "robot is not upright and homed"
+    },
+    "walk": {
+      "ok": false,
+      "code": "unknown_skill",
+      "message": "skill is not allow-listed"
+    },
+    "quack": {
+      "ok": true,
+      "message": "the robot quacked",
+      "duration_ms": 903
+    }
+  }
+}
+

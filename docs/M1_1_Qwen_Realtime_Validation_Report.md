@@ -444,7 +444,39 @@ M1-Core 2026-12-17 的 Mock 时延（首文本 134–169 ms、首音频 211–26
 6. **稳定性验收**：真实 Qwen 接入后完成 60–120 分钟、Wi‑Fi 短断、Qwen 连接异常/API 超时/重建会话测试；记录错误率、温度、内存、ALSA 释放和既有 `robotd`/`duck-echo`/`mediad` 等服务是否保持 active、`NRestarts=0`。发生故障时只重启本项目后端/Bridge，绝不由本工程自动重启原有机器人服务。
 7. **安全加固（CES 展示版前）**：不要把 `/ws/ui` 暴露公网；需要远程时使用受控 TLS/wss 和访问认证；对 `QWEN_WS_URL` 保持留空、只用官方 workspace Endpoint；定期轮换设备 Token 与 API Key；日志只保留“是否配置”而不输出任何 Key/Workspace。
 8. **演示前检查清单**：确认设备在线、桥连接、`duck-echo` 待机、Qwen 可用状态为真、当前会话 Provider 正确、Mock 降级路径可用、设备温度/网络正常、真实 smoke 有最新证据、历史与现场记录不混淆（M1 Mock 结果不作为 M1.1 Qwen 结果）。  
-9. **后续优化方向**（不阻塞本次验收）：真实 Qwen 延迟/音频质量对比 Flash vs Plus；会话异常自动提示与重新开始流程；真实对话记忆/历史管理；AEC/全双工/唤醒词（需单独安全评审）；UI 认证/wss（M2）；设备端 Audio Bridge 的 systemd 用户服务化需用户批准，且不得改动既有机器人服务。
+9. **后续优化方向**（不阻塞本次验收）：真实 Qwen 延迟/音频质量对比 Flash vs Plus；会话异常自动提示与重新开始流程（2026-12-25 已补异常结束提示和僵尸会话清理，见 §15；自动重建会话与历史回放仍是后续项）；真实对话记忆/历史管理；AEC/全双工/唤醒词（需单独安全评审）；UI 认证/wss（M2）；设备端 Audio Bridge 的 systemd 用户服务化需用户批准，且不得改动既有机器人服务。
+
+---
+
+## 15. 2026-12-25 真机会话异常修复（补充）
+
+现场现象：14:53、14:54 两轮 Qwen 应答正常后，Qwen 实时会话在空闲期间于
+14:56:59 以 `Realtime business error` 结束；旧后端没有在空闲时清理该会话，
+导致 15:07 再次按 PTT 时向已断开的 WebSocket 发送音频，先后出现
+`WebSocketConnectionClosedException` 和 `RuntimeError`，界面显示
+“操作错误 Provider 接收音频失败: RuntimeError”。
+
+修复：
+
+- `SessionManager._consume_provider()` 在 provider 事件流意外结束时关闭该
+  UI 会话、清理当前回合、发送 `error` + `session.stopped`；空闲时收到
+  `provider.error` 也会结束会话，不再留下僵尸会话。
+- `QwenRealtimeProvider` 记录异常类型、错误 `code`、`status_code` 与
+  `message`（对 API Key/Workspace 做脱敏，不写入凭据）。
+- `_consume_provider()` 异常路径避免先发一次错误、再在清理时重复报错。
+
+验证：
+
+- 后端 **51 passed**（新增 Qwen 异常详情脱敏、空闲 provider 错误结束会话、
+  静默断流结束会话 3 项测试），设备 **18 tests OK**。
+  证据：`docs/evidence/safe-skills-backend-pytest.txt`、
+  `docs/evidence/safe-skills-device-tests.txt`。
+- 15:27 独立真实 provider smoke 重新成功：模型触发 `nod` 工具调用，会话
+  `completed=true`；说明当时不是全局无额度。证据：
+  `docs/evidence/qwen-provider-recovery-smoke-20261225.json`。
+- 后端已重启；当前无活动会话、设备在线。旧日志未保存 14:56:59 的
+  DashScope 具体错误 code/message，只有 request_id；新代码会在下次异常时
+  保留可读且脱敏的错误详情。
 
 ---
 

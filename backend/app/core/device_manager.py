@@ -43,6 +43,8 @@ class DeviceConnection:
         self.connected_at = time.time()
         self.last_seen = time.monotonic()
         self.alive = True
+        client = getattr(websocket, "client", None)
+        self.remote_host = str(getattr(client, "host", "") or "")
         self.send_lock = asyncio.Lock()
         self.monitor_task: asyncio.Task | None = None
         self.status_payload: dict[str, Any] | None = None
@@ -68,6 +70,9 @@ class DeviceManager:
         self._ui = ui_bus
         self._conn: DeviceConnection | None = None
         self._session_manager: Any = None  # SessionManager, attached in main.lifespan
+        # request_id -> (future, connection).  A skill result is matched to the
+        # exact connection that received the request, never to a newer session.
+        self._skill_waiters: dict[str, tuple[asyncio.Future, DeviceConnection]] = {}
 
     def attach_session_manager(self, session_manager: Any) -> None:
         self._session_manager = session_manager
@@ -80,6 +85,14 @@ class DeviceManager:
     @property
     def device_id(self) -> str | None:
         return self._conn.device_id if self._conn else None
+
+    @property
+    def remote_host(self) -> str | None:
+        """Peer address of the current device WebSocket (for the camera frame)."""
+        conn = self._conn
+        if conn is None or not conn.alive or not conn.remote_host:
+            return None
+        return conn.remote_host
 
     def snapshot(self) -> dict[str, Any]:
         conn = self._conn
@@ -205,6 +218,7 @@ class DeviceManager:
 
     async def _cleanup(self, conn: DeviceConnection) -> None:
         conn.alive = False
+        self._fail_skill_waiters_for(conn)
         if conn.monitor_task and not conn.monitor_task.done():
             conn.monitor_task.cancel()
         if self._conn is conn:
@@ -255,6 +269,9 @@ class DeviceManager:
             return
         if env.type == DeviceToServer.PONG:
             return
+        if env.type == DeviceToServer.SKILL_RESULT:
+            self._resolve_skill_result(conn, p)
+            return
         if self._session_manager is None:
             await self._send_server_error(conn, "NOT_READY", "session manager unavailable")
             return
@@ -279,6 +296,38 @@ class DeviceManager:
             await conn.send_json(ServerToDevice.ERROR, {"code": code, "message": message[:400]})
         except Exception:
             pass
+
+    # ---------- safe robot skills ----------
+    def _resolve_skill_result(self, conn: DeviceConnection, payload: dict[str, Any]) -> None:
+        request_id = str(payload.get("request_id") or "")
+        if not request_id:
+            log.warning("skill.result without request_id")
+            return
+        entry = self._skill_waiters.get(request_id)
+        if entry is None:
+            log.warning("skill.result for unknown request_id=%s", request_id[:16])
+            return
+        future, origin = entry
+        if origin is not conn:
+            log.warning("skill.result arrived on the wrong device connection: %s", request_id[:16])
+            return
+        self._skill_waiters.pop(request_id, None)
+        if not future.done():
+            future.set_result(dict(payload))
+
+    def _fail_skill_waiters_for(self, conn: DeviceConnection) -> None:
+        stale = [
+            (request_id, entry)
+            for request_id, entry in self._skill_waiters.items()
+            if entry[1] is conn
+        ]
+        if not stale:
+            return
+        error = DeviceOffline("device disconnected while a safe skill was running")
+        for request_id, (future, _origin) in stale:
+            self._skill_waiters.pop(request_id, None)
+            if not future.done():
+                future.set_exception(error)
 
     async def _broadcast_device_status(self) -> None:
         try:
@@ -340,3 +389,42 @@ class DeviceManager:
 
     async def send_playback_end(self, stream_id: str, reason: str = "finished") -> None:
         await self.send_json(ServerToDevice.PLAYBACK_STOP, {"stream_id": stream_id, "reason": reason})
+
+    async def send_safe_skill(
+        self,
+        skill: str,
+        arguments: dict[str, Any] | None = None,
+        timeout_s: float = 8.0,
+    ) -> dict[str, Any]:
+        """Ask the bridge to run one allow-listed safe skill and await its result.
+
+        The caller is responsible for checking that ``skill`` is allow-listed;
+        the bridge enforces its own allow-list as the second line of defence.
+        """
+        if not isinstance(skill, str) or not skill or len(skill) > 64:
+            raise ValueError("invalid skill name")
+        args = arguments if isinstance(arguments, dict) else {}
+        if len(json.dumps(args, ensure_ascii=False)) > 1024:
+            raise ValueError("skill arguments too large")
+        conn = self._require()
+        request_id = uuid.uuid4().hex
+        future: asyncio.Future = asyncio.get_running_loop().create_future()
+        self._skill_waiters[request_id] = (future, conn)
+        try:
+            try:
+                await conn.send_json(
+                    ServerToDevice.SKILL_EXECUTE,
+                    {"request_id": request_id, "skill": skill, "arguments": args},
+                )
+            except Exception as exc:
+                raise DeviceOffline(
+                    f"could not send safe skill to device: {type(exc).__name__}"
+                ) from exc
+            return await asyncio.wait_for(
+                asyncio.shield(future),
+                timeout=max(0.2, min(float(timeout_s), 30.0)),
+            )
+        finally:
+            self._skill_waiters.pop(request_id, None)
+            if not future.done():
+                future.cancel()

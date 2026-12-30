@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import time
 import uuid
@@ -17,6 +18,11 @@ from app.core.audio_router import (
 )
 from app.core.device_manager import DeviceManager, DeviceOffline
 from app.core.event_manager import UIBus
+from app.core.robot_skills import (
+    MAX_TOOL_CALLS_PER_RESPONSE,
+    MAX_TOOL_ROUNDS_PER_TURN,
+    RobotSkillExecutor,
+)
 from app.models.events import (
     ProviderEvent,
     ProviderEventType,
@@ -69,6 +75,7 @@ class Turn:
     notice_sent: bool = False
     provider_completed: bool = False
     provider_metadata: dict[str, Any] = field(default_factory=dict)
+    tool_rounds: int = 0
     playback_task: asyncio.Task | None = None
     audio_queue: asyncio.Queue | None = None
     playback_started_future: asyncio.Future | None = None
@@ -115,6 +122,7 @@ class SessionManager:
         self._providers = provider_manager
         self._session: LiveSession | None = None
         self._op_lock = asyncio.Lock()
+        self._skills = RobotSkillExecutor(device_manager, settings)
 
     # ================= public state =================
     @property
@@ -470,20 +478,54 @@ class SessionManager:
                 if self._session is not s or s.stopping:
                     break
                 await self._handle_provider_event(s, ev)
+                if ev.type == ProviderEventType.PROVIDER_ERROR:
+                    break
         except asyncio.CancelledError:
             return
         except TurnFailed as exc:
             log.warning("turn failed: %s", exc)
             if self._session is s:
-                await self._abort_turn(s, str(exc), code="turn_failed")
+                s.error = str(exc)
+                await self._abort_turn(s, str(exc), code="turn_failed", emit_error=False)
         except Exception as exc:
             log.exception("provider event consumer failed")
             if self._session is s:
-                await self._abort_turn(s, f"Provider 事件处理异常: {type(exc).__name__}", code="provider_error")
+                message = f"Provider 事件处理异常: {type(exc).__name__}"
+                s.error = message
+                await self._abort_turn(s, message, code="provider_error", emit_error=False)
+        # A provider event loop that ends unexpectedly means the provider is gone.
+        # Do not leave a zombie UI session whose next PTT would only fail on send.
+        if self._session is s and not s.stopping:
+            await self._handle_provider_stream_ended(s)
+
+    async def _handle_provider_stream_ended(self, s: LiveSession) -> None:
+        async with self._op_lock:
+            if self._session is not s or s.stopping:
+                return
+            message = s.error or "Provider 会话已断开"
+            s.stopping = True
+            if s.turn is not None:
+                await self._abort_turn(s, message, code="provider_error", emit_error=False)
+            s.state = SessionState.IDLE
+            s.error = message
+            self._session = None
+            await self._safe_close(s.provider)
+            log.warning("session ended after provider stopped: %s reason=%s",
+                        s.session_id, message[:200])
+            await self._emit_error(message, code="provider_error")
+            stopped_payload = self._state_payload(s, active=False)
+            stopped_payload["reason"] = "provider_error"
+            await self._emit_ui(ServerToUi.SESSION_STOPPED, stopped_payload)
+            await self._broadcast_state(None)
 
     async def _handle_provider_event(self, s: LiveSession, ev: ProviderEvent) -> None:
         t = s.turn
         if t is None:
+            if ev.type == ProviderEventType.PROVIDER_ERROR:
+                s.error = ev.text or "Provider error"
+                log.warning("provider error without active turn: %s",
+                            s.error[:200])
+                return
             log.debug("provider event without active turn: %s", ev.type)
             return
         typ = ev.type
@@ -534,6 +576,8 @@ class SessionManager:
                 await self._start_playback(s, t)
             assert t.audio_queue is not None
             await t.audio_queue.put(chunk)
+        elif typ == ProviderEventType.TOOL_CALLS:
+            await self._handle_tool_calls(s, t, ev)
         elif typ == ProviderEventType.RESPONSE_COMPLETED:
             t.provider_completed = True
             t.simulated = t.simulated or ev.simulated
@@ -552,9 +596,98 @@ class SessionManager:
         elif typ == ProviderEventType.PROVIDER_ERROR:
             message = ev.text or "Provider error"
             log.warning("provider error: %s", message[:200])
-            await self._emit_error(message, code="provider_error",
-                                   provider=s.provider_name, simulated=ev.simulated)
+            s.error = message
             await self._abort_turn(s, message, code="provider_error", emit_error=False)
+
+    # ================= safe robot skills =================
+    async def _drain_playback_before_tool(self, s: LiveSession, t: Turn) -> None:
+        """Finish any preamble audio from a tool-call response before acting.
+
+        A Qwen response may contain both normal speech and function calls.  We
+        stream any such preamble to the speaker immediately, so it must finish
+        before a device-side quack (or the next response) can use the exclusive
+        audio path.  The playback sender already sends ``playback.stop`` and
+        waits for ``audio.playback.finished``; here we only end that response's
+        queue and reset for a possible follow-up response in the same turn.
+        """
+        task = t.playback_task
+        if task is None:
+            return
+        if t.audio_queue is None:
+            return
+        await t.audio_queue.put(None)
+        try:
+            await asyncio.wait_for(asyncio.shield(task), timeout=30.0)
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            raise TurnFailed(f"设备播放失败: {type(exc).__name__}") from exc
+        self._router.end_playback()
+        t.playback_task = None
+        t.audio_queue = None
+        t.playback_started_future = None
+        t.playback_finished_future = None
+        # A follow-up response may generate more audio.  It must use a fresh
+        # stream id because the bridge's previous playback session has ended.
+        t.playback_stream_id = "pb-" + uuid.uuid4().hex[:16]
+
+    async def _handle_tool_calls(self, s: LiveSession, t: Turn, ev: ProviderEvent) -> None:
+        raw_calls = (ev.metadata or {}).get("tool_calls")
+        if not isinstance(raw_calls, list) or not raw_calls:
+            raise TurnFailed("provider sent tool.calls without any calls")
+        await self._drain_playback_before_tool(s, t)
+        s.state = SessionState.PROCESSING
+        await self._broadcast_state(s)
+
+        budget_exhausted = t.tool_rounds >= MAX_TOOL_ROUNDS_PER_TURN
+        outputs: list[dict[str, str]] = []
+        for index, call in enumerate(raw_calls):
+            if not isinstance(call, dict):
+                continue
+            call_id = call.get("call_id")
+            if not isinstance(call_id, str) or not call_id:
+                continue
+            name = call.get("name") if isinstance(call.get("name"), str) else ""
+            if budget_exhausted or index >= MAX_TOOL_CALLS_PER_RESPONSE:
+                result = {
+                    "ok": False,
+                    "skill": name,
+                    "code": "tool_limit",
+                    "message": "本轮技能调用次数已达上限，请不要继续调用工具，直接用一句话回应用户。",
+                }
+            else:
+                raw_args = call.get("arguments")
+                if isinstance(raw_args, dict):
+                    arguments: Any = raw_args
+                elif raw_args is None or raw_args == "":
+                    arguments = {}
+                else:
+                    try:
+                        arguments = json.loads(str(raw_args))
+                    except (TypeError, ValueError):
+                        arguments = None
+                if not isinstance(arguments, dict):
+                    result = {
+                        "ok": False,
+                        "skill": name,
+                        "code": "invalid_arguments",
+                        "message": "技能参数不是合法的 JSON 对象。",
+                    }
+                else:
+                    result = await self._skills.execute(name, arguments)
+            outputs.append({
+                "call_id": call_id,
+                "output": json.dumps(result, ensure_ascii=False),
+            })
+        if not outputs:
+            raise TurnFailed("provider sent function calls without call_id")
+        if not budget_exhausted:
+            t.tool_rounds += 1
+        try:
+            await s.provider.send_tool_results(outputs)
+        except Exception as exc:
+            log.warning("provider tool callback failed: %s", type(exc).__name__)
+            raise TurnFailed("无法把技能结果交回给 Provider") from exc
 
     async def _start_playback(self, s: LiveSession, t: Turn) -> None:
         if t.playback_task is not None:

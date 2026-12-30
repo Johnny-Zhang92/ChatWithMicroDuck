@@ -183,3 +183,20 @@ backend\.venv\Scripts\python.exe tests\integration\qwen_smoke_test.py `
 - [部署与运行](docs/deployment.md)
 - [通信协议](shared/protocol.md)
 - [集成测试说明](tests/integration/README.md)
+
+## 便携版（Windows x64）
+
+把笔记本侧的后端、已构建前端、Python 运行时和依赖整理成一个文件夹，目标笔记本不需要安装 Python/Node：
+
+```powershell
+# 先准备好 web/dist（已构建可跳过）和 backend/.venv
+cd web; pnpm build; cd ..
+
+# 构建到 dist\MicroduckVoice-win-x64（默认不带 backend/.env）
+powershell -ExecutionPolicy Bypass -File deploy\portable\build.ps1
+
+# 需要把本机密钥一并带走的内部迁移包
+powershell -ExecutionPolicy Bypass -File deploy\portable\build.ps1 -IncludeEnv
+```
+
+构建脚本、启动脚本、防火墙脚本和换机说明都放在 `deploy/portable/`。便携包不要提交到 Git；需要分发时使用 GitHub Release 或内部共享，且不要上传包含 `backend/.env` 的包。

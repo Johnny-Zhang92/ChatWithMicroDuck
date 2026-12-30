@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-12-25T13:16:50+08:00",
+  "purpose": "validate YuNet face detector and backend vision wrapper independent of the robot camera",
+  "sample_source": "https://raw.githubusercontent.com/opencv/opencv/4.x/samples/data/lena.jpg (not stored in the repository)",
+  "sample_shape": [
+    512,
+    512,
+    3
+  ],
+  "faces_detected": 1,
+  "face_confidences": [
+    0.909
+  ],
+  "face_boxes_xywh": [
+    [
+      208,
+      183,
+      146,
+      207
+    ]
+  ],
+  "note": "No robot camera frame and no user image were used for this check."
+}

@@ -52,6 +52,7 @@ class DeviceToServer:
     CAPTURE_STOPPED = "audio.capture.stopped"
     PLAYBACK_STARTED = "audio.playback.started"
     PLAYBACK_FINISHED = "audio.playback.finished"
+    SKILL_RESULT = "skill.result"
     ERROR = "device.error"
 
 
@@ -63,6 +64,7 @@ class ServerToDevice:
     CAPTURE_STOP = "capture.stop"
     PLAYBACK_START = "playback.start"
     PLAYBACK_STOP = "playback.stop"
+    SKILL_EXECUTE = "skill.execute"
 
 
 class UiToServer:
@@ -94,6 +96,7 @@ class ProviderEventType:
     TRANSCRIPT_FINAL = "transcript.final"
     RESPONSE_TEXT_DELTA = "response.text.delta"
     RESPONSE_AUDIO_CHUNK = "response.audio.chunk"
+    TOOL_CALLS = "provider.tool.calls"
     RESPONSE_COMPLETED = "response.completed"
     PROVIDER_ERROR = "provider.error"
 

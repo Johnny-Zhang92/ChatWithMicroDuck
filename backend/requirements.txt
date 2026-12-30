@@ -12,3 +12,9 @@ websockets==17.4
 # is verified with 2.1.6 and requires the qwen_audio protocol support present
 # in that version.  The provider still reports BLOCKED without credentials.
 dashscope>=2.1.6
+
+# Safe look-at-person vision: the robot's existing mediad PNG snapshot is
+# decoded in-memory with OpenCV and a small YuNet face detector.  These are
+# laptop/backend dependencies only; the Microduck bridge stays stdlib + PyYAML.
+numpy==2.5.5
+opencv-python-headless==5.0.0.93

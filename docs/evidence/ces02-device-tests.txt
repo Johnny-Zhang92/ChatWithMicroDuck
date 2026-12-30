@@ -1,0 +1,15 @@
+test_extract_right_channel (test_audio_processor.ChannelTests.test_extract_right_channel) ... ok
+test_invalid_frame_length (test_audio_processor.ChannelTests.test_invalid_frame_length) ... ok
+test_processor_output_size (test_audio_processor.ChannelTests.test_processor_output_size) ... ok
+test_processor_uses_only_right_channel (test_audio_processor.ChannelTests.test_processor_uses_only_right_channel) ... ok
+test_decimator_preserves_in_band_tone (test_audio_processor.LowpassTests.test_decimator_preserves_in_band_tone) ... ok
+test_decimator_suppresses_alias_tone (test_audio_processor.LowpassTests.test_decimator_suppresses_alias_tone) ... ok
+test_frequency_response (test_audio_processor.LowpassTests.test_frequency_response) ... ok
+test_streaming_matches_single_block (test_audio_processor.LowpassTests.test_streaming_matches_single_block) ... ok
+test_clipping_count (test_audio_processor.QualityMeterTests.test_clipping_count) ... ok
+test_quality_metrics (test_audio_processor.QualityMeterTests.test_quality_metrics) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.101s
+
+OK

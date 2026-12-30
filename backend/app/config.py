@@ -63,6 +63,12 @@ class Settings:
     qwen_ws_url: str = ""
     qwen_instructions: str = ""
 
+    # Optional override for the robot head camera's PNG snapshot URL.  When
+    # empty, the backend uses the device WebSocket peer's address on port 8080
+    # (the mediad endpoint documented by the robot firmware).  Never put
+    # credentials in this URL; it is not logged.
+    microduck_camera_url: str = ""
+
     # ---- MockProvider ----
     mock_audio_path: Path = BACKEND_DIR / "assets" / "mock_response.wav"
 
@@ -93,6 +99,7 @@ class Settings:
             qwen_voice=os.environ.get("QWEN_VOICE", "").strip(),
             qwen_ws_url=os.environ.get("QWEN_WS_URL", "").strip(),
             qwen_instructions=os.environ.get("QWEN_INSTRUCTIONS", "").strip(),
+            microduck_camera_url=os.environ.get("MICRODUCK_CAMERA_URL", "").strip(),
             mock_audio_path=Path(
                 os.environ.get("MOCK_AUDIO_PATH", str(BACKEND_DIR / "assets" / "mock_response.wav"))
             ),

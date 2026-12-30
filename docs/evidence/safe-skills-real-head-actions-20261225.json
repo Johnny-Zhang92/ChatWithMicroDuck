@@ -1,0 +1,61 @@
+{
+  "checked_at": "2026-12-25T15:59:14+08:00",
+  "kind": "real user PTT -> Qwen Function Calling -> real device bridge -> robot safe skills",
+  "sources": [
+    "logs/backend-20261225.log",
+    "read-only robotd robot.policies and robot.busStatus",
+    "user confirmation in Web Console chat"
+  ],
+  "session": {
+    "session_id": "2f6be3554e084bccba7dc492d876676d",
+    "provider": "qwen",
+    "active": true,
+    "state": "IDLE",
+    "turns_completed": 4
+  },
+  "robot_state": {
+    "enabled": true,
+    "homed": true,
+    "sitting": false,
+    "policies_mode": "walk",
+    "phase": "control",
+    "bus_mode": "motion",
+    "torque_state_confirmed": true,
+    "policy_enabled": true
+  },
+  "observed_skill_results": [
+    {
+      "skill": "nod",
+      "finished_at": "2026-12-25T15:58:08.440+08:00",
+      "ok": true,
+      "code": null
+    },
+    {
+      "skill": "shake_head",
+      "finished_at": "2026-12-25T15:58:17.313+08:00",
+      "ok": true,
+      "code": null
+    },
+    {
+      "skill": "look_forward",
+      "finished_at": "2026-12-25T15:58:24.519+08:00",
+      "ok": true,
+      "code": null
+    }
+  ],
+  "user_confirmation": {
+    "at": "2026-12-25T15:58:57+08:00",
+    "text": "可以的，没问题。"
+  },
+  "still_pending": {
+    "look_at_person_real_face": false,
+    "look_at_person_camera_faces_at_check": 0,
+    "look_at_person_direction_signs_verified": false
+  },
+  "notes": [
+    "User spoke through the Web Console PTT; the backend captured real device audio and Qwen invoked the safe skills.",
+    "Robot policy was already enabled by the user using the existing controller/Studio; this project did not start the policy.",
+    "No user audio was persisted; only the existing backend log lines and read-only robot state were recorded.",
+    "The earlier quack path was also observed from real user PTT at 14:53:59 (robot skill quack finished: ok=True), in addition to the direct and fake-backend bridge tests."
+  ]
+}

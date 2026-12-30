@@ -4,7 +4,9 @@ import struct
 from app.config import Settings
 from app.core.audio_router import AudioRouter, CHUNK_BYTES
 from app.core.session_manager import SessionManager
+from app.models.events import ProviderEvent, ProviderEventType, ServerToUi
 from app.models.session import SessionState
+from app.providers.base import BaseProvider
 from app.providers.manager import ProviderManager
 
 
@@ -146,5 +148,94 @@ def test_qwen_provider_blocked_in_session():
             raise AssertionError("should have raised")
         except Exception as exc:
             assert "BLOCKED" in str(exc) or "DASHSCOPE_API_KEY" in str(exc)
+
+    asyncio.run(run())
+
+
+class EndingProvider(BaseProvider):
+    name = "fake-qwen"
+
+    async def connect(self):
+        pass
+
+    async def start_session(self, session_id):
+        self._session_id = session_id
+
+    async def send_audio(self, pcm, sequence_number):
+        pass
+
+    async def finish_input(self):
+        pass
+
+    async def close(self):
+        self._closed = True
+
+    def status(self):
+        return {"name": "fake-qwen", "available": True}
+
+    def push_error(self, text):
+        self._events.put_nowait(ProviderEvent(
+            type=ProviderEventType.PROVIDER_ERROR,
+            session_id=self._session_id,
+            text=text,
+        ))
+
+    def end(self):
+        self._events.put_nowait(None)
+
+
+class StubProviderManager:
+    def __init__(self, provider):
+        self.provider = provider
+
+    def default_name(self):
+        return "qwen"
+
+    def create(self, name=None):
+        return self.provider
+
+
+def test_provider_error_while_idle_stops_session_with_detail():
+    async def run():
+        settings = Settings(provider="qwen")
+        ui = FakeUI()
+        provider = EndingProvider()
+        manager = SessionManager(
+            settings, FakeDevice(), AudioRouter(settings), ui,
+            StubProviderManager(provider),
+        )
+        await manager.start_session("qwen")
+        assert manager.snapshot()["active"] is True
+        provider.push_error(
+            "Qwen Realtime connection error: DashScopeError | code=Throttling.RateQuota"
+        )
+        provider.end()
+        await wait_for(lambda: manager.session is None)
+        assert manager.snapshot()["active"] is False
+        errors = [payload for typ, payload in ui.messages if typ == ServerToUi.ERROR]
+        assert errors and "Throttling.RateQuota" in errors[-1]["message"]
+        stopped = [payload for typ, payload in ui.messages if typ == "session.stopped"]
+        assert stopped and stopped[-1]["reason"] == "provider_error"
+
+    asyncio.run(run())
+
+
+def test_silent_provider_end_while_idle_stops_zombie_session():
+    async def run():
+        settings = Settings(provider="qwen")
+        ui = FakeUI()
+        provider = EndingProvider()
+        manager = SessionManager(
+            settings, FakeDevice(), AudioRouter(settings), ui,
+            StubProviderManager(provider),
+        )
+        await manager.start_session("qwen")
+        provider.end()
+        await wait_for(lambda: manager.session is None)
+        assert manager.snapshot()["active"] is False
+        errors = [payload for typ, payload in ui.messages if typ == ServerToUi.ERROR]
+        assert errors and "会话已断开" in errors[-1]["message"]
+        stopped = [payload for typ, payload in ui.messages if typ == "session.stopped"]
+        assert stopped and stopped[-1]["reason"] == "provider_error"
 
     asyncio.run(run())

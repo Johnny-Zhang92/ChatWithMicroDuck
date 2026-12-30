@@ -49,6 +49,7 @@
 | `audio.capture.stopped` | `{stream_id, reason, frames_sent, bytes_sent, sequence_number, audio_seconds, quality{rms_dbfs, peak_dbfs, clipped_samples, first_100ms_rms_dbfs, first_100ms_peak_dbfs, samples}}` | 关闭 arecord 并释放设备后发送；`reason`：`stopped`/`cancelled`/`error` |
 | `audio.playback.started` | `{stream_id, sample_rate:24000, channels:1, sample_format:"s16le", chunk_ms:20, sequence_number:0}` | aplay 已成功打开设备后发送 |
 | `audio.playback.finished` | `{stream_id, reason, frames_received, bytes_received, sequence_number, audio_seconds, error}` | `reason`：`finished`/`error`/`session_stop`/`disconnected` |
+| `skill.result` | `{request_id, skill, ok, code?, message, duration_ms?}` | 对应一次 `skill.execute` 的结果；`ok=false` 时 `code` 说明拒绝/失败原因。仅运行白名单安全技能，**不是**通用 robotd 通道 |
 | `device.error` | `{code, message, stream_id?}` | 如 `BUSY`、`DUCK_ECHO_BUSY`、`ALSA_BUSY`、`CAPTURE_FAILED`、`PLAYBACK_START_FAILED`、`PLAYBACK_FRAME_ERROR`、`PLAYBACK_SEQ_MISMATCH` |
 
 #### 3.2 后端 → 设备
@@ -62,6 +63,7 @@
 | `capture.stop` | `{stream_id, reason:"user_stop"}` | 请求结束采集，设备停止 arecord 并释放设备 |
 | `playback.start` | `{stream_id, format{...}}` | 请求独占扬声器；设备打开 aplay 后返回 `audio.playback.started` |
 | `playback.stop` | `{stream_id, reason:"finished"}` | `finished` = 排空队列后自然结束；其他原因 = 立即终止（用于取消/错误/会话结束） |
+| `skill.execute` | `{request_id, skill, arguments}` | 仅由后端安全技能执行器发送。`skill` 必须命中设备白名单，`arguments` 必须是 JSON 对象；无参技能通常传 `{}`。设备独立校验，绝不转发任意 `robotd` 方法 |
 
 ### 3.3 `device.heartbeat/status` 的 payload
 
@@ -85,6 +87,47 @@
   "duck_echo": {"ok": true, "listening": false, "music": false, "error": null}
 }
 ```
+
+### 3.4 安全机器人技能（2026-12-25 用户批准范围）
+
+用户明确批准在保持笔记本后端模式下，为语音伙伴接入**不产生位移**的安全技能。范围仍是
+Audio Bridge 的扩展，不是开放机器人控制面。
+
+后端对模型暴露的 Function Calling 工具只有：
+
+| 工具 | 效果 | 设备侧实现 |
+|---|---|---|
+| `quack` | 短促“嘎”声 | `robot.sound {"tag":"chirp"}`（桥接音频 IDLE 且 duck-echo 空闲时） |
+| `nod` | 点头 | 连续 `robot.head` 通知，结束时回正 |
+| `shake_head` | 摇头 | 连续 `robot.head` 通知，结束时回正 |
+| `look_forward` | 头/摄像头回正前方 | `robot.head` 零位 |
+| `look_at_person` | 把头部转向当前画面里最大的人脸 | 后端用现有 mediad `/frame` 做人脸几何检测，再经内部 `move_head` 小步转头 |
+
+设备侧白名单另有内部 `move_head`（`delta_yaw`/`delta_pitch`，角度累计并夹在安全范围内），
+只供后端 `look_at_person` 视觉闭环使用，**不作为模型工具暴露**。
+
+硬性限制：
+
+- 白名单只限上表五个设备技能；**不提供**走路、站立、坐下、翻滚、踢腿、手柄透传、任意
+  `robotd` JSON-RPC、舵机写入、策略或电源变更。
+- 每次技能先只读检查 `/run/duck-echo/control.sock` 的 `status`；忙/不可读则拒绝。
+- 头部技能必须在 `robot.policies` / `robot.busStatus` 表明机器人已经直立、回中、
+  扭矩确认、未坐姿且 `policy_enabled=true` 时执行；**桥接不会调用 `robot.enable`、
+  `robot.init`、`robot.do`、`robot.stop` 或任何策略/运动方法**。未站稳时返回
+  `robot_not_ready`。
+- 点头/摇头/看前方在结束时一定发送零位头目标；`move_head` 目标累计夹紧；工作线程
+  中断、WebSocket 断开或桥接退出时，若桥接移动过头，会尝试发送零位。若机器人当时
+  已不在可控制状态，桥接只记录失败，绝不自行启动策略。
+- `quack` 由设备机器人自身 `robot.sound` 外放，只在桥接状态为 IDLE（无采集/播放、
+  duck-echo 空闲）时执行，避免与 Audio Bridge 的 aplay/arecord 重叠；除此之外不新增
+  任何音频进程或 ALSA 所有者。
+- `look_at_person` 从笔记本访问设备**既有** mediad `GET http://<device>:8080/frame`
+  （可用 `MICRODUCK_CAMERA_URL` 覆盖）。不新增设备入站监听或端口；帧只在内存中处理，
+  不落盘、不进日志。检测结果只有人脸框/分数，无身份、声纹或“谁在说话”的判断。
+- 后端每轮最多执行 4 个工具调用、最多 4 轮工具往返；模型只根据工具结果如实报告。
+  单轮可能因模型在工具调用前播报而出现第二段播放流：前一段正常播放结束后用新的
+  `playback_stream_id` 继续，两个流各自仍满足 `playback.start → frames → playback.stop`
+  顺序协议。
 
 ## 4. 音频帧（Binary Frame）
 
@@ -115,6 +158,9 @@
 3. 成功后回复 `audio.playback.started`；随后按序接收 Binary Frame 并写入 aplay stdin。
 4. `playback.stop reason=finished`：排空已收帧、关闭 stdin、等待 aplay 自然退出，再回复 `audio.playback.finished`。
 5. 其他 reason/错误：终止 aplay 并释放设备，回复 `audio.playback.finished`（`reason=error/...`）。
+6. Function Calling 轮次中若一次模型响应包含普通语音 preamble 和工具调用，后端会先
+   播放完 preamble（该 `playback` 流正常结束），执行安全技能后再发起后续响应；后续
+   音频使用新的 `playback_stream_id`，不会复用已结束的流。
 
 ## 5. 前端 ↔ 后端消息（`/ws/ui`）
 
@@ -167,6 +213,8 @@ Audio Bridge 在每次 `capture.start` / `playback.start` 之前，向 `/run/duc
 - 任一为 `true`，或设备无法连接/解析该 socket → 返回 `device.error{code:"DUCK_ECHO_BUSY", message:"..."}`，拒绝开始采集/播放。
 - 设备**不会**调用 `set`、`microphone` 或任何改变 duck-echo 状态的方法。
 - 设备不会启动、停止、重启 duck-echo / robotd / padd / mediad，也不修改它们的配置。
+- 安全技能在动作前也读取同一只读 status；`listening=true`/`music=true`/不可读时拒绝
+  头部动作和 quack，不调用 `set`。
 - 本限制导致：用户若按下 R3 让 duck-echo 进入聆听，AI 录音/播放会被拒绝；需要在产品层约定关闭本地语音（M2 再设计显式 handoff）。
 
 ## 7. 状态机
@@ -202,3 +250,8 @@ Backend    |  session.state = IDLE
 - 不支持全双工/AEC/唤醒词；`capture` 与 `playback` 完全串行。
 - 序列校验失败的恢复策略是中止当前轮（不静默拼接）；Provider 会话保留，可下一轮重试。
 - `system` 角色对话条目用于显式标注 MockProvider 不进行 ASR。
+- `look_at_person` 仅对当前摄像头画面中可见的人脸做几何朝向调整；看不到人、画面里
+  没有人脸或转头后丢失人脸时如实返回失败。它不会识别身份、区分谁在说话或进行声源
+  定位；这些能力需要额外的感知/硬件设计。
+- 安全头部技能要求机器人已由既有手柄/Studio 站稳并启动策略；本项目不会自动替用户
+  站立或上力。机器人未就绪时技能返回 `robot_not_ready`，由模型如实告知用户。
